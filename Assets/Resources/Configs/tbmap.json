@@ -1,0 +1,38 @@
+[
+  {
+    "mapId": 1,
+    "levelList": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005
+    ],
+    "mapCoverIcon": "Chapter1_Cover",
+    "mapInfoIcon": "Chapter1_Info"
+  },
+  {
+    "mapId": 2,
+    "levelList": [
+      2001,
+      2002,
+      2003,
+      2004,
+      2005
+    ],
+    "mapCoverIcon": "Chapter2_Cover",
+    "mapInfoIcon": "Chapter2_Info"
+  },
+  {
+    "mapId": 3,
+    "levelList": [
+      3001,
+      3002,
+      3003,
+      3004,
+      3005
+    ],
+    "mapCoverIcon": "Chapter3_Cover",
+    "mapInfoIcon": "Chapter3_Info"
+  }
+]

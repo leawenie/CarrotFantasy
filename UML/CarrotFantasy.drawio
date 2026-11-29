@@ -1,0 +1,37 @@
+<mxfile host="Electron">
+  <diagram name="第 1 页" id="BU0RrJ8LrPii-F5oB-1C">
+    <mxGraphModel dx="1426" dy="834" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="uoorLRTRg2amVSqzixD6-35" parent="1" style="html=1;whiteSpace=wrap;" value="MapCreater (C#)&lt;div&gt;负责地图生成&lt;/div&gt;" vertex="1">
+          <mxGeometry height="50" width="110" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-38" edge="1" parent="1" source="uoorLRTRg2amVSqzixD6-36" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="uoorLRTRg2amVSqzixD6-37" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-36" parent="1" style="html=1;whiteSpace=wrap;" value="BattleSession (C#)&lt;div&gt;战斗会话，负责战斗场景的各个状态，缓存场上存活敌人等，提供胜负判定方法&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="330" x="180" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-37" parent="1" style="html=1;whiteSpace=wrap;" value="WaveRunner (C#)&lt;div&gt;BattleSession的子系统，用于生成怪物波次&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="330" x="180" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-39" parent="1" style="html=1;whiteSpace=wrap;" value="LevelProgress (C#)&lt;div&gt;记录玩家关卡数据。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="120" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-41" edge="1" parent="1" source="uoorLRTRg2amVSqzixD6-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="uoorLRTRg2amVSqzixD6-35">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-42" edge="1" parent="1" source="uoorLRTRg2amVSqzixD6-40" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="uoorLRTRg2amVSqzixD6-36">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-40" parent="1" style="html=1;whiteSpace=wrap;" value="GameManager (MonoBehavior)&lt;div&gt;负责启动战斗，依赖MapCreater，BattleSession，WaveRunner&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="330" x="50" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="uoorLRTRg2amVSqzixD6-43" parent="1" style="html=1;whiteSpace=wrap;" value="LevelProgress (C#)&lt;div&gt;记录玩家关卡数据。&lt;/div&gt;" vertex="1">
+          <mxGeometry height="40" width="160" x="570" y="110" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
