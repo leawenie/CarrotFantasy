@@ -58,13 +58,13 @@ public static class ModuleGenerator
         for (int moduleIndex = 0; moduleIndex < list.Count; moduleIndex++)
         {
             Module module = list[moduleIndex];
+            int viewCount = module.ViewTypeNames.Count;
+            int unbindCapacity = viewCount > 0 ? viewCount + 1 : 0;
 
             source.AppendLine();
             source.AppendLine($"    private ModuleInstance CreateModule{moduleIndex}()");
             source.AppendLine("    {");
-            source.AppendLine(
-                $"        var unbindActions = new List<Action>({module.ViewTypeNames.Count});"
-            );
+            source.AppendLine($"        var unbindActions = new List<Action>({unbindCapacity});");
             source.AppendLine();
             source.AppendLine("        try");
             source.AppendLine("        {");
@@ -84,15 +84,37 @@ public static class ModuleGenerator
             source.AppendLine($"            var viewModel = new {module.ViewModelTypeName}();");
             source.AppendLine($"            viewModel.BindModels({modelArguments});");
 
-            for (int viewIndex = 0; viewIndex < module.ViewTypeNames.Count; viewIndex++)
+            if (viewCount > 0)
             {
-                string variableName = $"view{viewIndex}";
-                string typeName = module.ViewTypeNames[viewIndex];
-
                 source.AppendLine();
-                source.AppendLine($"            var {variableName} = new {typeName}();");
-                source.AppendLine($"            unbindActions.Add({variableName}.UnBind);");
-                source.AppendLine($"            {variableName}.Bind(viewModel, panelManager);");
+                source.AppendLine("            var panelLifecycle = new ModulePanelLifecycle();");
+
+                // 先创建所有 View，并将它们接入同一个模块的面板通知。
+                for (int viewIndex = 0; viewIndex < viewCount; viewIndex++)
+                {
+                    string variableName = $"view{viewIndex}";
+                    string typeName = module.ViewTypeNames[viewIndex];
+
+                    source.AppendLine($"            var {variableName} = new {typeName}();");
+                    source.AppendLine(
+                        $"            {variableName}.SetPanelLifecycle(panelLifecycle);"
+                    );
+                    source.AppendLine($"            unbindActions.Add({variableName}.UnBind);");
+                }
+
+                // 清理时倒序执行，所以这一项会在各个 View 的 UnBind 之前执行。
+                source.AppendLine(
+                    "            unbindActions.Add(panelLifecycle.UnregisterPanels);"
+                );
+                source.AppendLine();
+
+                // Bind 会调用 OnBound，业务可以在其中注册面板。
+                for (int viewIndex = 0; viewIndex < viewCount; viewIndex++)
+                {
+                    source.AppendLine(
+                        $"            view{viewIndex}.Bind(viewModel, panelManager);"
+                    );
+                }
             }
 
             source.AppendLine();

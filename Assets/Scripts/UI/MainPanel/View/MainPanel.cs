@@ -14,9 +14,9 @@ public sealed class MainPanel : View<MainPanelViewModel>
 
         mainPanel = FindObject("LobbyUI/MainPanel");
 
-        RegisterPanel(mainPanel.name, mainPanel);
+        RegisterPanel("MainPanel", mainPanel);
 
-        OpenPanel(mainPanel.name);
+        OpenPanel("MainPanel");
         BindBtns();
     }
 

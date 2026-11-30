@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public abstract partial class View<TViewModel>
-    where TViewModel : class
+    where TViewModel : ViewModel
 {
     protected GameObject FindObject(
         string path,

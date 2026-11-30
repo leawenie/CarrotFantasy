@@ -30,5 +30,13 @@ public abstract class ViewModel
         );
     }
 
+    public bool HasModel<TModel>()
+        where TModel : class
+    {
+        if (models != null)
+            return models.ContainsKey(typeof(TModel));
+        return false;
+    }
+
     protected virtual void OnBound() { }
 }

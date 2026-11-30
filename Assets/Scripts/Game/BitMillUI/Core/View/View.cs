@@ -1,7 +1,7 @@
 using UnityEngine;
 
 public abstract partial class View<TViewModel>
-    where TViewModel : class
+    where TViewModel : ViewModel
 {
     protected TViewModel ViewModel { get; private set; }
 
@@ -27,6 +27,7 @@ public abstract partial class View<TViewModel>
         }
         finally
         {
+            DisconnectAll();
             ViewModel = null;
         }
     }

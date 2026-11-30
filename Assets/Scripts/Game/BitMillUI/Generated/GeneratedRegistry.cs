@@ -25,15 +25,19 @@ public sealed class GeneratedRegistry
 
     private ModuleInstance CreateModule0()
     {
-        var unbindActions = new List<Action>(1);
+        var unbindActions = new List<Action>(2);
 
         try
         {
             var viewModel = new MainPanelViewModel();
             viewModel.BindModels();
 
+            var panelLifecycle = new ModulePanelLifecycle();
             var view0 = new MainPanel();
+            view0.SetPanelLifecycle(panelLifecycle);
             unbindActions.Add(view0.UnBind);
+            unbindActions.Add(panelLifecycle.UnregisterPanels);
+
             view0.Bind(viewModel, panelManager);
 
             return new ModuleInstance(unbindActions.ToArray());
@@ -47,23 +51,29 @@ public sealed class GeneratedRegistry
 
     private ModuleInstance CreateModule1()
     {
-        var unbindActions = new List<Action>(3);
+        var unbindActions = new List<Action>(4);
 
         try
         {
+            var model0 = new LevelContentData();
+            var model1 = new NormalModeContent();
             var viewModel = new NormalModePanelViewModel();
-            viewModel.BindModels();
+            viewModel.BindModels(model0, model1);
 
+            var panelLifecycle = new ModulePanelLifecycle();
             var view0 = new LevelContent();
+            view0.SetPanelLifecycle(panelLifecycle);
             unbindActions.Add(view0.UnBind);
-            view0.Bind(viewModel, panelManager);
-
             var view1 = new MapContent();
+            view1.SetPanelLifecycle(panelLifecycle);
             unbindActions.Add(view1.UnBind);
-            view1.Bind(viewModel, panelManager);
-
             var view2 = new NormalModePanel();
+            view2.SetPanelLifecycle(panelLifecycle);
             unbindActions.Add(view2.UnBind);
+            unbindActions.Add(panelLifecycle.UnregisterPanels);
+
+            view0.Bind(viewModel, panelManager);
+            view1.Bind(viewModel, panelManager);
             view2.Bind(viewModel, panelManager);
 
             return new ModuleInstance(unbindActions.ToArray());

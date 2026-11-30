@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -17,6 +18,9 @@ public class ScrollDragHandle : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     public int CurrentPage { get; private set; }
     private bool isSnapping;
     private float snapVelocity;
+
+    //事件
+    public event Action<int, int> OnPageChanged;
 
     void Awake()
     {
@@ -53,10 +57,12 @@ public class ScrollDragHandle : MonoBehaviour, IBeginDragHandler, IEndDragHandle
     {
         if (pagePositions == null || pagePositions.Length == 0)
             return;
+        int previousPage = CurrentPage;
         CurrentPage = Mathf.Clamp(pageIndex, 0, pagePositions.Length - 1);
         scrollRect.StopMovement();
         snapVelocity = 0f;
         isSnapping = true;
+        OnPageChanged?.Invoke(CurrentPage, previousPage);
     }
 
     public void NextPage() => GoToPage(CurrentPage + 1);
@@ -93,7 +99,9 @@ public class ScrollDragHandle : MonoBehaviour, IBeginDragHandler, IEndDragHandle
         if (scrollRect != null)
         {
             scrollRect.horizontalNormalizedPosition = 0;
+            int previousPage = CurrentPage;
             CurrentPage = 0;
+            OnPageChanged?.Invoke(CurrentPage, previousPage);
         }
     }
 }
