@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Bootstrap : MonoBehaviour
+public class BitMillBootstrap : MonoBehaviour
 {
     [SerializeField]
     private string[] startupModuleIds = Array.Empty<string>();
@@ -15,8 +15,43 @@ public class Bootstrap : MonoBehaviour
     [SerializeField]
     private BitMillRegistryAsset registryAsset;
 
+    public bool ManualStart;
+    private bool bootstraped;
+
     private void Start()
     {
+        if (ManualStart)
+            return;
+        BootstrapBitMillUI();
+    }
+
+    private void OnDestroy()
+    {
+        UnbindModules();
+        panelManger?.UnregisterAllPanel();
+    }
+
+    private void UnbindModules()
+    {
+        for (int index = instances.Count - 1; index >= 0; index--)
+        {
+            try
+            {
+                instances[index].Unbind();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogException(exception, this);
+            }
+        }
+
+        instances.Clear();
+    }
+
+    public void BootstrapBitMillUI()
+    {
+        if (bootstraped)
+            return;
         if (registryAsset == null)
             throw new InvalidOperationException("BitMillBootstrap 未配置 Registry。");
 
@@ -45,28 +80,6 @@ public class Bootstrap : MonoBehaviour
             UnbindModules();
             throw;
         }
-    }
-
-    private void OnDestroy()
-    {
-        UnbindModules();
-        panelManger?.UnregisterAllPanel();
-    }
-
-    private void UnbindModules()
-    {
-        for (int index = instances.Count - 1; index >= 0; index--)
-        {
-            try
-            {
-                instances[index].Unbind();
-            }
-            catch (Exception exception)
-            {
-                Debug.LogException(exception, this);
-            }
-        }
-
-        instances.Clear();
+        bootstraped = true;
     }
 }

@@ -18,8 +18,6 @@ public static class GameConfig
 
         cfg.Tables tables = new cfg.Tables(LoadJson);
         _tables = tables;
-
-        Debug.Log("游戏配置加载完毕");
     }
 
     private static JSONNode LoadJson(string fileName)

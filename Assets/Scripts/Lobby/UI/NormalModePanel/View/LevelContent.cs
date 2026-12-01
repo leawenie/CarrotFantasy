@@ -101,8 +101,13 @@ public class LevelContent : View<NormalModePanelViewModel>
                 createdLevelItems.Add(item);
             }
             UnityEngine.UI.Image img = item.GetComponent<UnityEngine.UI.Image>();
+            UnityEngine.UI.Button btn = item.GetComponent<UnityEngine.UI.Button>();
 
             img.sprite = levelItemImgMap[coverIcon];
+
+            int id = levelId;
+            btn.onClick.RemoveAllListeners();
+            btn.onClick.AddListener(() => LobbyController.Instance.StartBattle(id));
 
             item.SetActive(true);
             canUseItemIdx++;
