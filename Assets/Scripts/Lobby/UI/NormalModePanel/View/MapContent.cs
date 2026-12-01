@@ -1,3 +1,4 @@
+using cfg;
 using Microsoft.Unity.VisualStudio.Editor;
 using UnityEngine;
 
@@ -17,6 +18,7 @@ public class MapContent : View<NormalModePanelViewModel>
         GetGameObjects();
 
         BindBtns();
+        BindConnects();
     }
 
     protected override void OnUnbound()
@@ -34,6 +36,52 @@ public class MapContent : View<NormalModePanelViewModel>
                 Debug.LogWarning("Assets/Resources/Images/Chapter路径存在重名图片");
             }
         }
+    }
+
+    private void BindConnects()
+    {
+        dragHandle.OnPageChanged += OnScrollRectPageChanged;
+    }
+
+    private void OnScrollRectPageChanged(int currentPageIndex, int previousPageIndex)
+    {
+        if (currentPageIndex >= GameConfig.Tables.TbMap.DataList.Count - 1)
+        {
+            goNextLevelBtn.GetComponent<UnityEngine.UI.Image>().color = new Color32(
+                123,
+                123,
+                123,
+                136
+            );
+            goNextLevelBtn.interactable = false;
+        }
+        else if (currentPageIndex == 0)
+        {
+            goPreviousLevelBtn.GetComponent<UnityEngine.UI.Image>().color = new Color32(
+                123,
+                123,
+                123,
+                136
+            );
+            goPreviousLevelBtn.interactable = false;
+        }
+        else
+        {
+            goNextLevelBtn.GetComponent<UnityEngine.UI.Image>().color = new Color32(
+                255,
+                255,
+                255,
+                255
+            );
+            goPreviousLevelBtn.GetComponent<UnityEngine.UI.Image>().color = new Color32(
+                255,
+                255,
+                255,
+                255
+            );
+        }
+        goNextLevelBtn.interactable = true;
+        goPreviousLevelBtn.interactable = true;
     }
 
     private void BindBtns()
@@ -62,6 +110,8 @@ public class MapContent : View<NormalModePanelViewModel>
         InitializedMapContent();
         FindObject<ScrollDragHandle>("LobbyUI/NormalModePanel/MapContent")
             .SetPagePosition(GameConfig.Tables.TbMap.DataList.Count);
+
+        OnScrollRectPageChanged(0, 0);
     }
 
     private void InitializedMapContent()

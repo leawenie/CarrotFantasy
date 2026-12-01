@@ -7,15 +7,21 @@ public class Bootstrap : MonoBehaviour
     [SerializeField]
     private string[] startupModuleIds = Array.Empty<string>();
 
-    private readonly List<ModuleInstance> instances = new();
+    private readonly List<BitMillModuleInstance> instances = new();
 
     //Services
     private PanelManager panelManger;
 
+    [SerializeField]
+    private BitMillRegistryAsset registryAsset;
+
     private void Start()
     {
+        if (registryAsset == null)
+            throw new InvalidOperationException("BitMillBootstrap 未配置 Registry。");
+
         panelManger = new PanelManager();
-        GeneratedRegistry registry = new GeneratedRegistry(panelManger);
+        IBitMillRegistry registry = registryAsset.CreateRegistry(panelManger);
 
         var moduleIds = new HashSet<string>(StringComparer.Ordinal);
 

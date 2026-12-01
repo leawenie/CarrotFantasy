@@ -4,6 +4,8 @@ public class GameManager : MonoBehaviour
 {
     private static GameManager _instance;
 
+    private SceneTeleport teleport;
+
     public static GameManager Instance
     {
         get
@@ -25,10 +27,14 @@ public class GameManager : MonoBehaviour
 
         GameInit();
         DontDestroyOnLoad(this.gameObject);
+
+        teleport = new SceneTeleport();
     }
 
     private void GameInit()
     {
         GameConfig.Load();
     }
+
+    public void StartBattle(int levelId) { }
 }

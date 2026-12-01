@@ -1,13 +1,13 @@
 using System;
 using UnityEngine;
 
-public class ModuleInstance
+public class BitMillModuleInstance
 {
     public string ModuleId { get; private set; }
 
     private Action[] unbindActions;
 
-    public ModuleInstance(params Action[] unbindActions)
+    public BitMillModuleInstance(params Action[] unbindActions)
     {
         this.unbindActions = unbindActions;
     }

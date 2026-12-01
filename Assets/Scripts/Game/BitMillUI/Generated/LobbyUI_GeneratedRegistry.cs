@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
 
-public sealed class GeneratedRegistry
+public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
 {
     private readonly PanelManager panelManager;
 
-    public GeneratedRegistry(PanelManager panelManager)
+    public LobbyUI_GeneratedRegistry(PanelManager panelManager)
     {
         this.panelManager = panelManager ?? throw new ArgumentNullException(nameof(panelManager));
     }
 
-    public ModuleInstance Create(string moduleId)
+    public BitMillModuleInstance Create(string moduleId)
     {
         switch (moduleId)
         {
@@ -23,7 +23,7 @@ public sealed class GeneratedRegistry
         }
     }
 
-    private ModuleInstance CreateModule0()
+    private BitMillModuleInstance CreateModule0()
     {
         var unbindActions = new List<Action>(2);
 
@@ -40,16 +40,16 @@ public sealed class GeneratedRegistry
 
             view0.Bind(viewModel, panelManager);
 
-            return new ModuleInstance(unbindActions.ToArray());
+            return new BitMillModuleInstance(unbindActions.ToArray());
         }
         catch
         {
-            new ModuleInstance(unbindActions.ToArray()).Unbind();
+            new BitMillModuleInstance(unbindActions.ToArray()).Unbind();
             throw;
         }
     }
 
-    private ModuleInstance CreateModule1()
+    private BitMillModuleInstance CreateModule1()
     {
         var unbindActions = new List<Action>(4);
 
@@ -76,11 +76,11 @@ public sealed class GeneratedRegistry
             view1.Bind(viewModel, panelManager);
             view2.Bind(viewModel, panelManager);
 
-            return new ModuleInstance(unbindActions.ToArray());
+            return new BitMillModuleInstance(unbindActions.ToArray());
         }
         catch
         {
-            new ModuleInstance(unbindActions.ToArray()).Unbind();
+            new BitMillModuleInstance(unbindActions.ToArray()).Unbind();
             throw;
         }
     }

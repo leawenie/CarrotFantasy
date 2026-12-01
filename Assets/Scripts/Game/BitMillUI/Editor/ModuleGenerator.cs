@@ -1,30 +1,137 @@
+using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-public struct Module
+public struct BitMillModule
 {
     public string ModuleId;
-    public System.Collections.Generic.List<string> ModelTypeNames;
+    public List<string> ModelTypeNames;
     public string ViewModelTypeName;
-    public System.Collections.Generic.List<string> ViewTypeNames;
+    public List<string> ViewTypeNames;
+}
+
+public struct BitMillEditorConfig
+{
+    public string UIPath;
+    public string OutputPath;
+    public string instanceName;
 }
 
 public static class ModuleGenerator
 {
-    public static string BuildRegistrySource(System.Collections.Generic.List<Module> list)
+    private static readonly BitMillEditorConfig[] configs =
     {
+        new BitMillEditorConfig
+        {
+            UIPath = "Assets/Scripts/Lobby/UI",
+            OutputPath = "Assets/Scripts/Game/BitMillUI/Generated/LobbyUI_GeneratedRegistry.cs",
+            instanceName = "LobbyUI",
+        },
+        new BitMillEditorConfig
+        {
+            UIPath = "Assets/Scripts/Battle/UI",
+            OutputPath = "Assets/Scripts/Game/BitMillUI/Generated/BattleUI_GeneratedRegistry.cs",
+            instanceName = "BattleUI",
+        },
+    };
+
+    [MenuItem("Tools/BitMillUI/Generate Registry")]
+    public static void Generate()
+    {
+        foreach (BitMillEditorConfig config in configs)
+        {
+            if (!Directory.Exists(config.UIPath))
+            {
+                Debug.LogError(
+                    $"BitMillUI '{config.instanceName}' 找不到 UI 目录：{config.UIPath}"
+                );
+                continue;
+            }
+
+            var modules = new List<BitMillModule>();
+            string[] modulePaths = Directory.GetDirectories(config.UIPath);
+            Array.Sort(modulePaths, StringComparer.Ordinal);
+
+            foreach (string modulePath in modulePaths)
+            {
+                string moduleName = Path.GetFileName(modulePath);
+                string viewModelTypeName = $"{moduleName}ViewModel";
+                string viewModelPath = Path.Combine(modulePath, $"{viewModelTypeName}.cs");
+
+                if (!File.Exists(viewModelPath))
+                    continue;
+
+                modules.Add(
+                    new BitMillModule
+                    {
+                        ModuleId = moduleName,
+                        ViewModelTypeName = viewModelTypeName,
+                        ModelTypeNames = GetScriptTypeNames(Path.Combine(modulePath, "Model")),
+                        ViewTypeNames = GetScriptTypeNames(Path.Combine(modulePath, "View")),
+                    }
+                );
+            }
+
+            string source = BuildRegistrySource(modules, config.instanceName);
+
+            string outputDirectory = Path.GetDirectoryName(config.OutputPath);
+            if (!string.IsNullOrEmpty(outputDirectory))
+                Directory.CreateDirectory(outputDirectory);
+
+            File.WriteAllText(config.OutputPath, source);
+            AssetDatabase.ImportAsset(config.OutputPath);
+        }
+    }
+
+    private static List<string> GetScriptTypeNames(string folderPath)
+    {
+        var typeNames = new List<string>();
+
+        if (!Directory.Exists(folderPath))
+            return typeNames;
+
+        string[] scriptPaths = Directory.GetFiles(folderPath, "*.cs");
+        Array.Sort(scriptPaths, StringComparer.Ordinal);
+
+        foreach (string scriptPath in scriptPaths)
+        {
+            typeNames.Add(Path.GetFileNameWithoutExtension(scriptPath));
+        }
+
+        return typeNames;
+    }
+
+    public static string BuildRegistrySource(List<BitMillModule> modules, string instanceName)
+    {
+        string registryTypeName = $"{instanceName}_GeneratedRegistry";
+
+        if (
+            string.IsNullOrWhiteSpace(instanceName)
+            || !System.Text.RegularExpressions.Regex.IsMatch(
+                registryTypeName,
+                @"\A[A-Za-z_][A-Za-z0-9_]*\z"
+            )
+        )
+        {
+            throw new ArgumentException(
+                "实例名必须以英文字母或下划线开头，并且只能包含英文字母、数字和下划线。",
+                nameof(instanceName)
+            );
+        }
+
         var source = new StringBuilder();
 
         source.AppendLine("using System;");
         source.AppendLine("using System.Collections.Generic;");
         source.AppendLine();
-        source.AppendLine("public sealed class GeneratedRegistry");
+        source.AppendLine($"public sealed class {registryTypeName} : IBitMillRegistry");
         source.AppendLine("{");
         source.AppendLine("    private readonly PanelManager panelManager;");
         source.AppendLine();
-        source.AppendLine("    public GeneratedRegistry(PanelManager panelManager)");
+        source.AppendLine($"    public {registryTypeName}(PanelManager panelManager)");
         source.AppendLine("    {");
         source.AppendLine(
             "        this.panelManager = panelManager"
@@ -32,16 +139,18 @@ public static class ModuleGenerator
         );
         source.AppendLine("    }");
         source.AppendLine();
-        source.AppendLine("    public ModuleInstance Create(string moduleId)");
+        source.AppendLine("    public BitMillModuleInstance Create(string moduleId)");
         source.AppendLine("    {");
         source.AppendLine("        switch (moduleId)");
         source.AppendLine("        {");
 
-        for (int moduleIndex = 0; moduleIndex < list.Count; moduleIndex++)
+        for (int moduleIndex = 0; moduleIndex < modules.Count; moduleIndex++)
         {
-            string moduleId = list[moduleIndex]
+            string moduleId = modules[moduleIndex]
                 .ModuleId.Replace("\\", "\\\\")
-                .Replace("\"", "\\\"");
+                .Replace("\"", "\\\"")
+                .Replace("\r", "\\r")
+                .Replace("\n", "\\n");
 
             source.AppendLine($"            case \"{moduleId}\":");
             source.AppendLine($"                return CreateModule{moduleIndex}();");
@@ -55,21 +164,21 @@ public static class ModuleGenerator
         source.AppendLine("        }");
         source.AppendLine("    }");
 
-        for (int moduleIndex = 0; moduleIndex < list.Count; moduleIndex++)
+        for (int moduleIndex = 0; moduleIndex < modules.Count; moduleIndex++)
         {
-            Module module = list[moduleIndex];
+            BitMillModule module = modules[moduleIndex];
             int viewCount = module.ViewTypeNames.Count;
             int unbindCapacity = viewCount > 0 ? viewCount + 1 : 0;
 
             source.AppendLine();
-            source.AppendLine($"    private ModuleInstance CreateModule{moduleIndex}()");
+            source.AppendLine($"    private BitMillModuleInstance CreateModule{moduleIndex}()");
             source.AppendLine("    {");
             source.AppendLine($"        var unbindActions = new List<Action>({unbindCapacity});");
             source.AppendLine();
             source.AppendLine("        try");
             source.AppendLine("        {");
 
-            var modelVariables = new System.Collections.Generic.List<string>();
+            var modelVariables = new List<string>();
 
             for (int modelIndex = 0; modelIndex < module.ModelTypeNames.Count; modelIndex++)
             {
@@ -81,6 +190,7 @@ public static class ModuleGenerator
             }
 
             string modelArguments = string.Join(", ", modelVariables);
+
             source.AppendLine($"            var viewModel = new {module.ViewModelTypeName}();");
             source.AppendLine($"            viewModel.BindModels({modelArguments});");
 
@@ -89,7 +199,7 @@ public static class ModuleGenerator
                 source.AppendLine();
                 source.AppendLine("            var panelLifecycle = new ModulePanelLifecycle();");
 
-                // 先创建所有 View，并将它们接入同一个模块的面板通知。
+                // 所有 View 先接入模块面板通知，再执行各自的 OnBound。
                 for (int viewIndex = 0; viewIndex < viewCount; viewIndex++)
                 {
                     string variableName = $"view{viewIndex}";
@@ -102,13 +212,12 @@ public static class ModuleGenerator
                     source.AppendLine($"            unbindActions.Add({variableName}.UnBind);");
                 }
 
-                // 清理时倒序执行，所以这一项会在各个 View 的 UnBind 之前执行。
+                // 清理倒序执行，因此面板会先于所有 View 注销。
                 source.AppendLine(
                     "            unbindActions.Add(panelLifecycle.UnregisterPanels);"
                 );
                 source.AppendLine();
 
-                // Bind 会调用 OnBound，业务可以在其中注册面板。
                 for (int viewIndex = 0; viewIndex < viewCount; viewIndex++)
                 {
                     source.AppendLine(
@@ -118,11 +227,15 @@ public static class ModuleGenerator
             }
 
             source.AppendLine();
-            source.AppendLine("            return new ModuleInstance(unbindActions.ToArray());");
+            source.AppendLine(
+                "            return new BitMillModuleInstance(unbindActions.ToArray());"
+            );
             source.AppendLine("        }");
             source.AppendLine("        catch");
             source.AppendLine("        {");
-            source.AppendLine("            new ModuleInstance(unbindActions.ToArray()).Unbind();");
+            source.AppendLine(
+                "            new BitMillModuleInstance(unbindActions.ToArray()).Unbind();"
+            );
             source.AppendLine("            throw;");
             source.AppendLine("        }");
             source.AppendLine("    }");
@@ -130,63 +243,5 @@ public static class ModuleGenerator
 
         source.AppendLine("}");
         return source.ToString();
-    }
-
-    private const string outputPath =
-        "Assets/Scripts/Game/BitMillUI/Generated/GeneratedRegistry.cs";
-
-    private const string uiPath = "Assets/Scripts/UI";
-
-    [MenuItem("Tools/BitMillUI/Generate Registry")]
-    public static void Generate()
-    {
-        if (!Directory.Exists(uiPath))
-        {
-            Debug.LogError($"BitMillUI 找不到 UI 目录：{uiPath}");
-            return;
-        }
-
-        System.Collections.Generic.List<Module> moduleList = new();
-
-        foreach (string modulePath in Directory.GetDirectories("Assets/Scripts/UI"))
-        {
-            string moduleName = Path.GetFileName(modulePath);
-            string viewModelTypeName = $"{moduleName}ViewModel";
-            string viewModelPath = Path.Combine(modulePath, $"{viewModelTypeName}.cs");
-            if (!File.Exists(viewModelPath))
-                continue;
-
-            string modelFolderPath = Path.Combine(modulePath, "Model");
-            string viewFolderPath = Path.Combine(modulePath, "View");
-
-            Module module = new Module
-            {
-                ModuleId = moduleName,
-                ViewModelTypeName = viewModelTypeName,
-                ModelTypeNames = new(),
-                ViewTypeNames = new(),
-            };
-
-            if (Directory.Exists(modelFolderPath))
-            {
-                foreach (string path in Directory.GetFiles(modelFolderPath, "*.cs"))
-                    module.ModelTypeNames.Add(Path.GetFileNameWithoutExtension(path));
-            }
-
-            if (Directory.Exists(viewFolderPath))
-            {
-                string[] viewPaths = Directory.GetFiles(viewFolderPath, "*.cs");
-                System.Array.Sort(viewPaths, System.StringComparer.Ordinal);
-
-                foreach (string path in viewPaths)
-                    module.ViewTypeNames.Add(Path.GetFileNameWithoutExtension(path));
-            }
-            if (module.ViewTypeNames.Count <= 0)
-                continue;
-            moduleList.Add(module);
-        }
-        string source = BuildRegistrySource(moduleList);
-        System.IO.File.WriteAllText(outputPath, source);
-        AssetDatabase.ImportAsset(outputPath);
     }
 }
