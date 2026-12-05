@@ -22,11 +22,21 @@ public partial class Tables
     /// 关卡配置表
     /// </summary>
     public TbLevel TbLevel {get; }
+    /// <summary>
+    /// 障碍物配置表
+    /// </summary>
+    public TbObstacle TbObstacle {get; }
+    /// <summary>
+    /// 炮台配置表
+    /// </summary>
+    public TbTurret TbTurret {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
     {
         TbMap = new TbMap(loader("tbmap"));
         TbLevel = new TbLevel(loader("tblevel"));
+        TbObstacle = new TbObstacle(loader("tbobstacle"));
+        TbTurret = new TbTurret(loader("tbturret"));
         ResolveRef();
     }
     
@@ -34,6 +44,8 @@ public partial class Tables
     {
         TbMap.ResolveRef(this);
         TbLevel.ResolveRef(this);
+        TbObstacle.ResolveRef(this);
+        TbTurret.ResolveRef(this);
     }
 }
 

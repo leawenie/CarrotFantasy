@@ -1,0 +1,70 @@
+using UnityEngine;
+
+public class GridManager
+{
+    private static GridManager _instance;
+    public static GridManager Instance
+    {
+        get
+        {
+            if (_instance == null)
+                _instance = new GridManager();
+            return _instance;
+        }
+    }
+
+    private System.Collections.Generic.Dictionary<int, GridItem> grids = new();
+
+    public void CreateGrid(int gridIndex, cfg.GridMark gridMark, Vector3 gridPos)
+    {
+        GameObject grid = AssetProvider.Instance.Pool.Get(AssetProvider.Instance.GridPrefab);
+        grid.transform.SetParent(AssetProvider.Instance.GridRoot);
+
+        grid.transform.position = gridPos;
+        grid.name = $"grid_{gridIndex}";
+
+        GridItem gridItem = grid.GetComponent<GridItem>();
+
+        gridItem.Init(gridIndex, gridMark);
+        grid.SetActive(true);
+        gridItem.StartHighLight();
+
+        grids.Add(gridIndex, gridItem);
+    }
+
+    public void ClearGrids()
+    {
+        foreach (GridItem gridItem in grids.Values)
+        {
+            if (gridItem == null)
+                continue;
+
+            gridItem.Rest();
+            AssetProvider.Instance.Pool.Release(gridItem.gameObject);
+        }
+        grids.Clear();
+    }
+
+    #region 障碍物部分
+
+    public void PutObstacleInGrid(int gridIndex, int obstacleId)
+    {
+        if (!grids.TryGetValue(gridIndex, out GridItem gridItem))
+            throw new System.InvalidOperationException($"Id为{gridIndex}的格子不存在");
+        gridItem = grids[gridIndex];
+        gridItem.AddObstacle(obstacleId);
+    }
+
+    #endregion
+
+    #region 炮台部分
+    public void BuildTurretInGrid(int gridIndex, int turretId)
+    {
+        if (!grids.TryGetValue(gridIndex, out GridItem gridItem))
+            throw new System.InvalidOperationException($"Id为{gridIndex}的格子不存在");
+        gridItem = grids[gridIndex];
+        gridItem.AddTurret(turretId);
+    }
+
+    #endregion
+}

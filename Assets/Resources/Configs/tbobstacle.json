@@ -1,0 +1,422 @@
+[
+  {
+    "obstacleId": 1001,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1001"
+  },
+  {
+    "obstacleId": 1002,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      },
+      {
+        "x": -1,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1002"
+  },
+  {
+    "obstacleId": 1003,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1003"
+  },
+  {
+    "obstacleId": 1004,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1004"
+  },
+  {
+    "obstacleId": 1005,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1005"
+  },
+  {
+    "obstacleId": 1006,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1006"
+  },
+  {
+    "obstacleId": 1007,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1007"
+  },
+  {
+    "obstacleId": 1008,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1008"
+  },
+  {
+    "obstacleId": 1009,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_1009"
+  },
+  {
+    "obstacleId": 2001,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2001"
+  },
+  {
+    "obstacleId": 2002,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2002"
+  },
+  {
+    "obstacleId": 2003,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2003"
+  },
+  {
+    "obstacleId": 2004,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2004"
+  },
+  {
+    "obstacleId": 2005,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2005"
+  },
+  {
+    "obstacleId": 2006,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2006"
+  },
+  {
+    "obstacleId": 2007,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2007"
+  },
+  {
+    "obstacleId": 2008,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2008"
+  },
+  {
+    "obstacleId": 2009,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2009"
+  },
+  {
+    "obstacleId": 2010,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_2010"
+  },
+  {
+    "obstacleId": 3001,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 1
+      },
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3001"
+  },
+  {
+    "obstacleId": 3002,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3002"
+  },
+  {
+    "obstacleId": 3003,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": 0,
+        "y": 1
+      },
+      {
+        "x": 1,
+        "y": 1
+      },
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      },
+      {
+        "x": 0,
+        "y": -1
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3003_0"
+  },
+  {
+    "obstacleId": 3004,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3004"
+  },
+  {
+    "obstacleId": 3005,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3005"
+  },
+  {
+    "obstacleId": 3006,
+    "obstacleAffctGridsOffset": [
+      {
+        "x": -1,
+        "y": 0
+      },
+      {
+        "x": 1,
+        "y": 0
+      }
+    ],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3006"
+  },
+  {
+    "obstacleId": 3007,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3007"
+  },
+  {
+    "obstacleId": 3008,
+    "obstacleAffctGridsOffset": [],
+    "component": "",
+    "animationController": "",
+    "obstacleIcon": "Obstacle_3008"
+  }
+]

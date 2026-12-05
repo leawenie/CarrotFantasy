@@ -25,6 +25,8 @@ public sealed partial class LevelConfig : Luban.BeanBase
         MapId_Ref = null;
         { if(!_buf["levelCoverIcon"].IsString) { throw new SerializationException(); }  LevelCoverIcon = _buf["levelCoverIcon"]; }
         { if(!_buf["wave"].IsNumber) { throw new SerializationException(); }  Wave = _buf["wave"]; }
+        { if(!_buf["LevelMapEditorData"].IsObject) { throw new SerializationException(); }  LevelMapEditorData = global::cfg.MapEditorDataConfig.DeserializeMapEditorDataConfig(_buf["LevelMapEditorData"]);  }
+        { var __json0 = _buf["canUseTurrets"]; if(!__json0.IsArray) { throw new SerializationException(); } CanUseTurrets = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  CanUseTurrets.Add(__v0); }   }
     }
 
     public static LevelConfig DeserializeLevelConfig(JSONNode _buf)
@@ -49,6 +51,14 @@ public sealed partial class LevelConfig : Luban.BeanBase
     /// 本关波次
     /// </summary>
     public readonly int Wave;
+    /// <summary>
+    /// 地图编辑数据
+    /// </summary>
+    public readonly MapEditorDataConfig LevelMapEditorData;
+    /// <summary>
+    /// 本关可用炮台列表
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> CanUseTurrets;
    
     public const int __ID__ = -1308229690;
     public override int GetTypeId() => __ID__;
@@ -56,6 +66,7 @@ public sealed partial class LevelConfig : Luban.BeanBase
     public  void ResolveRef(Tables tables)
     {
         MapId_Ref = tables.TbMap.GetOrDefault(MapId);
+        LevelMapEditorData?.ResolveRef(tables);
     }
 
     public override string ToString()
@@ -65,6 +76,8 @@ public sealed partial class LevelConfig : Luban.BeanBase
         + "mapId:" + MapId + ","
         + "levelCoverIcon:" + LevelCoverIcon + ","
         + "wave:" + Wave + ","
+        + "LevelMapEditorData:" + LevelMapEditorData + ","
+        + "canUseTurrets:" + Luban.StringUtil.CollectionToString(CanUseTurrets) + ","
         + "}";
     }
 }

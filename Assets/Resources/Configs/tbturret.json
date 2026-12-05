@@ -1,0 +1,46 @@
+[
+  {
+    "turretId": 1001,
+    "attackRange": [
+      2.5,
+      4,
+      5.5
+    ],
+    "upgradeCost": [
+      100,
+      200,
+      300
+    ],
+    "demolishCost": [
+      80,
+      160,
+      240
+    ],
+    "buildButtonIcon": [
+      "Turret1001_Can",
+      "Turret1001_Cant"
+    ]
+  },
+  {
+    "turretId": 1002,
+    "attackRange": [
+      2.5,
+      4,
+      5.5
+    ],
+    "upgradeCost": [
+      100,
+      200,
+      300
+    ],
+    "demolishCost": [
+      80,
+      160,
+      240
+    ],
+    "buildButtonIcon": [
+      "Turret1002_Can",
+      "Turret1002_Cant"
+    ]
+  }
+]

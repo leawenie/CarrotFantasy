@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Obstacle3003
+  m_Controller: {fileID: 9100000, guid: 83d8463c8352f2b4fb7acff790151204, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 4fc9a446e47a8ac4a93657e49cd0b1dc, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f552ee299a07bd649b409bb3888dcd5f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: f552ee299a07bd649b409bb3888dcd5f, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: f552ee299a07bd649b409bb3888dcd5f, type: 2}
