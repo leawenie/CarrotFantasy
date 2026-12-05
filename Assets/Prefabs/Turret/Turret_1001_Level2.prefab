@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8411062054450037113}
+  - component: {fileID: -4400495690275373117}
   m_Layer: 0
   m_Name: Turret_1001_Level2
   m_TagString: Untagged
@@ -34,6 +35,20 @@ Transform:
   - {fileID: 4020977339988200554}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-4400495690275373117
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7038787851993403022}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e829bb8b4a9d7940a0b0fce11d035bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Turret1001
+  Selected: 0
+  attackRangeVisual: {fileID: 9104507317779237026}
 --- !u!1 &7248560710557613868
 GameObject:
   m_ObjectHideFlags: 0

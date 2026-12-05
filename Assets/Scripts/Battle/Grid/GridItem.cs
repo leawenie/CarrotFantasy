@@ -25,7 +25,8 @@ public class GridItem : MonoBehaviour
 
         GridIndex = index;
         GridMark = gridMark;
-        hasTurret = false;
+        HasTurret = false;
+        HasObstacle = false;
 
         initialized = true;
     }
@@ -56,10 +57,11 @@ public class GridItem : MonoBehaviour
     //障碍物
     [SerializeField]
     private Transform obstacleRoot;
+    public bool HasObstacle;
 
     public void AddObstacle(int obstacleId)
     {
-        if (!initialized || GridMark != cfg.GridMark.ObstacleSet)
+        if (!initialized || GridMark != cfg.GridMark.ObstacleSet || HasObstacle)
             return;
 
         startHighLight.SetActive(false);
@@ -77,20 +79,21 @@ public class GridItem : MonoBehaviour
             obstacleItem.Rest();
         };
         obstacle.SetActive(true);
+        HasObstacle = true;
     }
 
     //炮台
     [SerializeField]
     private Transform turretRoot;
-    private bool hasTurret;
+    public bool HasTurret { get; private set; }
+    public Turret Turret { get; private set; }
 
     //这里只是建造
     public void AddTurret(int turretId)
     {
-        if (!initialized || GridMark != cfg.GridMark.Buildalbe || hasTurret)
+        if (!initialized || GridMark != cfg.GridMark.Buildalbe || HasTurret)
             return;
 
-        // GameObject turretInstanceList =
         if (
             !AssetProvider.Instance.TurretPrefabMap.TryGetValue(
                 turretId,
@@ -100,9 +103,36 @@ public class GridItem : MonoBehaviour
             throw new System.InvalidOperationException($"不存在Id为{turretId}的炮台预制体");
 
         GameObject turretPrefab = turretPrefabList[0]; //0是一级，即刚刚建造出来的样子
-        GameObject instance = GameObject.Instantiate(turretPrefab, turretRoot, false);
+        GameObject instance = AssetProvider.Instance.Pool.Get(turretPrefab);
+        instance.transform.SetParent(turretRoot, false);
+        instance.transform.position = turretRoot.transform.position;
+        Turret turret = instance.GetComponent<Turret>();
+        turret.Init(GridIndex, turretId);
+        restAction += () =>
+        {
+            turret.Rest();
+            AssetProvider.Instance.Pool.Release(instance);
+        };
 
-        hasTurret = true;
+        HasTurret = true;
+        Turret = turret;
+        instance.SetActive(true);
+    }
+
+    public void UpgradeTurret()
+    {
+        if (Turret == null)
+            return;
+        Turret.Upgrade();
+    }
+
+    public void DemolishTurret()
+    {
+        if (Turret == null)
+            return;
+        Turret.Demolish();
+        HasTurret = false;
+        Turret = null;
     }
 
     #endregion

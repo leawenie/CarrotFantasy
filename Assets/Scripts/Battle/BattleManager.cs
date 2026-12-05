@@ -38,7 +38,7 @@ public class BattleManager : MonoBehaviour
             throw new System.InvalidOperationException($"不存在Id为{levelId}的关卡配置");
 
         session.StartBattle(levelId); //拉起战斗会话
-        interaction.Init(levelConfig.CanUseTurrets); //启动交互系统
+        interaction.Init(levelId); //启动交互系统
         uiBootstrap.BootstrapBitMillUI(); //启动局内UI
     }
 }

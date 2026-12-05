@@ -89,4 +89,7 @@ public class AssetProvider : MonoBehaviour
             InitTurretBuildIconMap();
         return turretBuildIconMap.TryGetValue(iconName, out sprite);
     }
+
+    [Header("升级部分")]
+    public GameObject UpgradePanelPrefab;
 }

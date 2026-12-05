@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,22 +11,21 @@ public sealed class BattleInteraction : MonoBehaviour
 
     private int gridLayerMask;
     private Camera rayCastCamera;
-    private IReadOnlyList<int> canUseTurret;
+    private int levelId;
 
     [Header("交互物体资源")]
     public Transform InteractionAssetRoot;
     private GameObject gridBuildPanel;
+    private GameObject upgradePanel;
 
-    public void Init(IReadOnlyList<int> canUseTurret)
+    public void Init(int levelId)
     {
         if (initialized)
-            return;
-        if (canUseTurret == null)
             return;
 
         gridLayerMask = LayerMask.GetMask("Grid");
         rayCastCamera = Camera.main;
-        this.canUseTurret = canUseTurret;
+        this.levelId = levelId;
 
         InitAsset();
 
@@ -34,21 +34,40 @@ public sealed class BattleInteraction : MonoBehaviour
 
     private void InitAsset()
     {
-        //建造面板
+        #region 建造面板
+
         gridBuildPanel = GameObject.Instantiate(
             AssetProvider.Instance.GridBuildPrefab,
             InteractionAssetRoot,
             false
         );
-        Canvas canvas = gridBuildPanel.GetComponent<Canvas>();
-        if (canvas.renderMode == RenderMode.WorldSpace)
+        if (gridBuildPanel.GetComponent<Canvas>().renderMode == RenderMode.WorldSpace)
             gridBuildPanel.GetComponent<Canvas>().worldCamera = rayCastCamera;
 
         //根据关卡配置交互系统建造面板的按钮
         GridBuild gridBuild = gridBuildPanel.GetComponent<GridBuild>();
-        gridBuild.UpdateBuildBtn(canUseTurret, BuildTurret);
+        gridBuild.Init(levelId);
+        gridBuild.UpdateBuildBtn(BuildTurret);
 
         gridBuildPanel.SetActive(false);
+
+        #endregion
+
+        #region 升级面板
+
+        upgradePanel = GameObject.Instantiate(
+            AssetProvider.Instance.UpgradePanelPrefab,
+            InteractionAssetRoot,
+            false
+        );
+        if (upgradePanel.GetComponent<Canvas>().renderMode == RenderMode.WorldSpace)
+            upgradePanel.GetComponent<Canvas>().worldCamera = rayCastCamera;
+
+        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
+        upgradePanelScript.BindUpgradeAndDemolishFunc(UpgradeTurret, DemolishTurret);
+
+        upgradePanel.SetActive(false);
+        #endregion
     }
 
     void Update()
@@ -76,10 +95,44 @@ public sealed class BattleInteraction : MonoBehaviour
         }
     }
 
-    #region 建造部分
+    #region 升级部分
 
-    private GameObject lastBuildPanelTarget;
-    private int currentBuildableGridIndex;
+    private void HandleUpgradeTurret()
+    {
+        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
+        upgradePanelScript.ShowUpgradePanel();
+    }
+
+    public void UpgradeTurret()
+    {
+        if (GridManager.Instance.InteractionFocusGrid == null)
+            return;
+        if (GridManager.Instance.InteractionFocusGrid.Turret == null)
+            return;
+        GridManager.Instance.UpgradeTurret();
+    }
+
+    public void DemolishTurret()
+    {
+        if (GridManager.Instance.InteractionFocusGrid == null)
+            return;
+        if (GridManager.Instance.InteractionFocusGrid.Turret == null)
+            return;
+        GridManager.Instance.DemolishTurret();
+
+        HideAndRestUpgradePanel();
+        GridManager.Instance.SetInteractionFocusGrid(-1);
+    }
+
+    private void HideAndRestUpgradePanel()
+    {
+        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
+        upgradePanelScript.HideUpgradePanel();
+    }
+
+    #endregion
+
+    #region 右键交互
 
     public void HandleRightClick(Vector2 screenPosition)
     {
@@ -90,32 +143,46 @@ public sealed class BattleInteraction : MonoBehaviour
         {
             GameObject target = obstacleHit.collider.gameObject;
             GridItem gridItem = target.GetComponent<GridItem>();
+
+            if (GridManager.Instance.InteractionFocusGrid == gridItem)
+            {
+                GridManager.Instance.SetInteractionFocusGrid(-1);
+                HideAndRestBuildPanel();
+                HideAndRestUpgradePanel();
+                return;
+            }
+            else
+            {
+                GridManager.Instance.SetInteractionFocusGrid(gridItem.GridIndex);
+            }
             switch (gridItem.GridMark)
             {
                 case cfg.GridMark.Buildalbe:
-                    RightClickBuildalbe(gridItem, obstacleHit);
+                    RightClickBuildalbe(obstacleHit);
                     break;
                 case cfg.GridMark.Unbuildable:
-                    ShowCantBuildMark(gridItem);
+                    ShowCantBuildMark();
                     break;
                 case cfg.GridMark.ObstacleSet:
-                    ShowCantBuildMark(gridItem);
+                    ShowCantBuildMark();
                     break;
                 case cfg.GridMark.Affected:
-                    ShowCantBuildMark(gridItem);
+                    ShowCantBuildMark();
                     break;
                 case cfg.GridMark.RoadPoint:
-                    ShowCantBuildMark(gridItem);
+                    ShowCantBuildMark();
                     break;
             }
         }
     }
 
-    private void ShowCantBuildMark(GridItem gridItem)
+    private void ShowCantBuildMark()
     {
-        if (gridItem.GridMark == cfg.GridMark.Buildalbe)
+        if (GridManager.Instance.InteractionFocusGrid.GridMark == cfg.GridMark.Buildalbe)
             return;
-        GameObject cantMark = gridItem.gameObject.transform.Find("CantBuild").gameObject;
+        GameObject cantMark = GridManager
+            .Instance.InteractionFocusGrid.gameObject.transform.Find("CantBuild")
+            .gameObject;
         if (cantMark.activeSelf == false)
             StartCoroutine(SetActiveDuration(cantMark, true, 2));
     }
@@ -139,47 +206,64 @@ public sealed class BattleInteraction : MonoBehaviour
         go.SetActive(!active);
     }
 
-    private void RightClickBuildalbe(GridItem gridItem, RaycastHit2D obstacleHit)
+    private void RightClickBuildalbe(RaycastHit2D obstacleHit)
     {
+        GridItem gridItem = GridManager.Instance.InteractionFocusGrid;
         if (gridItem.GridMark != cfg.GridMark.Buildalbe)
             return;
 
-        if (lastBuildPanelTarget == obstacleHit.collider.gameObject)
+        if (gridItem.HasTurret)
         {
-            currentBuildableGridIndex = -1;
+            HandleUpgradeTurret();
             gridBuildPanel.SetActive(false);
         }
         else
         {
-            Transform buildPanelRoot = gridItem.gameObject.transform.Find("TurretBuildRoot");
+            HandleBuildTurret(obstacleHit);
+            upgradePanel.SetActive(false);
+        }
+    }
+
+    #endregion
+
+    #region 建造部分
+
+    private void HandleBuildTurret(RaycastHit2D obstacleHit)
+    {
+        if (GridManager.Instance.InteractionFocusGrid == obstacleHit.collider.gameObject)
+        {
+            gridBuildPanel.SetActive(!gridBuildPanel.activeSelf);
+        }
+        else
+        {
+            Transform buildPanelRoot =
+                GridManager.Instance.InteractionFocusGrid.gameObject.transform.Find(
+                    "TurretBuildRoot"
+                );
 
             gridBuildPanel.transform.position = buildPanelRoot.transform.position;
             gridBuildPanel.SetActive(true);
-            lastBuildPanelTarget = gridItem.gameObject;
-            currentBuildableGridIndex = gridItem.GridIndex;
         }
     }
 
     public void BuildTurret(int turretId)
     {
-        if (currentBuildableGridIndex == -1)
+        if (GridManager.Instance.InteractionFocusGrid == null)
             return;
-        GridManager.Instance.BuildTurretInGrid(currentBuildableGridIndex, turretId);
+        GridManager.Instance.BuildTurretInGrid(turretId);
+        HideAndRestBuildPanel();
+        GridManager.Instance.SetInteractionFocusGrid(-1);
+    }
+
+    private void HideAndRestBuildPanel()
+    {
+        gridBuildPanel.SetActive(false);
     }
 
     private void UpdateCanBuild()
     {
-        Dictionary<int, bool> paraDict = new();
-        int playerCash = 1000;
-        foreach (int turretId in canUseTurret)
-        {
-            cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
-            int buildCost = config.UpgradeCost[0];
-            paraDict[turretId] = buildCost <= playerCash;
-        }
-
         GridBuild gridBuild = gridBuildPanel.GetComponent<GridBuild>();
-        gridBuild.UpdateCanBuild(paraDict);
+        gridBuild.UpdateCanBuild();
     }
 
     #endregion

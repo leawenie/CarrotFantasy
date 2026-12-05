@@ -4,20 +4,40 @@ using UnityEngine.UI;
 
 public class GridBuild : MonoBehaviour
 {
+    private bool initialized;
+    private cfg.LevelConfig levelConfig;
+
+    public void Init(int levelId)
+    {
+        if (initialized)
+            return;
+
+        levelConfig = GameConfig.Tables.TbLevel.Get(levelId);
+        if (levelConfig == null)
+            throw new System.ArgumentNullException(nameof(levelConfig));
+
+        initialized = true;
+    }
+
+    public void Rest()
+    {
+        initialized = false;
+        levelConfig = null;
+    }
+
     [SerializeField]
     private GameObject btnTmp;
 
-    public void UpdateBuildBtn(
-        System.Collections.Generic.IReadOnlyList<int> canUseTurrets,
-        Action<int> buildTurret
-    )
+    public void UpdateBuildBtn(Action<int> buildTurret)
     {
+        if (!initialized)
+            return;
+
         foreach (Transform transform in btnTmp.transform.parent)
         {
             transform.gameObject.SetActive(false);
         }
-
-        foreach (int turretId in canUseTurrets)
+        foreach (int turretId in levelConfig.CanUseTurrets)
         {
             Transform buttonOwner = btnTmp.transform.parent.Find($"turret{turretId}");
             if (buttonOwner == null)
@@ -46,20 +66,23 @@ public class GridBuild : MonoBehaviour
         }
     }
 
-    public void UpdateCanBuild(
-        System.Collections.Generic.IReadOnlyDictionary<int, bool> canBuildMap
-    )
+    public void UpdateCanBuild()
     {
-        foreach (int turretId in canBuildMap.Keys)
+        if (!initialized)
+            return;
+        int playerGold = 1000;
+        foreach (int turretId in levelConfig.CanUseTurrets)
         {
+            cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
+            if (config == null)
+                continue;
             Transform buttonOwner = btnTmp.transform.parent.Find($"turret{turretId}");
             if (buttonOwner == null)
                 continue;
+
             Image img = buttonOwner.GetComponent<Image>();
 
-            cfg.TurretConfig config = GameConfig.Tables.TbTurret.DataMap[turretId];
-            bool canBuild = canBuildMap[turretId];
-            Debug.Log(config.BuildButtonIcon[canBuild ? 0 : 1]);
+            bool canBuild = playerGold >= config.UpgradeCost[0];
             AssetProvider.Instance.GetTurretBuildIcon(
                 config.BuildButtonIcon[canBuild ? 0 : 1],
                 out Sprite sprite

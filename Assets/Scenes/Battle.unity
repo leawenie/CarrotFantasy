@@ -794,6 +794,7 @@ MonoBehaviour:
     - {fileID: 7445027740086833983, guid: c2800f77c274d744db23f8a41fd6cc4f, type: 3}
     - {fileID: 8125959988842303088, guid: 755b101be84a371409fdfa5a97bfcd58, type: 3}
     - {fileID: 1575134068965420292, guid: 06fdc20f0341ad648a14214706722f39, type: 3}
+  UpgradePanelPrefab: {fileID: 7038845625127348905, guid: d82ccdf8625f2554ebdecc696cd1601f, type: 3}
 --- !u!1 &2140778900
 GameObject:
   m_ObjectHideFlags: 0

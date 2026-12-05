@@ -14,6 +14,7 @@ public class GridManager
     }
 
     private System.Collections.Generic.Dictionary<int, GridItem> grids = new();
+    public GridItem InteractionFocusGrid { get; private set; }
 
     public void CreateGrid(int gridIndex, cfg.GridMark gridMark, Vector3 gridPos)
     {
@@ -45,25 +46,59 @@ public class GridManager
         grids.Clear();
     }
 
+    public void SetInteractionFocusGrid(int gridIndex)
+    {
+        if (!grids.TryGetValue(gridIndex, out GridItem gridItem))
+        {
+            InteractionFocusGrid = null;
+        }
+        else
+        {
+            InteractionFocusGrid = gridItem;
+        }
+    }
+
     #region 障碍物部分
 
     public void PutObstacleInGrid(int gridIndex, int obstacleId)
     {
         if (!grids.TryGetValue(gridIndex, out GridItem gridItem))
             throw new System.InvalidOperationException($"Id为{gridIndex}的格子不存在");
-        gridItem = grids[gridIndex];
+        if (gridItem.HasObstacle)
+            return;
         gridItem.AddObstacle(obstacleId);
     }
 
     #endregion
 
     #region 炮台部分
-    public void BuildTurretInGrid(int gridIndex, int turretId)
+    public void BuildTurretInGrid(int turretId)
     {
-        if (!grids.TryGetValue(gridIndex, out GridItem gridItem))
-            throw new System.InvalidOperationException($"Id为{gridIndex}的格子不存在");
-        gridItem = grids[gridIndex];
-        gridItem.AddTurret(turretId);
+        if (InteractionFocusGrid == null)
+            throw new System.InvalidOperationException($"当前未选择格子");
+        if (InteractionFocusGrid.HasTurret)
+            return;
+        //Todo 金币验证
+        InteractionFocusGrid.AddTurret(turretId);
+    }
+
+    public void UpgradeTurret()
+    {
+        if (InteractionFocusGrid == null)
+            throw new System.InvalidOperationException($"当前未选择格子");
+        if (!InteractionFocusGrid.HasTurret)
+            return;
+        //Todo 金币验证
+        InteractionFocusGrid.UpgradeTurret();
+    }
+
+    public void DemolishTurret()
+    {
+        if (InteractionFocusGrid == null)
+            throw new System.InvalidOperationException($"当前未选择格子");
+        if (!InteractionFocusGrid.HasTurret)
+            return;
+        InteractionFocusGrid.DemolishTurret();
     }
 
     #endregion
