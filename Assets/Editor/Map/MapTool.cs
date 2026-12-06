@@ -8,6 +8,7 @@ public class MapTool : Editor
 {
     private int obstacleIdInput;
     private int levelId = 1001;
+    private static readonly System.Collections.Generic.List<int> roadPointOrder = new();
 
     public override void OnInspectorGUI()
     {
@@ -41,6 +42,8 @@ public class MapTool : Editor
         }
         if (GUILayout.Button("设为路径点"))
         {
+            if (!roadPointOrder.Contains(grid.GridIndex))
+                roadPointOrder.Add(grid.GridIndex);
             grid.EditorBuildMark = GridItem.BuildMark.RoadPoint;
             foreach (Transform transform in grid.gameObject.transform.Find("BuildModeRender"))
             {
@@ -150,15 +153,8 @@ public class MapTool : Editor
             )
         );
 
-        DrawExport(
-            "路径点",
-            string.Join(
-                ";",
-                grids
-                    .Where(item => item.EditorBuildMark == GridItem.BuildMark.RoadPoint)
-                    .Select(item => item.GridIndex)
-            )
-        );
+        DrawExport("路径点", string.Join(";", roadPointOrder));
+
         DrawExport(
             "GridsMarkMap",
             string.Join(

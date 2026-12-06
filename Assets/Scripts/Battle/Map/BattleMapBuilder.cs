@@ -63,6 +63,36 @@ public class BattleMapBuilder
                 }
             }
         }
+
+        HandleRoadPath(levelId);
+    }
+
+    private void HandleRoadPath(int levelId)
+    {
+        cfg.LevelConfig config = GameConfig.Tables.TbLevel.Get(levelId);
+        int pathStartIndex = config.LevelMapEditorData.RoadPath[0];
+        int pathEndIndex = config.LevelMapEditorData.RoadPath[
+            config.LevelMapEditorData.RoadPath.Count - 1
+        ];
+
+        GameObject roadStart = GameObject.Instantiate(
+            AssetProvider.Instance.RoadPathStartPrefab,
+            AssetProvider.Instance.PathRoot,
+            false
+        );
+
+        GridItem startPathGrid = GridManager.Instance.GetGridByIndex(pathStartIndex);
+        roadStart.transform.position = startPathGrid.gameObject.transform.position;
+
+        GameObject roadEnd = GameObject.Instantiate(
+            AssetProvider.Instance.CarrotPrefab,
+            AssetProvider.Instance.PathRoot,
+            false
+        );
+
+        GridItem endPathGrid = GridManager.Instance.GetGridByIndex(pathEndIndex);
+        Debug.Log("", endPathGrid);
+        roadEnd.transform.position = endPathGrid.gameObject.transform.position;
     }
 
     private bool TryGetObstacleId(cfg.LevelConfig config, int gridIndex, out int obstacleId)

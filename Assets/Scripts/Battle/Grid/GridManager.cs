@@ -33,6 +33,13 @@ public class GridManager
         grids.Add(gridIndex, gridItem);
     }
 
+    public GridItem GetGridByIndex(int index)
+    {
+        if (!grids.TryGetValue(index, out GridItem grid))
+            return null;
+        return grid;
+    }
+
     public void ClearGrids()
     {
         foreach (GridItem gridItem in grids.Values)

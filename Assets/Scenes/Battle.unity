@@ -781,6 +781,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AssetProvider
   GridPrefab: {fileID: 3178964070507747738, guid: db2856447438e154da65778edbdf7249, type: 3}
   GridRoot: {fileID: 1236275685}
+  PathRoot: {fileID: 793465873}
   ObstaclePrefab: {fileID: 4537812929622885209, guid: de3a2c3d713f19c4ca6c6587176581fa, type: 3}
   GridBuildPrefab: {fileID: 5381417464255749336, guid: df441a60b59f162499f496bc54f88f04, type: 3}
   TurretPrefabMap:
@@ -796,6 +797,8 @@ MonoBehaviour:
     - {fileID: 8935289066979933797, guid: 5f18ddb3700c96941a379c273d0adcc2, type: 3}
     - {fileID: 2485199767223771491, guid: 4289d9a75543d8842949eb0529b121b8, type: 3}
     - {fileID: 2342757748758947112, guid: 7b7862531eeda744d9945c5a1477ae27, type: 3}
+  RoadPathStartPrefab: {fileID: 1614621626750445728, guid: 3eaebdea3cd9a21458a8d331a9c9fa22, type: 3}
+  CarrotPrefab: {fileID: 8876259362286842155, guid: 2ecbf9e0cef524b42aaf110fb8b0bf8b, type: 3}
   UpgradePanelPrefab: {fileID: 7038845625127348905, guid: d82ccdf8625f2554ebdecc696cd1601f, type: 3}
 --- !u!1 &2140778900
 GameObject:

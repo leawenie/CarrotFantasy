@@ -24,6 +24,7 @@ public class AssetProvider : MonoBehaviour
     [Header("地图生成部分")]
     public GameObject GridPrefab;
     public Transform GridRoot;
+    public Transform PathRoot;
 
     [Header("障碍物部分")]
     public GameObject ObstaclePrefab;
@@ -68,6 +69,9 @@ public class AssetProvider : MonoBehaviour
         int,
         System.Collections.Generic.List<GameObject>
     > TurretPrefabMap;
+
+    public GameObject RoadPathStartPrefab;
+    public GameObject CarrotPrefab;
 
     private System.Collections.Generic.Dictionary<string, Sprite> turretBuildIconMap = new();
     private bool turretBuildIconInitialized;
