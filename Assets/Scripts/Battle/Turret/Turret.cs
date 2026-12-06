@@ -12,9 +12,14 @@ public class Turret : MonoBehaviour
 
     private bool initialized;
 
+    private GameObject visualInstance;
+
     [Header("子物体引用")]
     [SerializeField]
     private GameObject attackRangeVisual;
+
+    [SerializeField]
+    private Transform visualRoot;
 
     public void Init(int gridIndex, int turretId)
     {
@@ -26,8 +31,36 @@ public class Turret : MonoBehaviour
         TurretId = turretId;
         Config = GameConfig.Tables.TbTurret.Get(turretId);
         Selected = false;
+        if (visualInstance != null)
+            AssetProvider.Instance.Pool.Release(visualInstance);
+        visualInstance = null;
+        SetTurretVisual();
 
         initialized = true;
+    }
+
+    private void SetTurretVisual()
+    {
+        if (
+            !AssetProvider.Instance.TurretPrefabMap.TryGetValue(
+                TurretId,
+                out System.Collections.Generic.List<GameObject> prefabList
+            )
+        )
+            throw new System.InvalidOperationException($"不存在Id为{TurretId}的预制体配置");
+        if (TurretLevel >= prefabList.Count)
+            throw new System.ArgumentOutOfRangeException(nameof(TurretLevel));
+
+        if (visualInstance != null)
+            AssetProvider.Instance.Pool.Release(visualInstance);
+
+        GameObject visual = AssetProvider.Instance.Pool.Get(prefabList[TurretLevel]);
+        visual.transform.SetParent(visualRoot, false);
+        visual.transform.position = visualRoot.transform.position;
+
+        visual.SetActive(true);
+
+        visualInstance = visual;
     }
 
     void LateUpdate()
@@ -58,6 +91,7 @@ public class Turret : MonoBehaviour
             return;
 
         TurretLevel++;
+        SetTurretVisual();
     }
 
     public void Demolish()

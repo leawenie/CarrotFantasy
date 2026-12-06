@@ -25,7 +25,6 @@ public class GridItem : MonoBehaviour
 
         GridIndex = index;
         GridMark = gridMark;
-        HasTurret = false;
         HasObstacle = false;
 
         initialized = true;
@@ -85,7 +84,7 @@ public class GridItem : MonoBehaviour
     //炮台
     [SerializeField]
     private Transform turretRoot;
-    public bool HasTurret { get; private set; }
+    public bool HasTurret => Turret != null;
     public Turret Turret { get; private set; }
 
     //这里只是建造
@@ -114,14 +113,13 @@ public class GridItem : MonoBehaviour
             AssetProvider.Instance.Pool.Release(instance);
         };
 
-        HasTurret = true;
         Turret = turret;
         instance.SetActive(true);
     }
 
     public void UpgradeTurret()
     {
-        if (Turret == null)
+        if (!HasTurret)
             return;
         Turret.Upgrade();
     }
@@ -131,7 +129,6 @@ public class GridItem : MonoBehaviour
         if (Turret == null)
             return;
         Turret.Demolish();
-        HasTurret = false;
         Turret = null;
     }
 

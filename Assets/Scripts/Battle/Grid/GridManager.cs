@@ -89,6 +89,7 @@ public class GridManager
         if (!InteractionFocusGrid.HasTurret)
             return;
         //Todo 金币验证
+
         InteractionFocusGrid.UpgradeTurret();
     }
 

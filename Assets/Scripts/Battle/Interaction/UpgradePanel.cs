@@ -80,7 +80,15 @@ public class UpgradePanel : MonoBehaviour
     {
         upgradeButton.onClick.RemoveAllListeners();
         demolishButton.onClick.RemoveAllListeners();
-        upgradeButton.onClick.AddListener(() => upgrade?.Invoke());
-        demolishButton.onClick.AddListener(() => demolish?.Invoke());
+        upgradeButton.onClick.AddListener(() =>
+        {
+            upgrade?.Invoke();
+            UpgradeButtonInfo();
+        });
+        demolishButton.onClick.AddListener(() =>
+        {
+            demolish?.Invoke();
+            UpgradeButtonInfo();
+        });
     }
 }
