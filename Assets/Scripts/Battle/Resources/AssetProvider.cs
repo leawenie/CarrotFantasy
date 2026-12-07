@@ -96,4 +96,9 @@ public class AssetProvider : MonoBehaviour
 
     [Header("升级部分")]
     public GameObject UpgradePanelPrefab;
+
+    [Header("怪物部分")]
+    [SerializeField]
+    public System.Collections.Generic.Dictionary<int, GameObject> MonsterPrefabMap;
+    public Transform MonsterRoot;
 }

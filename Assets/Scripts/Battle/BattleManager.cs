@@ -41,4 +41,11 @@ public class BattleManager : MonoBehaviour
         interaction.Init(levelId); //启动交互系统
         uiBootstrap.BootstrapBitMillUI(); //启动局内UI
     }
+
+    void Update()
+    {
+        session?.Tick(Time.deltaTime);
+    }
+
+    void OnDestroy() { }
 }

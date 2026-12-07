@@ -119,6 +119,37 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &296346034
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 296346035}
+  m_Layer: 0
+  m_Name: MonsterRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &296346035
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 296346034}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1695893496}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &597060187
 GameObject:
   m_ObjectHideFlags: 0
@@ -596,6 +627,7 @@ Transform:
   - {fileID: 850270479}
   - {fileID: 793465873}
   - {fileID: 1236275685}
+  - {fileID: 296346035}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1853103248
@@ -800,6 +832,10 @@ MonoBehaviour:
   RoadPathStartPrefab: {fileID: 1614621626750445728, guid: 3eaebdea3cd9a21458a8d331a9c9fa22, type: 3}
   CarrotPrefab: {fileID: 8876259362286842155, guid: 2ecbf9e0cef524b42aaf110fb8b0bf8b, type: 3}
   UpgradePanelPrefab: {fileID: 7038845625127348905, guid: d82ccdf8625f2554ebdecc696cd1601f, type: 3}
+  MonsterPrefabMap:
+  - key: 1001
+    value: {fileID: 1638868115412365034, guid: 059c7b19e894b1248841ca454646149e, type: 3}
+  MonsterRoot: {fileID: 296346035}
 --- !u!1 &2140778900
 GameObject:
   m_ObjectHideFlags: 0

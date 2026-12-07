@@ -3,7 +3,6 @@
     "levelId": 1001,
     "mapId": 1,
     "levelCoverIcon": "Level_1001",
-    "wave": 6,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -458,7 +457,6 @@
     "levelId": 1002,
     "mapId": 1,
     "levelCoverIcon": "Level_1002",
-    "wave": 8,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -493,7 +491,6 @@
     "levelId": 1003,
     "mapId": 1,
     "levelCoverIcon": "Level_1003",
-    "wave": 11,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -528,7 +525,6 @@
     "levelId": 1004,
     "mapId": 1,
     "levelCoverIcon": "Level_1004",
-    "wave": 13,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -563,7 +559,6 @@
     "levelId": 1005,
     "mapId": 1,
     "levelCoverIcon": "Level_1005",
-    "wave": 15,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -598,7 +593,6 @@
     "levelId": 2001,
     "mapId": 2,
     "levelCoverIcon": "Level_2001",
-    "wave": 7,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -633,7 +627,6 @@
     "levelId": 2002,
     "mapId": 2,
     "levelCoverIcon": "Level_2002",
-    "wave": 9,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -668,7 +661,6 @@
     "levelId": 2003,
     "mapId": 2,
     "levelCoverIcon": "Level_2003",
-    "wave": 12,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -703,7 +695,6 @@
     "levelId": 2004,
     "mapId": 2,
     "levelCoverIcon": "Level_2004",
-    "wave": 14,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -738,7 +729,6 @@
     "levelId": 2005,
     "mapId": 2,
     "levelCoverIcon": "Level_2005",
-    "wave": 16,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -773,7 +763,6 @@
     "levelId": 3001,
     "mapId": 3,
     "levelCoverIcon": "Level_3001",
-    "wave": 8,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -808,7 +797,6 @@
     "levelId": 3002,
     "mapId": 3,
     "levelCoverIcon": "Level_3002",
-    "wave": 10,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -843,7 +831,6 @@
     "levelId": 3003,
     "mapId": 3,
     "levelCoverIcon": "Level_3003",
-    "wave": 13,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -878,7 +865,6 @@
     "levelId": 3004,
     "mapId": 3,
     "levelCoverIcon": "Level_3004",
-    "wave": 15,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,
@@ -913,7 +899,6 @@
     "levelId": 3005,
     "mapId": 3,
     "levelCoverIcon": "Level_3005",
-    "wave": 17,
     "LevelMapEditorData": {
       "LevelMapWidth": 9.6,
       "LevelMapHeight": 6.4,

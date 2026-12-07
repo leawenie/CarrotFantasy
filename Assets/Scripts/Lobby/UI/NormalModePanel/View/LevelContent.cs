@@ -57,8 +57,8 @@ public class LevelContent : View<NormalModePanelViewModel>
     {
         cfg.MapConfig mapConfig = GameConfig.Tables.TbMap.Get(currentMapId);
         int levelId = mapConfig.LevelList[currentPageIndex];
-        int waveCount = GameConfig.Tables.TbLevel.Get(levelId).Wave;
-        waveTxt.text = waveCount.ToString();
+        // int waveCount = GameConfig.Tables.TbLevel.Get(levelId).Wave.Count;
+        // waveTxt.text = waveCount.ToString();
     }
 
     private void GetObjects()

@@ -14,7 +14,7 @@ using Luban.SimpleJSON;
 namespace cfg
 {
 /// <summary>
-/// 关卡配置
+/// 地图编辑配置
 /// </summary>
 public sealed partial class MapEditorDataConfig : Luban.BeanBase
 {

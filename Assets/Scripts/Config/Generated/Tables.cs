@@ -30,6 +30,14 @@ public partial class Tables
     /// 炮台配置表
     /// </summary>
     public TbTurret TbTurret {get; }
+    /// <summary>
+    /// 怪物配置表
+    /// </summary>
+    public TbMonster TbMonster {get; }
+    /// <summary>
+    /// 波次配置表
+    /// </summary>
+    public TbLevelWave TbLevelWave {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
     {
@@ -37,6 +45,8 @@ public partial class Tables
         TbLevel = new TbLevel(loader("tblevel"));
         TbObstacle = new TbObstacle(loader("tbobstacle"));
         TbTurret = new TbTurret(loader("tbturret"));
+        TbMonster = new TbMonster(loader("tbmonster"));
+        TbLevelWave = new TbLevelWave(loader("tblevelwave"));
         ResolveRef();
     }
     
@@ -46,6 +56,8 @@ public partial class Tables
         TbLevel.ResolveRef(this);
         TbObstacle.ResolveRef(this);
         TbTurret.ResolveRef(this);
+        TbMonster.ResolveRef(this);
+        TbLevelWave.ResolveRef(this);
     }
 }
 

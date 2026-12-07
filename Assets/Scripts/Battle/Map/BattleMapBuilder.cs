@@ -91,7 +91,6 @@ public class BattleMapBuilder
         );
 
         GridItem endPathGrid = GridManager.Instance.GetGridByIndex(pathEndIndex);
-        Debug.Log("", endPathGrid);
         roadEnd.transform.position = endPathGrid.gameObject.transform.position;
     }
 

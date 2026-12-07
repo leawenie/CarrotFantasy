@@ -1,0 +1,28 @@
+[
+  {
+    "levelId": 1001,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 5,
+        "StartTime": 0,
+        "Interval": 0.5
+      },
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 2,
+        "StartTime": 4,
+        "Interval": 0.5
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1001,
+        "Count": 2,
+        "StartTime": 4,
+        "Interval": 0.5
+      }
+    ]
+  }
+]
