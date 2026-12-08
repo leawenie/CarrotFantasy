@@ -11,7 +11,7 @@ public class Defeat : View<SettleViewModel>
     private TextMeshProUGUI waveUnitTxt;
     private TextMeshProUGUI levelInfoTxt;
 
-    private Button continueButton;
+    private Button retryButton;
     private Button homeButton;
 
     protected override void OnBound()
@@ -24,7 +24,7 @@ public class Defeat : View<SettleViewModel>
 
     protected override void OnUnbound()
     {
-        continueButton.onClick.RemoveAllListeners();
+        retryButton.onClick.RemoveAllListeners();
         homeButton.onClick.RemoveAllListeners();
     }
 
@@ -37,13 +37,13 @@ public class Defeat : View<SettleViewModel>
         waveUnitTxt = FindObject<TextMeshProUGUI>("BattleUI/Settle/Defeat/info/waveUnit");
         levelInfoTxt = FindObject<TextMeshProUGUI>("BattleUI/Settle/Defeat/info/levelInfo");
 
-        continueButton = FindObject<Button>("BattleUI/Settle/Defeat/Btns/continue");
+        retryButton = FindObject<Button>("BattleUI/Settle/Defeat/Btns/retry");
         homeButton = FindObject<Button>("BattleUI/Settle/Defeat/Btns/home");
     }
 
     private void HandleButtons()
     {
-        continueButton.onClick.AddListener(NextLevelRequest);
+        retryButton.onClick.AddListener(RetryRequest);
         homeButton.onClick.AddListener(ReturnLobby);
     }
 
@@ -52,9 +52,9 @@ public class Defeat : View<SettleViewModel>
         EventBus.Global.Publish(BattleEventNames.GoHome);
     }
 
-    private void NextLevelRequest()
+    private void RetryRequest()
     {
-        EventBus.Global.Publish(BattleEventNames.NextLevel);
+        EventBus.Global.Publish(BattleEventNames.RetryCurrentLevel);
     }
 
     private void HandleConnection()

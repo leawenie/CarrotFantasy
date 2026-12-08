@@ -25,6 +25,9 @@ public sealed partial class TurretConfig : Luban.BeanBase
         { var __json0 = _buf["upgradeCost"]; if(!__json0.IsArray) { throw new SerializationException(); } UpgradeCost = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  UpgradeCost.Add(__v0); }   }
         { var __json0 = _buf["demolishCost"]; if(!__json0.IsArray) { throw new SerializationException(); } DemolishCost = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  DemolishCost.Add(__v0); }   }
         { var __json0 = _buf["buildButtonIcon"]; if(!__json0.IsArray) { throw new SerializationException(); } BuildButtonIcon = new System.Collections.Generic.List<string>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { string __v0;  { if(!__e0.IsString) { throw new SerializationException(); }  __v0 = __e0; }  BuildButtonIcon.Add(__v0); }   }
+        { if(!_buf["attackInterval"].IsNumber) { throw new SerializationException(); }  AttackInterval = _buf["attackInterval"]; }
+        { var __json0 = _buf["attackVal"]; if(!__json0.IsArray) { throw new SerializationException(); } AttackVal = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  AttackVal.Add(__v0); }   }
+        { var __json0 = _buf["bulletSpeed"]; if(!__json0.IsArray) { throw new SerializationException(); } BulletSpeed = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  BulletSpeed.Add(__v0); }   }
     }
 
     public static TurretConfig DeserializeTurretConfig(JSONNode _buf)
@@ -52,6 +55,18 @@ public sealed partial class TurretConfig : Luban.BeanBase
     /// 建造按钮图片
     /// </summary>
     public readonly System.Collections.Generic.List<string> BuildButtonIcon;
+    /// <summary>
+    /// 攻击间隔
+    /// </summary>
+    public readonly float AttackInterval;
+    /// <summary>
+    /// 攻击力
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> AttackVal;
+    /// <summary>
+    /// 子弹飞行速度
+    /// </summary>
+    public readonly System.Collections.Generic.List<int> BulletSpeed;
    
     public const int __ID__ = -825507726;
     public override int GetTypeId() => __ID__;
@@ -68,6 +83,9 @@ public sealed partial class TurretConfig : Luban.BeanBase
         + "upgradeCost:" + Luban.StringUtil.CollectionToString(UpgradeCost) + ","
         + "demolishCost:" + Luban.StringUtil.CollectionToString(DemolishCost) + ","
         + "buildButtonIcon:" + Luban.StringUtil.CollectionToString(BuildButtonIcon) + ","
+        + "attackInterval:" + AttackInterval + ","
+        + "attackVal:" + Luban.StringUtil.CollectionToString(AttackVal) + ","
+        + "bulletSpeed:" + Luban.StringUtil.CollectionToString(BulletSpeed) + ","
         + "}";
     }
 }

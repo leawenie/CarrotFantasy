@@ -31,4 +31,19 @@ public class Carrot : MonoBehaviour, IDamagable
     {
         Hp -= damageVal;
     }
+
+    public bool GetIsAlive()
+    {
+        return IsAlive;
+    }
+
+    public int GetSpawnVersion()
+    {
+        return 0;
+    }
+
+    public Transform GetTransform()
+    {
+        return gameObject.transform;
+    }
 }

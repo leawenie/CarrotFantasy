@@ -101,4 +101,9 @@ public class AssetProvider : MonoBehaviour
     [SerializeField]
     public System.Collections.Generic.Dictionary<int, GameObject> MonsterPrefabMap;
     public Transform MonsterRoot;
+
+    [Header("炮台部分")]
+    [SerializeField]
+    public System.Collections.Generic.Dictionary<int, GameObject> BulletPrefabMap;
+    public Transform BulletRoot;
 }

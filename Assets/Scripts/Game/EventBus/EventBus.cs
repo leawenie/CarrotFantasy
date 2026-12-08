@@ -6,6 +6,7 @@ public static class BattleEventNames
     public const string Settle = "Battle.Settle";
     public const string NextLevel = "Battle.NextLevel";
     public const string GoHome = "Battle.GoHome";
+    public const string RetryCurrentLevel = "Battle.RetryCurrentLevel";
 }
 
 public sealed class EventBus

@@ -11,29 +11,30 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
-        bool suc = GameManager.Instance.TryClaimBattleSessionRequest(
-            out BattleSessionRequest request
-        );
-        if (!suc)
-        {
-            BattleController.Instance.ReturnLobby();
-            this.gameObject.SetActive(false);
-            return;
-        }
-        bool pass = GameManager.Instance.OnBattleSessionRequestProcessed(request);
-        if (!pass)
-        {
-            BattleController.Instance.ReturnLobby();
-            this.gameObject.SetActive(false);
-            return;
-        }
+        GameConfig.Load();
+        int levelId = 1001;
+        // bool suc = GameManager.Instance.TryClaimBattleSessionRequest(
+        //     out BattleSessionRequest request
+        // );
+        // if (!suc)
+        // {
+        //     BattleController.Instance.ReturnLobby();
+        //     this.gameObject.SetActive(false);
+        //     return;
+        // }
+        // bool pass = GameManager.Instance.OnBattleSessionRequestProcessed(request);
+        // if (!pass)
+        // {
+        //     BattleController.Instance.ReturnLobby();
+        //     this.gameObject.SetActive(false);
+        //     return;
+        // }
 
         //获取引用
         uiBootstrap = GetComponent<BitMillBootstrap>();
-
         session = new BattleSession();
 
-        int levelId = request.LevelId;
+        // int levelId = request.LevelId;
         cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(levelId);
         if (levelConfig == null)
             throw new System.InvalidOperationException($"不存在Id为{levelId}的关卡配置");

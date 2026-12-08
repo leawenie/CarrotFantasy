@@ -43,7 +43,7 @@ public class MonsterSpawner
         }
         list.Add(instance);
 
-        instance.GetComponent<Monster>().Init(monsterId, roadPath);
+        instance.GetComponent<Monster>().Init(monsterId, roadPath, OnMonsterDead);
         instance.SetActive(true);
     }
 
@@ -70,6 +70,23 @@ public class MonsterSpawner
             }
         }
         monsterWaveMap.Clear();
+    }
+
+    public void OnMonsterDead(GameObject monster)
+    {
+        if (!spawnedMonsters.Contains(monster))
+            return;
+
+        spawnedMonsters.Remove(monster);
+
+        foreach (var kvp in monsterWaveMap)
+        {
+            kvp.Value.Remove(monster);
+        }
+
+        Monster monsterScript = monster.GetComponent<Monster>();
+        monsterScript.Rest();
+        AssetProvider.Instance.Pool.Release(monster);
     }
 
     private void CheckSpawnedMonsters()
@@ -110,12 +127,13 @@ public class MonsterSpawner
 
     public int GetPlayerWipeWaveIndex()
     {
+        int wipeWave = 0;
         foreach (var kvp in monsterWaveMap.OrderBy(kvp => kvp.Key))
         {
             if (kvp.Value.Count == 0)
-                return kvp.Key;
+                wipeWave = kvp.Key;
         }
-        return 0;
+        return wipeWave;
     }
 
     public int GetAliveMonsterCount()
@@ -125,6 +143,6 @@ public class MonsterSpawner
 
     public void Tick()
     {
-        CheckSpawnedMonsters();
+        // CheckSpawnedMonsters();
     }
 }

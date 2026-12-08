@@ -16,12 +16,14 @@ public class WaveRunner
 {
     private readonly Action<int, int> spawnMonster;
 
-    private (float Time, int MonsterId)[] schedule = Array.Empty<(float Time, int MonsterId)>();
+    private (float Time, int MonsterId, int waveIndex)[] schedule = Array.Empty<(
+        float Time,
+        int MonsterId,
+        int waveIndex
+    )>();
 
     private int nextSpawnIndex;
     private float elapsed;
-
-    private System.Collections.Generic.Dictionary<int, int> waveSchedule = new();
 
     public bool IsFinished => nextSpawnIndex >= schedule.Length;
     public int MaxWave { get; private set; }
@@ -33,16 +35,15 @@ public class WaveRunner
 
     public void StartBattle(System.Collections.Generic.IEnumerable<cfg.WaveConfig> groups)
     {
-        var entries = new List<(float Time, int MonsterId)>();
+        var entries = new List<(float Time, int MonsterId, int WaveIndex)>();
         MaxWave = 0;
         foreach (var group in groups)
         {
             for (int i = 0; i < group.Count; i++)
             {
                 float spawnTime = group.StartTime + i * group.Interval;
-                entries.Add((spawnTime, group.MonsterId));
+                entries.Add((spawnTime, group.MonsterId, group.WaveIndex));
             }
-            waveSchedule[entries.Count - 1] = group.WaveIndex;
             if (group.WaveIndex > MaxWave)
                 MaxWave = group.WaveIndex;
         }
@@ -56,7 +57,7 @@ public class WaveRunner
     public void Rest()
     {
         MaxWave = 0;
-        schedule = Array.Empty<(float Time, int MonsterId)>();
+        schedule = Array.Empty<(float Time, int MonsterId, int waveIndex)>();
         nextSpawnIndex = 0;
         elapsed = 0f;
     }
@@ -71,18 +72,8 @@ public class WaveRunner
     {
         while (!IsFinished && schedule[nextSpawnIndex].Time <= elapsed)
         {
-            int waveIndex = 0;
-            foreach (var kvp in waveSchedule)
-            {
-                if (nextSpawnIndex <= kvp.Key)
-                {
-                    waveIndex = kvp.Value;
-                    break;
-                }
-            }
-
             var entry = schedule[nextSpawnIndex];
-            spawnMonster(entry.MonsterId, waveIndex);
+            spawnMonster(entry.MonsterId, entry.waveIndex);
             nextSpawnIndex++;
         }
     }

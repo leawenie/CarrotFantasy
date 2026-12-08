@@ -2,7 +2,7 @@ using System;
 using DG.Tweening;
 using UnityEngine;
 
-public class Monster : MonoBehaviour
+public class Monster : MonoBehaviour, IDamagable
 {
     public int MonsterId { get; private set; }
     public int Hp { get; private set; }
@@ -13,10 +13,17 @@ public class Monster : MonoBehaviour
     private int nextRoadIndex;
     private int currentRoadIndex;
     private Tween moveTween;
+    private int spawnVersion;
 
     private bool initialized;
 
-    public void Init(int monsterId, System.Collections.Generic.List<int> roadPath)
+    private Action<GameObject> onDeadCallback;
+
+    public void Init(
+        int monsterId,
+        System.Collections.Generic.List<int> roadPath,
+        Action<GameObject> onDeadCallback
+    )
     {
         if (initialized)
             return;
@@ -27,6 +34,8 @@ public class Monster : MonoBehaviour
         this.roadPath = roadPath;
         currentRoadIndex = 0;
         nextRoadIndex = 0;
+        this.onDeadCallback = onDeadCallback;
+        spawnVersion++;
 
         initialized = true;
     }
@@ -37,6 +46,33 @@ public class Monster : MonoBehaviour
             return;
         Move();
         CheckAttack();
+    }
+
+    public Transform GetTransform()
+    {
+        return gameObject.transform;
+    }
+
+    public int GetSpawnVersion()
+    {
+        return spawnVersion;
+    }
+
+    public void TakeDamage(int damageVal)
+    {
+        if (!initialized || !IsAlive)
+            return;
+
+        Hp -= damageVal;
+        if (Hp <= 0)
+        {
+            Despawn();
+        }
+    }
+
+    public bool GetIsAlive()
+    {
+        return IsAlive;
     }
 
     private void Move()
@@ -79,8 +115,7 @@ public class Monster : MonoBehaviour
         if (Carrot.Instance.IsAlive)
         {
             Carrot.Instance.TakeDamage(Config.AttackVal);
-            Rest();
-            AssetProvider.Instance.Pool.Release(gameObject);
+            Despawn();
         }
     }
 
@@ -95,6 +130,15 @@ public class Monster : MonoBehaviour
         StopMove();
     }
 
+    private void Despawn()
+    {
+        StopMove();
+
+        Action<GameObject> callback = onDeadCallback;
+        onDeadCallback = null;
+        callback?.Invoke(this.gameObject);
+    }
+
     public void Rest()
     {
         initialized = false;
@@ -104,5 +148,6 @@ public class Monster : MonoBehaviour
         roadPath = null;
         currentRoadIndex = 0;
         nextRoadIndex = 0;
+        onDeadCallback = null;
     }
 }

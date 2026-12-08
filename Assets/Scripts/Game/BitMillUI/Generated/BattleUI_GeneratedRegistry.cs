@@ -23,7 +23,7 @@ public sealed class BattleUI_GeneratedRegistry : IBitMillRegistry
 
     private BitMillModuleInstance CreateModule0()
     {
-        var unbindActions = new List<Action>(3);
+        var unbindActions = new List<Action>(4);
 
         try
         {
@@ -38,10 +38,14 @@ public sealed class BattleUI_GeneratedRegistry : IBitMillRegistry
             var view1 = new SettlePanel();
             view1.SetPanelLifecycle(panelLifecycle);
             unbindActions.Add(view1.UnBind);
+            var view2 = new Win();
+            view2.SetPanelLifecycle(panelLifecycle);
+            unbindActions.Add(view2.UnBind);
             unbindActions.Add(panelLifecycle.UnregisterPanels);
 
             view0.Bind(viewModel, panelManager);
             view1.Bind(viewModel, panelManager);
+            view2.Bind(viewModel, panelManager);
 
             return new BitMillModuleInstance(unbindActions.ToArray());
         }

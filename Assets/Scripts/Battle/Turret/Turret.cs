@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using UnityEditor.VersionControl;
 using UnityEngine;
 
 public class Turret : MonoBehaviour
@@ -10,6 +13,12 @@ public class Turret : MonoBehaviour
     //自身逻辑
     public bool Selected;
 
+    //攻击相关
+    private float attackTimer;
+    private LayerMask attackLayer;
+    private ContactFilter2D filter = new ContactFilter2D();
+    List<Collider2D> results = new();
+
     private bool initialized;
 
     private GameObject visualInstance;
@@ -21,6 +30,14 @@ public class Turret : MonoBehaviour
     [SerializeField]
     private Transform visualRoot;
 
+    private Collider2D targetCollider;
+    private IDamagable target;
+    private Transform targetTransform;
+    private int targetSpawnVersion;
+
+    private Transform aimPivot;
+    private Transform firePoint;
+
     public void Init(int gridIndex, int turretId)
     {
         if (initialized)
@@ -31,6 +48,12 @@ public class Turret : MonoBehaviour
         TurretId = turretId;
         Config = GameConfig.Tables.TbTurret.Get(turretId);
         Selected = false;
+
+        attackLayer = LayerMask.GetMask("Monster");
+        filter.SetLayerMask(attackLayer);
+        results.Clear();
+        attackTimer = 0f;
+
         if (visualInstance != null)
             AssetProvider.Instance.Pool.Release(visualInstance);
         visualInstance = null;
@@ -61,6 +84,121 @@ public class Turret : MonoBehaviour
         visual.SetActive(true);
 
         visualInstance = visual;
+
+        Transform turretRoot = visual.transform.Find("TurretRoot");
+        aimPivot = turretRoot != null ? turretRoot : visual.transform.Find("Turret");
+
+        firePoint =
+            turretRoot != null ? turretRoot.Find("Turret/FirePos") : aimPivot?.Find("FirePos");
+    }
+
+    void Update()
+    {
+        if (!initialized || Time.timeScale <= 0)
+            return;
+        attackTimer = Mathf.Clamp(attackTimer + Time.deltaTime, 0, Config.AttackInterval + 1);
+
+        float range = Config.AttackRange[TurretLevel - 1];
+        if (!IsTargetValid(range) && !TryAcquireTarget(range))
+            return;
+
+        LookAtTarget();
+
+        if (attackTimer >= Config.AttackInterval)
+            Attack();
+    }
+
+    private bool IsTargetValid(float range)
+    {
+        if (
+            targetCollider == null
+            || !targetCollider.isActiveAndEnabled
+            || targetTransform == null
+            || (target as UnityEngine.Object) == null
+            || !target.GetIsAlive()
+            || target.GetSpawnVersion() != targetSpawnVersion
+        )
+        {
+            return false;
+        }
+
+        Vector2 origin = transform.position;
+        Vector2 offset = targetCollider.ClosestPoint(origin) - origin;
+        return offset.sqrMagnitude <= range * range;
+    }
+
+    private bool TryAcquireTarget(float range)
+    {
+        ClearTarget();
+
+        int count = Physics2D.OverlapCircle(transform.position, range, filter, results);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D candidate = results[i];
+            if (candidate == null || !candidate.isActiveAndEnabled)
+                continue;
+
+            var damageable = candidate.GetComponentInParent<IDamagable>();
+            if (damageable == null || !damageable.GetIsAlive())
+                continue;
+
+            Transform aimTarget = damageable.GetTransform();
+            if (aimTarget == null)
+                continue;
+
+            targetCollider = candidate;
+            target = damageable;
+            targetTransform = aimTarget;
+            targetSpawnVersion = damageable.GetSpawnVersion();
+            break;
+        }
+
+        results.Clear();
+        return targetCollider != null;
+    }
+
+    private void ClearTarget()
+    {
+        targetCollider = null;
+        target = null;
+        targetTransform = null;
+        targetSpawnVersion = 0;
+    }
+
+    private void LookAtTarget()
+    {
+        if (aimPivot == null)
+            return;
+
+        Vector2 direction = targetTransform.position - aimPivot.position;
+        if (direction.sqrMagnitude <= 0.000001f)
+            return;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        aimPivot.rotation = Quaternion.Euler(0, 0, angle);
+    }
+
+    private void Attack()
+    {
+        var assets = AssetProvider.Instance;
+        if (!assets.BulletPrefabMap.TryGetValue(TurretId, out GameObject prefab))
+            throw new InvalidOperationException($"炮台{TurretId}未配置子弹");
+
+        int levelIndex = TurretLevel - 1;
+        GameObject instance = assets.Pool.Get(prefab);
+        instance.transform.SetParent(assets.BulletRoot, false);
+
+        instance
+            .GetComponent<Bullet>()
+            .Init(
+                targetSpawnVersion,
+                target,
+                Config.AttackVal[levelIndex],
+                Config.BulletSpeed[levelIndex],
+                firePoint != null ? firePoint : transform
+            );
+
+        instance.SetActive(true);
+        attackTimer = 0f;
     }
 
     void LateUpdate()
@@ -82,6 +220,7 @@ public class Turret : MonoBehaviour
         TurretLevel = -1;
         GridIndex = -1;
         initialized = false;
+        results.Clear();
     }
 
     public void Upgrade()

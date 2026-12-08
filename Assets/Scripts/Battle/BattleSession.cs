@@ -92,6 +92,14 @@ public class BattleSession
         {
             State = SessionState.Victory;
             Time.timeScale = 0;
+            BattleEvent_SettleResult result = new BattleEvent_SettleResult
+            {
+                LevelId = levelId,
+                IsVictory = true,
+                MaxWave = waveRunner?.MaxWave ?? 0,
+                WipeWave = spawner?.GetPlayerWipeWaveIndex() ?? 0,
+            };
+            EventBus.Global.Publish(BattleEventNames.Settle, result);
         }
     }
 
