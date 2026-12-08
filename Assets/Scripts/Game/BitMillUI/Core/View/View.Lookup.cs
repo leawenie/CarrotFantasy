@@ -21,6 +21,7 @@ public abstract partial class View<TViewModel>
 
         if (!scene.IsValid() || !scene.isLoaded)
         {
+            Debug.Log($"scene={scene.name}, valid={scene.IsValid()}, loaded={scene.isLoaded}");
             throw new InvalidOperationException(
                 $"场景 '{sceneName ?? "<活动场景>"}' 无效或未加载，无法查找 '{path}'。"
             );

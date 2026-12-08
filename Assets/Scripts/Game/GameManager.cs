@@ -88,8 +88,8 @@ public class GameManager : MonoBehaviour
 
         loadingLobby = true;
         Progress = GameProgress.InLobby;
-        if (battleRequest.State == BattleSessionRequestState.Invaild)
-            RestBattleRequset();
+        RestBattleRequset();
+        teleport.ReturnLobby();
     }
 
     private void RestBattleRequset()
@@ -116,9 +116,8 @@ public class GameManager : MonoBehaviour
         if (
             loadingBattle
             || Progress != GameProgress.InLobby
-            || battleRequest.State != BattleSessionRequestState.Invaild
-            || battleRequest.State != BattleSessionRequestState.Processed
             || battleRequest.State != BattleSessionRequestState.UnInitialized
+            || loadingLobby
         )
             return;
 
@@ -147,19 +146,21 @@ public class GameManager : MonoBehaviour
 
     public bool TryClaimBattleSessionRequest(out BattleSessionRequest request)
     {
+        request = default;
         if (
-            !string.IsNullOrWhiteSpace(battleRequest.Key)
+            string.IsNullOrWhiteSpace(battleRequest.Key)
             || battleRequest.State != BattleSessionRequestState.WaitingClaiming
         )
-            battleRequest.State = BattleSessionRequestState.Invaild;
+            return false;
 
+        battleRequest.State = BattleSessionRequestState.Claimed;
         request = BattleRequest;
-        return battleRequest.State == BattleSessionRequestState.WaitingClaiming;
+        return true;
     }
 
     public bool OnBattleSessionRequestProcessed(BattleSessionRequest request)
     {
-        if (request.Key != battleRequest.Key)
+        if (request.State == BattleSessionRequestState.Claimed && request.Key != battleRequest.Key)
         {
             Debug.LogWarning($"请求已过时{request.Key}");
             return false;

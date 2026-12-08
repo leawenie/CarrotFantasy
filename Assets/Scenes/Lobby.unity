@@ -1461,6 +1461,7 @@ GameObject:
   m_Component:
   - component: {fileID: 604173130}
   - component: {fileID: 604173131}
+  - component: {fileID: 604173132}
   m_Layer: 0
   m_Name: LobbyController
   m_TagString: Untagged
@@ -1496,6 +1497,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyController
   teleport: {fileID: 918202356}
+--- !u!114 &604173132
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 604173129}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24833c7d4d1dcab439e781ce4da82186, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Bootstrap
+  startupModuleIds:
+  - MainPanel
+  - NormalModePanel
+  registryAsset: {fileID: 11400000, guid: 57270f3e8c407d442a2a6babd1361a86, type: 2}
+  ManualStart: 0
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -3451,7 +3469,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1525245299}
   - component: {fileID: 1525245301}
-  - component: {fileID: 1525245302}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3486,22 +3503,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45d7ffcae9ac9dd4cb2dc7f1d573f376, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
---- !u!114 &1525245302
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1525245298}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 24833c7d4d1dcab439e781ce4da82186, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Bootstrap
-  startupModuleIds:
-  - MainPanel
-  - NormalModePanel
-  registryAsset: {fileID: 11400000, guid: 57270f3e8c407d442a2a6babd1361a86, type: 2}
 --- !u!1 &1566930099
 GameObject:
   m_ObjectHideFlags: 0

@@ -25,6 +25,7 @@ public sealed partial class MonsterConfig : Luban.BeanBase
         { if(!_buf["hp"].IsNumber) { throw new SerializationException(); }  Hp = _buf["hp"]; }
         { if(!_buf["spawnPreviousSpacing"].IsNumber) { throw new SerializationException(); }  SpawnPreviousSpacing = _buf["spawnPreviousSpacing"]; }
         { if(!_buf["spawnAfterSpacing"].IsNumber) { throw new SerializationException(); }  SpawnAfterSpacing = _buf["spawnAfterSpacing"]; }
+        { if(!_buf["attackVal"].IsNumber) { throw new SerializationException(); }  AttackVal = _buf["attackVal"]; }
     }
 
     public static MonsterConfig DeserializeMonsterConfig(JSONNode _buf)
@@ -52,6 +53,10 @@ public sealed partial class MonsterConfig : Luban.BeanBase
     /// 生成后间隔
     /// </summary>
     public readonly float SpawnAfterSpacing;
+    /// <summary>
+    /// 攻击力
+    /// </summary>
+    public readonly int AttackVal;
    
     public const int __ID__ = -55174244;
     public override int GetTypeId() => __ID__;
@@ -68,6 +73,7 @@ public sealed partial class MonsterConfig : Luban.BeanBase
         + "hp:" + Hp + ","
         + "spawnPreviousSpacing:" + SpawnPreviousSpacing + ","
         + "spawnAfterSpacing:" + SpawnAfterSpacing + ","
+        + "attackVal:" + AttackVal + ","
         + "}";
     }
 }

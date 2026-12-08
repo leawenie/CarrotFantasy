@@ -23,6 +23,7 @@ public class BattleController : MonoBehaviour
 
     public void ReturnLobby()
     {
+        Time.timeScale = 1f;
         GameManager.Instance.ReturnLobby(teleport);
     }
 }

@@ -1,12 +1,24 @@
 using System.Linq;
 using UnityEngine;
 
+public enum SessionState
+{
+    Idle,
+    Running,
+    Defeated,
+    Victory,
+}
+
 public class BattleSession
 {
     private readonly BattleMapBuilder mapBuilder = new();
 
     private MonsterSpawner spawner;
     private WaveRunner waveRunner;
+    public SessionState State { get; private set; } = SessionState.Idle;
+
+    private Carrot carrot;
+    private int levelId;
 
     public void StartBattle(int levelId)
     {
@@ -19,27 +31,101 @@ public class BattleSession
             throw new System.InvalidOperationException($"找不到关卡 {levelId} 的出怪配置");
 
         EndBattle();
+        this.levelId = levelId;
+
         mapBuilder.CreateMap(levelId);
+
+        InitCarrot(level);
 
         spawner = new MonsterSpawner(level.LevelMapEditorData.RoadPath);
         waveRunner = new WaveRunner(spawner.Spawn);
 
         waveRunner.StartBattle(levelWave.WaveInfo);
+
+        State = SessionState.Running;
+        Time.timeScale = 1;
+    }
+
+    private void InitCarrot(cfg.LevelConfig level)
+    {
+        GameObject carrot = GameObject.Instantiate(
+            AssetProvider.Instance.CarrotPrefab,
+            AssetProvider.Instance.PathRoot,
+            false
+        );
+        int pathEndIndex = level.LevelMapEditorData.RoadPath[
+            level.LevelMapEditorData.RoadPath.Count - 1
+        ];
+        GridItem endPathGrid = GridManager.Instance.GetGridByIndex(pathEndIndex);
+        carrot.transform.position = endPathGrid.gameObject.transform.position;
+        this.carrot = carrot.GetComponent<Carrot>();
+        carrot.GetComponent<Carrot>().Init(10);
+        carrot.SetActive(true);
     }
 
     public void Tick(float deltaTime)
     {
+        if (State != SessionState.Running)
+            return;
+        if (!carrot.IsAlive)
+        {
+            State = SessionState.Defeated;
+            Time.timeScale = 0;
+            BattleEvent_SettleResult result = new BattleEvent_SettleResult
+            {
+                LevelId = levelId,
+                IsVictory = false,
+                MaxWave = waveRunner?.MaxWave ?? 0,
+                WipeWave = spawner?.GetPlayerWipeWaveIndex() ?? 0,
+            };
+            EventBus.Global.Publish(BattleEventNames.Settle, result);
+            return;
+        }
+
         if (deltaTime <= 0f)
             return;
 
         waveRunner?.Tick(deltaTime);
+        spawner?.Tick();
+
+        if (waveRunner.IsFinished && spawner.GetAliveMonsterCount() == 0)
+        {
+            State = SessionState.Victory;
+            Time.timeScale = 0;
+        }
     }
 
     public void EndBattle()
     {
+        State = SessionState.Idle;
         waveRunner = null;
 
         spawner?.Clear();
         spawner = null;
+
+        if (carrot != null)
+        {
+            carrot.Rest();
+            Object.Destroy(carrot.gameObject);
+        }
+        carrot = null;
+    }
+
+    private void CheckSettle()
+    {
+        if (!carrot.IsAlive && State == SessionState.Running)
+        {
+            State = SessionState.Defeated;
+            Time.timeScale = 0;
+        }
+        else
+        {
+            int aliveCount = spawner.GetAliveMonsterCount();
+            if (waveRunner.IsFinished && aliveCount == 0 && State == SessionState.Running)
+            {
+                State = SessionState.Victory;
+                Time.timeScale = 0;
+            }
+        }
     }
 }

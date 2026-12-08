@@ -19,8 +19,8 @@
       {
         "WaveIndex": 2,
         "MonsterId": 1001,
-        "Count": 2,
-        "StartTime": 4,
+        "Count": 5,
+        "StartTime": 8,
         "Interval": 0.5
       }
     ]

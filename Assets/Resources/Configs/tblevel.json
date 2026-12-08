@@ -451,7 +451,8 @@
     },
     "canUseTurrets": [
       1001
-    ]
+    ],
+    "carrotHp": 0
   },
   {
     "levelId": 1002,
@@ -485,7 +486,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 1003,
@@ -519,7 +521,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 1004,
@@ -553,7 +556,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 1005,
@@ -587,7 +591,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 2001,
@@ -621,7 +626,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 2002,
@@ -655,7 +661,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 2003,
@@ -689,7 +696,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 2004,
@@ -723,7 +731,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 2005,
@@ -757,7 +766,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 3001,
@@ -791,7 +801,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 3002,
@@ -825,7 +836,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 3003,
@@ -859,7 +871,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 3004,
@@ -893,7 +906,8 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   },
   {
     "levelId": 3005,
@@ -927,6 +941,7 @@
       "ObstacleSetMap": [],
       "GridsMarkMap": []
     },
-    "canUseTurrets": []
+    "canUseTurrets": [],
+    "carrotHp": 0
   }
 ]

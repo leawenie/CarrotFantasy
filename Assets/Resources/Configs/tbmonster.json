@@ -4,20 +4,23 @@
     "moveSpeed": 1,
     "hp": 100,
     "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5
+    "spawnAfterSpacing": 0.5,
+    "attackVal": 2
   },
   {
     "monsterId": 1002,
     "moveSpeed": 1,
     "hp": 100,
     "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5
+    "spawnAfterSpacing": 0.5,
+    "attackVal": 2
   },
   {
     "monsterId": 1003,
     "moveSpeed": 1,
     "hp": 100,
     "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5
+    "spawnAfterSpacing": 0.5,
+    "attackVal": 2
   }
 ]

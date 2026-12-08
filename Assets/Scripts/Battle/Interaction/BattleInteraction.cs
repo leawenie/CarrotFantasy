@@ -13,6 +13,8 @@ public sealed class BattleInteraction : MonoBehaviour
     private Camera rayCastCamera;
     private int levelId;
 
+    public bool CanInteraction { get; private set; }
+
     [Header("交互物体资源")]
     public Transform InteractionAssetRoot;
     private GameObject gridBuildPanel;
@@ -26,10 +28,16 @@ public sealed class BattleInteraction : MonoBehaviour
         gridLayerMask = LayerMask.GetMask("Grid");
         rayCastCamera = Camera.main;
         this.levelId = levelId;
+        CanInteraction = false;
 
         InitAsset();
 
         initialized = true;
+    }
+
+    public void SetCanInteraction(bool can)
+    {
+        CanInteraction = can;
     }
 
     private void InitAsset()
@@ -72,7 +80,7 @@ public sealed class BattleInteraction : MonoBehaviour
 
     void Update()
     {
-        if (!initialized)
+        if (!initialized || !CanInteraction)
             return;
         CheckPlayerInput();
     }
@@ -105,6 +113,8 @@ public sealed class BattleInteraction : MonoBehaviour
 
     public void UpgradeTurret()
     {
+        if (!CanInteraction)
+            return;
         if (GridManager.Instance.InteractionFocusGrid == null)
             return;
         if (GridManager.Instance.InteractionFocusGrid.Turret == null)
@@ -114,6 +124,8 @@ public sealed class BattleInteraction : MonoBehaviour
 
     public void DemolishTurret()
     {
+        if (!CanInteraction)
+            return;
         if (GridManager.Instance.InteractionFocusGrid == null)
             return;
         if (GridManager.Instance.InteractionFocusGrid.Turret == null)

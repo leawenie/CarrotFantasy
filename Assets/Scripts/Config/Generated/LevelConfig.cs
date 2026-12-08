@@ -26,6 +26,7 @@ public sealed partial class LevelConfig : Luban.BeanBase
         { if(!_buf["levelCoverIcon"].IsString) { throw new SerializationException(); }  LevelCoverIcon = _buf["levelCoverIcon"]; }
         { if(!_buf["LevelMapEditorData"].IsObject) { throw new SerializationException(); }  LevelMapEditorData = global::cfg.MapEditorDataConfig.DeserializeMapEditorDataConfig(_buf["LevelMapEditorData"]);  }
         { var __json0 = _buf["canUseTurrets"]; if(!__json0.IsArray) { throw new SerializationException(); } CanUseTurrets = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  CanUseTurrets.Add(__v0); }   }
+        { if(!_buf["carrotHp"].IsNumber) { throw new SerializationException(); }  CarrotHp = _buf["carrotHp"]; }
     }
 
     public static LevelConfig DeserializeLevelConfig(JSONNode _buf)
@@ -54,6 +55,10 @@ public sealed partial class LevelConfig : Luban.BeanBase
     /// 本关可用炮台列表
     /// </summary>
     public readonly System.Collections.Generic.List<int> CanUseTurrets;
+    /// <summary>
+    /// 胡萝卜血量
+    /// </summary>
+    public readonly int CarrotHp;
    
     public const int __ID__ = -1308229690;
     public override int GetTypeId() => __ID__;
@@ -72,6 +77,7 @@ public sealed partial class LevelConfig : Luban.BeanBase
         + "levelCoverIcon:" + LevelCoverIcon + ","
         + "LevelMapEditorData:" + LevelMapEditorData + ","
         + "canUseTurrets:" + Luban.StringUtil.CollectionToString(CanUseTurrets) + ","
+        + "carrotHp:" + CarrotHp + ","
         + "}";
     }
 }
