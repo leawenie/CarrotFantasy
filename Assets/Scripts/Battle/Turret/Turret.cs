@@ -38,6 +38,9 @@ public class Turret : MonoBehaviour
     private Transform aimPivot;
     private Transform firePoint;
 
+    private Animator animator;
+    private static readonly int AttackTrigger = Animator.StringToHash("Attack");
+
     public void Init(int gridIndex, int turretId)
     {
         if (initialized)
@@ -62,6 +65,20 @@ public class Turret : MonoBehaviour
         initialized = true;
     }
 
+    protected void SetRuntimeAnimationController()
+    {
+        if (
+            !AssetProvider.Instance.TurretRuntimeAnimationControllerMap.TryGetValue(
+                TurretId,
+                out List<RuntimeAnimatorController> controllerList
+            )
+            || controllerList.Count < TurretLevel
+        )
+            throw new InvalidOperationException($"炮台{TurretId}没有配置动画控制器");
+        RuntimeAnimatorController runtimeAnimatorController = controllerList[TurretLevel - 1];
+        animator.runtimeAnimatorController = runtimeAnimatorController;
+    }
+
     private void SetTurretVisual()
     {
         if (
@@ -81,6 +98,7 @@ public class Turret : MonoBehaviour
         visual.transform.SetParent(visualRoot, false);
         visual.transform.position = visualRoot.transform.position;
 
+        animator = visual.GetComponentInChildren<Animator>();
         visual.SetActive(true);
 
         visualInstance = visual;
@@ -90,6 +108,7 @@ public class Turret : MonoBehaviour
 
         firePoint =
             turretRoot != null ? turretRoot.Find("Turret/FirePos") : aimPivot?.Find("FirePos");
+        SetRuntimeAnimationController();
     }
 
     void Update()
@@ -194,11 +213,15 @@ public class Turret : MonoBehaviour
                 target,
                 Config.AttackVal[levelIndex],
                 Config.BulletSpeed[levelIndex],
-                firePoint != null ? firePoint : transform
+                firePoint != null ? firePoint : transform,
+                TurretLevel
             );
 
         instance.SetActive(true);
         attackTimer = 0f;
+
+        if (animator != null && animator.runtimeAnimatorController != null)
+            animator.SetTrigger(AttackTrigger);
     }
 
     void LateUpdate()

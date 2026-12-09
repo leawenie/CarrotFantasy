@@ -452,7 +452,8 @@
     "canUseTurrets": [
       1001
     ],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 1002,
@@ -487,7 +488,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 1003,
@@ -522,7 +524,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 1004,
@@ -557,7 +560,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 1005,
@@ -592,7 +596,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 2001,
@@ -627,7 +632,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 2002,
@@ -662,7 +668,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 2003,
@@ -697,7 +704,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 2004,
@@ -732,7 +740,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 2005,
@@ -767,7 +776,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 3001,
@@ -802,7 +812,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 3002,
@@ -837,7 +848,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 3003,
@@ -872,7 +884,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 3004,
@@ -907,7 +920,8 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   },
   {
     "levelId": 3005,
@@ -942,6 +956,7 @@
       "GridsMarkMap": []
     },
     "canUseTurrets": [],
-    "carrotHp": 0
+    "carrotHp": 10,
+    "initialGold": 1000
   }
 ]

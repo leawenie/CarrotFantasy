@@ -59,7 +59,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
+  m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
@@ -165,7 +165,6 @@ GameObject:
   - component: {fileID: 7905233549035709365}
   - component: {fileID: 7579405545595867849}
   - component: {fileID: 8389856210675863414}
-  - component: {fileID: 9216532568099248256}
   m_Layer: 5
   m_Name: GridBuild
   m_TagString: Untagged
@@ -258,19 +257,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &9216532568099248256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5381417464255749336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 40aa04705f1e701418e1b1474c34d66a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GridBuild
-  btnTmp: {fileID: 7075190005850156711}
 --- !u!1 &7075190005850156711
 GameObject:
   m_ObjectHideFlags: 0

@@ -9,6 +9,8 @@ public class BattleManager : MonoBehaviour
     [SerializeField]
     private BattleInteraction interaction;
 
+    public int LevelId { get; private set; }
+
     private void Awake()
     {
         GameConfig.Load();
@@ -34,13 +36,14 @@ public class BattleManager : MonoBehaviour
         uiBootstrap = GetComponent<BitMillBootstrap>();
         session = new BattleSession();
 
-        // int levelId = request.LevelId;
-        cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(levelId);
+        // LevelId = request.LevelId;
+        LevelId = levelId;
+        cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(LevelId);
         if (levelConfig == null)
-            throw new System.InvalidOperationException($"不存在Id为{levelId}的关卡配置");
+            throw new System.InvalidOperationException($"不存在Id为{LevelId}的关卡配置");
 
-        session.StartBattle(levelId); //拉起战斗会话
-        interaction.Init(levelId); //启动交互系统
+        session.StartBattle(LevelId); //拉起战斗会话
+        interaction.Init(LevelId, session); //启动交互系统
         interaction.SetCanInteraction(true);
 
         HandleEvents(); //订阅事件

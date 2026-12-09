@@ -7,6 +7,10 @@ public static class BattleEventNames
     public const string NextLevel = "Battle.NextLevel";
     public const string GoHome = "Battle.GoHome";
     public const string RetryCurrentLevel = "Battle.RetryCurrentLevel";
+    public const string InteractionBuild = "Battle.InteractionBuild";
+    public const string UpgradeTurret = "Battle.UpgradeTurret";
+    public const string DemolishTurret = "Battle.DemolishTurret";
+    public const string BuildTurret = "Battle.BuildTurret";
 }
 
 public sealed class EventBus

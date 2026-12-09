@@ -6,8 +6,8 @@ AnimatorOverrideController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Turret1001_level3
-  m_Controller: {fileID: 9100000, guid: 388de5ceccb52d447837f8a1d9f84c85, type: 2}
+  m_Name: Turret1001_Level3_Controller
+  m_Controller: {fileID: 9100000, guid: 301ea374f8b25324697eadc58cf93d92, type: 2}
   m_Clips:
   - m_OriginalClip: {fileID: 7400000, guid: 63be8016705724144be81cd4a7c8a916, type: 2}
     m_OverrideClip: {fileID: 7400000, guid: bd585d3be26229542b598f76f05d3eb5, type: 2}

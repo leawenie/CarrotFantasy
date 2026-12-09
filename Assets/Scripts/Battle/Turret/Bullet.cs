@@ -1,3 +1,4 @@
+using System;
 using DG.Tweening;
 using UnityEngine;
 
@@ -11,12 +12,19 @@ public class Bullet : MonoBehaviour
     private int damageVal;
     private float speed;
 
+    private static readonly int LevelInt = Animator.StringToHash("level");
+
+    [SerializeField]
+    private Animator animator;
+    private int bulletLevel;
+
     public void Init(
         int targetSpawnVersion,
         IDamagable target,
         int damageVal,
         float speed,
-        Transform startTransform
+        Transform startTransform,
+        int bulletLevel
     )
     {
         if (initialized)
@@ -26,9 +34,17 @@ public class Bullet : MonoBehaviour
         this.target = target;
         this.damageVal = damageVal;
         this.speed = speed;
+        this.bulletLevel = bulletLevel;
+
         gameObject.transform.position = startTransform.position;
 
         initialized = true;
+    }
+
+    void OnEnable()
+    {
+        if (initialized && animator != null)
+            animator.SetInteger(LevelInt, bulletLevel);
     }
 
     void FixedUpdate()

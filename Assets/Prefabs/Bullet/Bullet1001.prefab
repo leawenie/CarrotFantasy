@@ -160,3 +160,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1a70a98c6ec521f44afd3fb2cae343da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
+  animator: {fileID: 1701453033799603486}

@@ -2,6 +2,16 @@ using System;
 using System.Collections;
 using UnityEngine;
 
+public struct GridData
+{
+    public int GridIndex;
+    public cfg.GridMark GridMark;
+    public bool HasObstacle;
+    public bool HasTurret;
+    public int TurretId;
+    public int TurretLevel;
+}
+
 public class GridItem : MonoBehaviour
 {
     private bool initialized = false;
@@ -88,7 +98,7 @@ public class GridItem : MonoBehaviour
     public Turret Turret { get; private set; }
 
     //这里只是建造
-    public void AddTurret(int turretId)
+    public void BuildTurret(int turretId)
     {
         if (!initialized || GridMark != cfg.GridMark.Buildalbe || HasTurret)
             return;
@@ -140,6 +150,19 @@ public class GridItem : MonoBehaviour
         restAction = null;
         initialized = false;
         cleanup?.Invoke();
+    }
+
+    public GridData GetGridData()
+    {
+        return new GridData
+        {
+            GridIndex = this.GridIndex,
+            HasObstacle = this.HasObstacle,
+            HasTurret = this.HasObstacle,
+            TurretId = this.Turret.TurretId,
+            TurretLevel = this.Turret.TurretLevel,
+            GridMark = this.GridMark,
+        };
     }
 
 #if UNITY_EDITOR

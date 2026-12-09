@@ -1281,6 +1281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bootstrap
   startupModuleIds:
   - Settle
+  - BattleInteraction
   registryAsset: {fileID: 11400000, guid: e02db8f7fbb49814d9cef52dabeb637d, type: 2}
   ManualStart: 1
 --- !u!114 &906587280
@@ -1295,7 +1296,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bf973fbaab4fd446aa14a91f2bb0cf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BattleInteraction
-  InteractionAssetRoot: {fileID: 1689873570}
 --- !u!1 &906679856
 GameObject:
   m_ObjectHideFlags: 0
@@ -2457,7 +2457,7 @@ Transform:
   m_GameObject: {fileID: 1689873569}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -2.32931, y: -0.20853, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3021,6 +3021,16 @@ MonoBehaviour:
   - key: 1001
     value: {fileID: 8859899024259983048, guid: a7990a16f13bf7e41bde2be3da2a5d36, type: 3}
   BulletRoot: {fileID: 258960139}
+  TurretRuntimeAnimationControllerMap:
+  - key: 1001
+    value:
+    - {fileID: 9100000, guid: 301ea374f8b25324697eadc58cf93d92, type: 2}
+    - {fileID: 22100000, guid: 521d56f799ad6414dbb713a4a1130bb4, type: 2}
+    - {fileID: 22100000, guid: c3b97f4dc4cd239409256b805e14d75d, type: 2}
+  UpgradeButtonIcon:
+  - {fileID: 21300000, guid: 666f67e80d0a4c4448accf5e7f380621, type: 3}
+  - {fileID: 21300000, guid: 7373fa0f8e8efd040bcd571272f08f0a, type: 3}
+  - {fileID: 21300000, guid: abe7166b3d29b7a4fbc97cf1dea2ad2c, type: 3}
 --- !u!1 &1880394669
 GameObject:
   m_ObjectHideFlags: 0

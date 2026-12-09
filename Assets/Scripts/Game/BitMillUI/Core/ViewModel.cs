@@ -39,4 +39,6 @@ public abstract class ViewModel
     }
 
     protected virtual void OnBound() { }
+
+    protected virtual void OnUnbound() { }
 }

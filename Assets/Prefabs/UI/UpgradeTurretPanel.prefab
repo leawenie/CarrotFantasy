@@ -393,7 +393,6 @@ GameObject:
   - component: {fileID: 431645505067164472}
   - component: {fileID: 5490601035871454906}
   - component: {fileID: 5984304540375980543}
-  - component: {fileID: -6859126475183994556}
   m_Layer: 0
   m_Name: UpgradeTurretPanel
   m_TagString: Untagged
@@ -486,26 +485,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &-6859126475183994556
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7038845625127348905}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e9c720dab3505bc4da1c94d249a269d5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::UpgradePanel
-  upgradeButton: {fileID: 796119782612468080}
-  demolishButton: {fileID: 5077009071905446126}
-  upgradeCost_txt: {fileID: 7823075981332819011}
-  demolishRtn_txt: {fileID: 2553953160872912029}
-  upgradeButtonIcons:
-  - {fileID: 21300000, guid: abe7166b3d29b7a4fbc97cf1dea2ad2c, type: 3}
-  - {fileID: 21300000, guid: 7373fa0f8e8efd040bcd571272f08f0a, type: 3}
-  - {fileID: 21300000, guid: 666f67e80d0a4c4448accf5e7f380621, type: 3}
 --- !u!1 &7718732354083149752
 GameObject:
   m_ObjectHideFlags: 0

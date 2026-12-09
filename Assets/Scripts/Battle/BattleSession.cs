@@ -16,6 +16,7 @@ public class BattleSession
     private MonsterSpawner spawner;
     private WaveRunner waveRunner;
     public SessionState State { get; private set; } = SessionState.Idle;
+    public int PlayerGold { get; private set; }
 
     private Carrot carrot;
     private int levelId;
@@ -32,6 +33,7 @@ public class BattleSession
 
         EndBattle();
         this.levelId = levelId;
+        this.PlayerGold = level.InitialGold;
 
         mapBuilder.CreateMap(levelId);
 
@@ -44,6 +46,44 @@ public class BattleSession
 
         State = SessionState.Running;
         Time.timeScale = 1;
+    }
+
+    public bool TryDeductBuildFee(int turretId)
+    {
+        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
+        int cost = config.UpgradeCost[0];
+        if (PlayerGold < cost)
+            return false;
+
+        PlayerGold -= cost;
+        return true;
+    }
+
+    public bool TryDeductUpgradeFee(int turretId, int currentLevel)
+    {
+        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
+        bool reachMaxLevel = currentLevel >= config.UpgradeCost.Count;
+        if (reachMaxLevel)
+            return false;
+
+        int cost = config.UpgradeCost[currentLevel];
+        if (PlayerGold < cost)
+            return false;
+
+        PlayerGold -= cost;
+        return true;
+    }
+
+    public bool TryReturnPremium(int turretId, int currentLevel)
+    {
+        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
+        int levelIndex = currentLevel - 1;
+        if (levelIndex < 0)
+            return false;
+
+        int premium = config.DemolishCost[levelIndex];
+        PlayerGold += premium;
+        return true;
     }
 
     private void InitCarrot(cfg.LevelConfig level)
@@ -67,6 +107,7 @@ public class BattleSession
     {
         if (State != SessionState.Running)
             return;
+        Debug.Log(PlayerGold);
         if (!carrot.IsAlive)
         {
             State = SessionState.Defeated;
@@ -117,23 +158,5 @@ public class BattleSession
             Object.Destroy(carrot.gameObject);
         }
         carrot = null;
-    }
-
-    private void CheckSettle()
-    {
-        if (!carrot.IsAlive && State == SessionState.Running)
-        {
-            State = SessionState.Defeated;
-            Time.timeScale = 0;
-        }
-        else
-        {
-            int aliveCount = spawner.GetAliveMonsterCount();
-            if (waveRunner.IsFinished && aliveCount == 0 && State == SessionState.Running)
-            {
-                State = SessionState.Victory;
-                Time.timeScale = 0;
-            }
-        }
     }
 }

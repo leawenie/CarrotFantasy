@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using JetBrains.Annotations;
 using UnityEngine;
 
@@ -106,4 +107,12 @@ public class AssetProvider : MonoBehaviour
     [SerializeField]
     public System.Collections.Generic.Dictionary<int, GameObject> BulletPrefabMap;
     public Transform BulletRoot;
+
+    [SerializeField]
+    public System.Collections.Generic.Dictionary<
+        int,
+        List<RuntimeAnimatorController>
+    > TurretRuntimeAnimationControllerMap;
+
+    public List<Sprite> UpgradeButtonIcon;
 }

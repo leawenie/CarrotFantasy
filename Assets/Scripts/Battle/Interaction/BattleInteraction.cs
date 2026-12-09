@@ -1,81 +1,85 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+
+public struct BattleInteractionEvent
+{
+    public BattleInteractionType InteractionType;
+    public GridItem GridItem;
+    public int PlayerGold;
+    public int LevelId;
+    public int TurretCurrentLevel;
+}
+
+public struct BuildRequsetArg
+{
+    public int GridIndex;
+    public int TurretId;
+}
+
+public enum BattleInteractionType
+{
+    Cancel,
+    GridBuild,
+    GridUpgrade,
+    CantBuild,
+}
 
 public sealed class BattleInteraction : MonoBehaviour
 {
     private bool initialized;
 
-    private int gridLayerMask;
     private Camera rayCastCamera;
     private int levelId;
+    private LayerMask gridLayerMask;
 
     public bool CanInteraction { get; private set; }
+    private IDisposable buildRequest;
+    private IDisposable upgradeRequest;
+    private IDisposable demolishRequest;
 
-    [Header("交互物体资源")]
-    public Transform InteractionAssetRoot;
-    private GameObject gridBuildPanel;
-    private GameObject upgradePanel;
+    private BattleSession session;
 
-    public void Init(int levelId)
+    public void Init(int levelId, BattleSession session)
     {
         if (initialized)
             return;
 
-        gridLayerMask = LayerMask.GetMask("Grid");
+        this.session = session ?? throw new ArgumentNullException(nameof(session));
+
         rayCastCamera = Camera.main;
         this.levelId = levelId;
         CanInteraction = false;
+        gridLayerMask = LayerMask.GetMask("Grid");
 
-        InitAsset();
+        buildRequest = EventBus.Global.Subscribe(
+            BattleEventNames.BuildTurret,
+            (BuildRequsetArg param) => BuildTurret(param)
+        );
+        upgradeRequest = EventBus.Global.Subscribe(
+            BattleEventNames.UpgradeTurret,
+            (int gridIndex) => UpgradeTurret(gridIndex)
+        );
+        demolishRequest = EventBus.Global.Subscribe(
+            BattleEventNames.DemolishTurret,
+            (int gridIndex) => DemolishTurret(gridIndex)
+        );
 
         initialized = true;
     }
 
     public void SetCanInteraction(bool can)
     {
+        if (CanInteraction == can)
+            return;
+
+        if (!can)
+            ResetFocus();
+
         CanInteraction = can;
-    }
-
-    private void InitAsset()
-    {
-        #region 建造面板
-
-        gridBuildPanel = GameObject.Instantiate(
-            AssetProvider.Instance.GridBuildPrefab,
-            InteractionAssetRoot,
-            false
-        );
-        if (gridBuildPanel.GetComponent<Canvas>().renderMode == RenderMode.WorldSpace)
-            gridBuildPanel.GetComponent<Canvas>().worldCamera = rayCastCamera;
-
-        //根据关卡配置交互系统建造面板的按钮
-        GridBuild gridBuild = gridBuildPanel.GetComponent<GridBuild>();
-        gridBuild.Init(levelId);
-        gridBuild.UpdateBuildBtn(BuildTurret);
-
-        gridBuildPanel.SetActive(false);
-
-        #endregion
-
-        #region 升级面板
-
-        upgradePanel = GameObject.Instantiate(
-            AssetProvider.Instance.UpgradePanelPrefab,
-            InteractionAssetRoot,
-            false
-        );
-        if (upgradePanel.GetComponent<Canvas>().renderMode == RenderMode.WorldSpace)
-            upgradePanel.GetComponent<Canvas>().worldCamera = rayCastCamera;
-
-        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
-        upgradePanelScript.BindUpgradeAndDemolishFunc(UpgradeTurret, DemolishTurret);
-
-        upgradePanel.SetActive(false);
-        #endregion
     }
 
     void Update()
@@ -85,9 +89,11 @@ public sealed class BattleInteraction : MonoBehaviour
         CheckPlayerInput();
     }
 
-    void LateUpdate()
+    void OnDestroy()
     {
-        UpdateCanBuild();
+        buildRequest?.Dispose();
+        upgradeRequest?.Dispose();
+        demolishRequest?.Dispose();
     }
 
     private void CheckPlayerInput()
@@ -97,7 +103,19 @@ public sealed class BattleInteraction : MonoBehaviour
 
     private void CheckGridInteraction()
     {
-        if (Input.GetMouseButtonDown(1))
+        if (
+            Input.GetMouseButtonDown(0)
+            && EventSystem.current
+            && !EventSystem.current.IsPointerOverGameObject()
+        )
+        {
+            ResetFocus();
+        }
+        if (
+            Input.GetMouseButtonDown(1)
+            && EventSystem.current
+            && !EventSystem.current.IsPointerOverGameObject()
+        )
         {
             HandleRightClick(Input.mousePosition);
         }
@@ -105,41 +123,59 @@ public sealed class BattleInteraction : MonoBehaviour
 
     #region 升级部分
 
+    public void UpgradeTurret(int gridIndex)
+    {
+        if (!CanInteraction)
+            return;
+        if (GridManager.Instance.InteractionFocusGrid == null)
+            return;
+        if (gridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
+            return;
+        if (!GridManager.Instance.InteractionFocusGrid.HasTurret)
+            return;
+        if (
+            !session.TryDeductUpgradeFee(
+                GridManager.Instance.InteractionFocusGrid.Turret.TurretId,
+                GridManager.Instance.InteractionFocusGrid.Turret.TurretLevel
+            )
+        )
+            return;
+        GridManager.Instance.InteractionFocusGrid.UpgradeTurret();
+        ResetFocus();
+    }
+
+    public void DemolishTurret(int gridIndex)
+    {
+        if (!CanInteraction)
+            return;
+        if (GridManager.Instance.InteractionFocusGrid == null)
+            return;
+        if (gridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
+            return;
+        if (!GridManager.Instance.InteractionFocusGrid.HasTurret)
+            return;
+        if (
+            !session.TryReturnPremium(
+                GridManager.Instance.InteractionFocusGrid.Turret.TurretId,
+                GridManager.Instance.InteractionFocusGrid.Turret.TurretLevel
+            )
+        )
+            return;
+        GridManager.Instance.InteractionFocusGrid.DemolishTurret();
+        ResetFocus();
+    }
+
     private void HandleUpgradeTurret()
     {
-        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
-        upgradePanelScript.ShowUpgradePanel();
-    }
-
-    public void UpgradeTurret()
-    {
-        if (!CanInteraction)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid == null)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid.Turret == null)
-            return;
-        GridManager.Instance.UpgradeTurret();
-    }
-
-    public void DemolishTurret()
-    {
-        if (!CanInteraction)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid == null)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid.Turret == null)
-            return;
-        GridManager.Instance.DemolishTurret();
-
-        HideAndRestUpgradePanel();
-        GridManager.Instance.SetInteractionFocusGrid(-1);
-    }
-
-    private void HideAndRestUpgradePanel()
-    {
-        UpgradePanel upgradePanelScript = upgradePanel.GetComponent<UpgradePanel>();
-        upgradePanelScript.HideUpgradePanel();
+        BattleInteractionEvent data = new BattleInteractionEvent
+        {
+            GridItem = GridManager.Instance.InteractionFocusGrid,
+            PlayerGold = session.PlayerGold,
+            LevelId = levelId,
+            InteractionType = BattleInteractionType.GridUpgrade,
+            TurretCurrentLevel = GridManager.Instance.InteractionFocusGrid.Turret.TurretLevel,
+        };
+        EventBus.Global.Publish(BattleEventNames.InteractionBuild, data);
     }
 
     #endregion
@@ -156,18 +192,19 @@ public sealed class BattleInteraction : MonoBehaviour
             GameObject target = obstacleHit.collider.gameObject;
             GridItem gridItem = target.GetComponent<GridItem>();
 
-            if (GridManager.Instance.InteractionFocusGrid == gridItem)
+            if (
+                GridManager.Instance.InteractionFocusGrid == gridItem
+                || EventSystem.current && EventSystem.current.IsPointerOverGameObject()
+            )
             {
-                GridManager.Instance.SetInteractionFocusGrid(-1);
-                HideAndRestBuildPanel();
-                HideAndRestUpgradePanel();
+                ResetFocus();
                 return;
             }
             else
             {
                 GridManager.Instance.SetInteractionFocusGrid(gridItem.GridIndex);
             }
-            switch (gridItem.GridMark)
+            switch (GridManager.Instance.InteractionFocusGrid.GridMark)
             {
                 case cfg.GridMark.Buildalbe:
                     RightClickBuildalbe(obstacleHit);
@@ -186,6 +223,19 @@ public sealed class BattleInteraction : MonoBehaviour
                     break;
             }
         }
+        else
+        {
+            ResetFocus();
+        }
+    }
+
+    private void ResetFocus()
+    {
+        GridManager.Instance.SetInteractionFocusGrid(-1);
+        EventBus.Global.Publish(
+            BattleEventNames.InteractionBuild,
+            new BattleInteractionEvent { InteractionType = BattleInteractionType.Cancel }
+        );
     }
 
     private void ShowCantBuildMark()
@@ -197,6 +247,7 @@ public sealed class BattleInteraction : MonoBehaviour
             .gameObject;
         if (cantMark.activeSelf == false)
             StartCoroutine(SetActiveDuration(cantMark, true, 2));
+        ResetFocus();
     }
 
     private IEnumerator SetActiveDuration(
@@ -206,6 +257,9 @@ public sealed class BattleInteraction : MonoBehaviour
         bool scaleTimeAffected = true
     )
     {
+        if (go == null)
+            yield break;
+
         go.SetActive(active);
         if (scaleTimeAffected)
         {
@@ -215,7 +269,10 @@ public sealed class BattleInteraction : MonoBehaviour
         {
             yield return new WaitForSecondsRealtime(duration);
         }
-        go.SetActive(!active);
+        if (go != null)
+        {
+            go.SetActive(!active);
+        }
     }
 
     private void RightClickBuildalbe(RaycastHit2D obstacleHit)
@@ -227,12 +284,10 @@ public sealed class BattleInteraction : MonoBehaviour
         if (gridItem.HasTurret)
         {
             HandleUpgradeTurret();
-            gridBuildPanel.SetActive(false);
         }
         else
         {
-            HandleBuildTurret(obstacleHit);
-            upgradePanel.SetActive(false);
+            HandleBuildTurret();
         }
     }
 
@@ -240,42 +295,36 @@ public sealed class BattleInteraction : MonoBehaviour
 
     #region 建造部分
 
-    private void HandleBuildTurret(RaycastHit2D obstacleHit)
+    private void HandleBuildTurret()
     {
-        if (GridManager.Instance.InteractionFocusGrid == obstacleHit.collider.gameObject)
+        BattleInteractionEvent data = new BattleInteractionEvent
         {
-            gridBuildPanel.SetActive(!gridBuildPanel.activeSelf);
-        }
-        else
-        {
-            Transform buildPanelRoot =
-                GridManager.Instance.InteractionFocusGrid.gameObject.transform.Find(
-                    "TurretBuildRoot"
-                );
-
-            gridBuildPanel.transform.position = buildPanelRoot.transform.position;
-            gridBuildPanel.SetActive(true);
-        }
+            GridItem = GridManager.Instance.InteractionFocusGrid,
+            PlayerGold = session.PlayerGold,
+            LevelId = levelId,
+            InteractionType = BattleInteractionType.GridBuild,
+            TurretCurrentLevel = 0,
+        };
+        EventBus.Global.Publish(BattleEventNames.InteractionBuild, data);
     }
 
-    public void BuildTurret(int turretId)
+    public void BuildTurret(BuildRequsetArg param)
     {
+        if (!CanInteraction)
+            return;
         if (GridManager.Instance.InteractionFocusGrid == null)
             return;
-        GridManager.Instance.BuildTurretInGrid(turretId);
-        HideAndRestBuildPanel();
-        GridManager.Instance.SetInteractionFocusGrid(-1);
-    }
+        if (GridManager.Instance.InteractionFocusGrid.GridMark != cfg.GridMark.Buildalbe)
+            return;
+        if (GridManager.Instance.InteractionFocusGrid.HasTurret)
+            return;
+        if (param.GridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
+            return;
+        if (!session.TryDeductBuildFee(param.TurretId))
+            return;
 
-    private void HideAndRestBuildPanel()
-    {
-        gridBuildPanel.SetActive(false);
-    }
-
-    private void UpdateCanBuild()
-    {
-        GridBuild gridBuild = gridBuildPanel.GetComponent<GridBuild>();
-        gridBuild.UpdateCanBuild();
+        GridManager.Instance.InteractionFocusGrid.BuildTurret(param.TurretId);
+        ResetFocus();
     }
 
     #endregion

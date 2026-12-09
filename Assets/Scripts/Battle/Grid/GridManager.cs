@@ -77,37 +77,4 @@ public class GridManager
     }
 
     #endregion
-
-    #region 炮台部分
-    public void BuildTurretInGrid(int turretId)
-    {
-        if (InteractionFocusGrid == null)
-            throw new System.InvalidOperationException($"当前未选择格子");
-        if (InteractionFocusGrid.HasTurret)
-            return;
-        //Todo 金币验证
-        InteractionFocusGrid.AddTurret(turretId);
-    }
-
-    public void UpgradeTurret()
-    {
-        if (InteractionFocusGrid == null)
-            throw new System.InvalidOperationException($"当前未选择格子");
-        if (!InteractionFocusGrid.HasTurret)
-            return;
-        //Todo 金币验证
-
-        InteractionFocusGrid.UpgradeTurret();
-    }
-
-    public void DemolishTurret()
-    {
-        if (InteractionFocusGrid == null)
-            throw new System.InvalidOperationException($"当前未选择格子");
-        if (!InteractionFocusGrid.HasTurret)
-            return;
-        InteractionFocusGrid.DemolishTurret();
-    }
-
-    #endregion
 }
