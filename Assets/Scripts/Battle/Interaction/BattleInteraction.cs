@@ -125,43 +125,51 @@ public sealed class BattleInteraction : MonoBehaviour
 
     public void UpgradeTurret(int gridIndex)
     {
-        if (!CanInteraction)
+        var grid = GridManager.Instance.InteractionFocusGrid;
+        if (!CanInteraction || grid == null || grid.GridIndex != gridIndex)
             return;
-        if (GridManager.Instance.InteractionFocusGrid == null)
+
+        var turret = grid.Turret;
+        if (turret == null)
             return;
-        if (gridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
+
+        var costs = turret.Config.UpgradeCost;
+        int currentLevel = turret.TurretLevel;
+
+        if (currentLevel < 1 || currentLevel >= costs.Count)
             return;
-        if (!GridManager.Instance.InteractionFocusGrid.HasTurret)
+
+        int cost = costs[currentLevel];
+
+        if (!session.CanAfford(cost) || !grid.TryUpgradeTurret())
             return;
-        if (
-            !session.TryDeductUpgradeFee(
-                GridManager.Instance.InteractionFocusGrid.Turret.TurretId,
-                GridManager.Instance.InteractionFocusGrid.Turret.TurretLevel
-            )
-        )
-            return;
-        GridManager.Instance.InteractionFocusGrid.UpgradeTurret();
+
+        session.SpendGold(cost);
         ResetFocus();
     }
 
     public void DemolishTurret(int gridIndex)
     {
-        if (!CanInteraction)
+        var grid = GridManager.Instance.InteractionFocusGrid;
+        if (!CanInteraction || grid == null || grid.GridIndex != gridIndex)
             return;
-        if (GridManager.Instance.InteractionFocusGrid == null)
+
+        var turret = grid.Turret;
+        if (turret == null)
             return;
-        if (gridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
+
+        var refunds = turret.Config.DemolishCost;
+        int levelIndex = turret.TurretLevel - 1;
+
+        if (levelIndex < 0 || levelIndex >= refunds.Count)
             return;
-        if (!GridManager.Instance.InteractionFocusGrid.HasTurret)
+
+        int refund = refunds[levelIndex];
+
+        if (!grid.TryDemolishTurret())
             return;
-        if (
-            !session.TryReturnPremium(
-                GridManager.Instance.InteractionFocusGrid.Turret.TurretId,
-                GridManager.Instance.InteractionFocusGrid.Turret.TurretLevel
-            )
-        )
-            return;
-        GridManager.Instance.InteractionFocusGrid.DemolishTurret();
+
+        session.AddGold(refund);
         ResetFocus();
     }
 
@@ -308,22 +316,23 @@ public sealed class BattleInteraction : MonoBehaviour
         EventBus.Global.Publish(BattleEventNames.InteractionBuild, data);
     }
 
-    public void BuildTurret(BuildRequsetArg param)
+    public void BuildTurret(BuildRequsetArg request)
     {
-        if (!CanInteraction)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid == null)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid.GridMark != cfg.GridMark.Buildalbe)
-            return;
-        if (GridManager.Instance.InteractionFocusGrid.HasTurret)
-            return;
-        if (param.GridIndex != GridManager.Instance.InteractionFocusGrid.GridIndex)
-            return;
-        if (!session.TryDeductBuildFee(param.TurretId))
+        var grid = GridManager.Instance.InteractionFocusGrid;
+        if (!CanInteraction || grid == null || grid.GridIndex != request.GridIndex)
             return;
 
-        GridManager.Instance.InteractionFocusGrid.BuildTurret(param.TurretId);
+        var tables = GameConfig.Tables;
+        if (!tables.TbLevel.Get(levelId).CanUseTurrets.Contains(request.TurretId))
+            return;
+
+        var config = tables.TbTurret.Get(request.TurretId);
+        int cost = config.UpgradeCost[0];
+
+        if (!session.CanAfford(cost) || !grid.TryBuildTurret(request.TurretId))
+            return;
+
+        session.SpendGold(cost);
         ResetFocus();
     }
 

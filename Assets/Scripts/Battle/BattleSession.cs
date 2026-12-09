@@ -48,42 +48,25 @@ public class BattleSession
         Time.timeScale = 1;
     }
 
-    public bool TryDeductBuildFee(int turretId)
+    public bool CanAfford(int cost)
     {
-        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
-        int cost = config.UpgradeCost[0];
-        if (PlayerGold < cost)
-            return false;
-
-        PlayerGold -= cost;
-        return true;
+        return cost >= 0 && PlayerGold >= cost;
     }
 
-    public bool TryDeductUpgradeFee(int turretId, int currentLevel)
+    public void SpendGold(int cost)
     {
-        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
-        bool reachMaxLevel = currentLevel >= config.UpgradeCost.Count;
-        if (reachMaxLevel)
-            return false;
-
-        int cost = config.UpgradeCost[currentLevel];
-        if (PlayerGold < cost)
-            return false;
+        if (!CanAfford(cost))
+            throw new System.InvalidOperationException($"无法扣除 {cost} 金币");
 
         PlayerGold -= cost;
-        return true;
     }
 
-    public bool TryReturnPremium(int turretId, int currentLevel)
+    public void AddGold(int amount)
     {
-        cfg.TurretConfig config = GameConfig.Tables.TbTurret.Get(turretId);
-        int levelIndex = currentLevel - 1;
-        if (levelIndex < 0)
-            return false;
+        if (amount < 0)
+            throw new System.ArgumentOutOfRangeException(nameof(amount));
 
-        int premium = config.DemolishCost[levelIndex];
-        PlayerGold += premium;
-        return true;
+        PlayerGold += amount;
     }
 
     private void InitCarrot(cfg.LevelConfig level)

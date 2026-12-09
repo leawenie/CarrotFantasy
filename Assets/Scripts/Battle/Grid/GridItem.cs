@@ -98,10 +98,10 @@ public class GridItem : MonoBehaviour
     public Turret Turret { get; private set; }
 
     //这里只是建造
-    public void BuildTurret(int turretId)
+    public bool TryBuildTurret(int turretId)
     {
         if (!initialized || GridMark != cfg.GridMark.Buildalbe || HasTurret)
-            return;
+            return false;
 
         if (
             !AssetProvider.Instance.TurretPrefabMap.TryGetValue(
@@ -117,35 +117,41 @@ public class GridItem : MonoBehaviour
         instance.transform.position = turretRoot.transform.position;
         Turret turret = instance.GetComponent<Turret>();
         turret.Init(GridIndex, turretId);
-        restAction += () =>
-        {
-            turret.Rest();
-            AssetProvider.Instance.Pool.Release(instance);
-        };
 
         Turret = turret;
         instance.SetActive(true);
+        return true;
     }
 
-    public void UpgradeTurret()
+    public bool TryUpgradeTurret()
     {
         if (!HasTurret)
-            return;
+            return false;
+        int maxLevel = Turret.Config.UpgradeCost.Count;
+        if (Turret.TurretLevel >= maxLevel)
+            return false;
+
         Turret.Upgrade();
+        return true;
     }
 
-    public void DemolishTurret()
+    public bool TryDemolishTurret()
     {
         if (Turret == null)
-            return;
+            return false;
+        if (Turret.TurretLevel - 1 < 0)
+            return false;
         Turret.Demolish();
         Turret = null;
+        return true;
     }
 
     #endregion
 
     public void Rest()
     {
+        TryDemolishTurret();
+
         Action cleanup = restAction;
         restAction = null;
         initialized = false;
