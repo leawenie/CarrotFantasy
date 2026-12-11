@@ -3008,8 +3008,14 @@ MonoBehaviour:
     value:
     - {fileID: 2711121315914247967, guid: 395c6e0c9e712ca4c956de020c590e0b, type: 3}
     - {fileID: 8935289066979933797, guid: 5f18ddb3700c96941a379c273d0adcc2, type: 3}
-    - {fileID: 2485199767223771491, guid: 4289d9a75543d8842949eb0529b121b8, type: 3}
-    - {fileID: 2342757748758947112, guid: 7b7862531eeda744d9945c5a1477ae27, type: 3}
+    - {fileID: 8220357963367654773, guid: 4289d9a75543d8842949eb0529b121b8, type: 3}
+    - {fileID: 2687563793572967168, guid: 7b7862531eeda744d9945c5a1477ae27, type: 3}
+  - key: 1003
+    value:
+    - {fileID: 7407555926314816659, guid: 9a1de7e30c34fba4dbe895425539cc76, type: 3}
+    - {fileID: 2916081289717788284, guid: 2fffb69086473a941949a58f96dcf292, type: 3}
+    - {fileID: 7251719294972419226, guid: e3e9e35dc8de7414581fcaf23b61e8ad, type: 3}
+    - {fileID: 8688488288918705316, guid: 2d018a846262ff4438d17c08d355004d, type: 3}
   RoadPathStartPrefab: {fileID: 1614621626750445728, guid: 3eaebdea3cd9a21458a8d331a9c9fa22, type: 3}
   CarrotPrefab: {fileID: 8876259362286842155, guid: 2ecbf9e0cef524b42aaf110fb8b0bf8b, type: 3}
   UpgradePanelPrefab: {fileID: 7038845625127348905, guid: d82ccdf8625f2554ebdecc696cd1601f, type: 3}
@@ -3020,6 +3026,10 @@ MonoBehaviour:
   BulletPrefabMap:
   - key: 1001
     value: {fileID: 8859899024259983048, guid: a7990a16f13bf7e41bde2be3da2a5d36, type: 3}
+  - key: 1002
+    value: {fileID: 9158643138964917156, guid: 1a2e2c9b702a5404f8afb839469373aa, type: 3}
+  - key: 1003
+    value: {fileID: 8660549555927575628, guid: 7a7226d8d43bb474c9e6056822369f66, type: 3}
   BulletRoot: {fileID: 258960139}
   TurretRuntimeAnimationControllerMap:
   - key: 1001
@@ -3027,6 +3037,16 @@ MonoBehaviour:
     - {fileID: 9100000, guid: 301ea374f8b25324697eadc58cf93d92, type: 2}
     - {fileID: 22100000, guid: 521d56f799ad6414dbb713a4a1130bb4, type: 2}
     - {fileID: 22100000, guid: c3b97f4dc4cd239409256b805e14d75d, type: 2}
+  - key: 1002
+    value:
+    - {fileID: 9100000, guid: 3e8a67cfcca3b6643bf35a8dd7fd5653, type: 2}
+    - {fileID: 22100000, guid: 73834009f562e0447a9cfd53b745a16c, type: 2}
+    - {fileID: 22100000, guid: d6f7145d5e2a69741935352a6f614af3, type: 2}
+  - key: 1003
+    value:
+    - {fileID: 9100000, guid: 98f9f04be287044448f4fe7852d4378e, type: 2}
+    - {fileID: 22100000, guid: 5d0f84e9065f29943a38b2ece78e504a, type: 2}
+    - {fileID: 22100000, guid: 486efa9a00da9354b81596730ef80f55, type: 2}
   UpgradeButtonIcon:
   - {fileID: 21300000, guid: 666f67e80d0a4c4448accf5e7f380621, type: 3}
   - {fileID: 21300000, guid: 7373fa0f8e8efd040bcd571272f08f0a, type: 3}

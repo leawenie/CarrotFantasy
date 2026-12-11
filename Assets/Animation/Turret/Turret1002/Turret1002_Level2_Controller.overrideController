@@ -1,0 +1,13 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Turret1002_Level2_Controller
+  m_Controller: {fileID: 9100000, guid: 3e8a67cfcca3b6643bf35a8dd7fd5653, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 76680a0a2641ee94e83e35650c7811bd, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 826ac4cc19e268f408d01abde9ebe24a, type: 2}

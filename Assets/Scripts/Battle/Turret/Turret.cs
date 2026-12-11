@@ -1,7 +1,16 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.VersionControl;
 using UnityEngine;
+
+public struct FocusedFireParam
+{
+    public Collider2D Collider;
+    public Transform TargetTransform;
+    public IDamagable Target;
+    public int TargetSpawnVersion;
+}
+
+public delegate bool FocusedTargetQuery(out IDamagable target);
 
 public class Turret : MonoBehaviour
 {
@@ -16,7 +25,7 @@ public class Turret : MonoBehaviour
     //攻击相关
     private float attackTimer;
     private LayerMask attackLayer;
-    private ContactFilter2D filter = new ContactFilter2D();
+    protected ContactFilter2D filter = new ContactFilter2D();
     List<Collider2D> results = new();
 
     private bool initialized;
@@ -31,17 +40,20 @@ public class Turret : MonoBehaviour
     private Transform visualRoot;
 
     private Collider2D targetCollider;
-    private IDamagable target;
+    protected IDamagable target;
     private Transform targetTransform;
-    private int targetSpawnVersion;
+    protected int targetSpawnVersion;
 
     private Transform aimPivot;
-    private Transform firePoint;
+    protected Transform firePoint;
 
     private Animator animator;
     private static readonly int AttackTrigger = Animator.StringToHash("Attack");
+    private FocusedTargetQuery tryGetFocusedTarget;
+    private bool isFocusLocked;
+    protected bool IsFocusLocked => isFocusLocked;
 
-    public void Init(int gridIndex, int turretId)
+    public void Init(int gridIndex, int turretId, FocusedTargetQuery tryGetFocusedTarget)
     {
         if (initialized)
             return;
@@ -61,6 +73,8 @@ public class Turret : MonoBehaviour
             AssetProvider.Instance.Pool.Release(visualInstance);
         visualInstance = null;
         SetTurretVisual();
+
+        this.tryGetFocusedTarget = tryGetFocusedTarget;
 
         initialized = true;
     }
@@ -118,6 +132,40 @@ public class Turret : MonoBehaviour
         attackTimer = Mathf.Clamp(attackTimer + Time.deltaTime, 0, Config.AttackInterval + 1);
 
         float range = Config.AttackRange[TurretLevel - 1];
+
+        bool lockedFocus = false;
+        if (tryGetFocusedTarget != null && tryGetFocusedTarget(out IDamagable focusedTarget))
+        {
+            Collider2D collider = focusedTarget
+                .GetTransform()
+                .gameObject.GetComponent<Collider2D>();
+
+            if (collider != null && collider.isActiveAndEnabled)
+            {
+                Vector2 origin = transform.position;
+                Vector2 offset = collider.ClosestPoint(origin) - origin;
+
+                if (offset.sqrMagnitude <= range * range)
+                {
+                    SetFocusedTarget(
+                        new FocusedFireParam
+                        {
+                            Target = focusedTarget,
+                            TargetSpawnVersion = focusedTarget.GetSpawnVersion(),
+                            TargetTransform = focusedTarget.GetTransform().transform,
+                            Collider = focusedTarget
+                                .GetTransform()
+                                .gameObject.GetComponent<Collider2D>(),
+                        }
+                    );
+                    lockedFocus = true;
+                }
+            }
+        }
+
+        if (!lockedFocus && isFocusLocked)
+            ClearTarget();
+
         if (!IsTargetValid(range) && !TryAcquireTarget(range))
             return;
 
@@ -125,6 +173,15 @@ public class Turret : MonoBehaviour
 
         if (attackTimer >= Config.AttackInterval)
             Attack();
+    }
+
+    public void SetFocusedTarget(FocusedFireParam focusedFireParam)
+    {
+        targetCollider = focusedFireParam.Collider;
+        targetTransform = focusedFireParam.TargetTransform;
+        target = focusedFireParam.Target;
+        targetSpawnVersion = focusedFireParam.TargetSpawnVersion;
+        isFocusLocked = true;
     }
 
     private bool IsTargetValid(float range)
@@ -182,9 +239,10 @@ public class Turret : MonoBehaviour
         target = null;
         targetTransform = null;
         targetSpawnVersion = 0;
+        isFocusLocked = false;
     }
 
-    private void LookAtTarget()
+    protected virtual void LookAtTarget()
     {
         if (aimPivot == null)
             return;
@@ -197,6 +255,15 @@ public class Turret : MonoBehaviour
     }
 
     private void Attack()
+    {
+        DealAttackDamage();
+        attackTimer = 0f;
+
+        if (animator != null && animator.runtimeAnimatorController != null)
+            animator.SetTrigger(AttackTrigger);
+    }
+
+    protected virtual void DealAttackDamage()
     {
         var assets = AssetProvider.Instance;
         if (!assets.BulletPrefabMap.TryGetValue(TurretId, out GameObject prefab))
@@ -218,10 +285,6 @@ public class Turret : MonoBehaviour
             );
 
         instance.SetActive(true);
-        attackTimer = 0f;
-
-        if (animator != null && animator.runtimeAnimatorController != null)
-            animator.SetTrigger(AttackTrigger);
     }
 
     void LateUpdate()
@@ -244,6 +307,8 @@ public class Turret : MonoBehaviour
         GridIndex = -1;
         initialized = false;
         results.Clear();
+        tryGetFocusedTarget = null;
+        ClearTarget();
     }
 
     public void Upgrade()

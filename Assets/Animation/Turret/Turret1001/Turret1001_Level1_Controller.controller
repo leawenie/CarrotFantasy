@@ -29,7 +29,7 @@ AnimatorState:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Turret1001_Level1_Attack
+  m_Name: Attack
   m_Speed: 1
   m_CycleOffset: 0
   m_Transitions:
@@ -43,7 +43,7 @@ AnimatorState:
   m_MirrorParameterActive: 0
   m_CycleOffsetParameterActive: 0
   m_TimeParameterActive: 0
-  m_Motion: {fileID: 7400000, guid: 63be8016705724144be81cd4a7c8a916, type: 2}
+  m_Motion: {fileID: 7400000, guid: 7aa9dbd4662442645bf2b0109e445583, type: 2}
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 

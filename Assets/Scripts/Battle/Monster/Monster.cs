@@ -7,6 +7,7 @@ public class Monster : MonoBehaviour, IDamagable
     public int MonsterId { get; private set; }
     public int Hp { get; private set; }
     public bool IsAlive => Hp > 0;
+    public bool CanBeFocused { get; private set; } = true;
 
     private cfg.MonsterConfig Config;
     private System.Collections.Generic.List<int> roadPath = new();
@@ -18,6 +19,9 @@ public class Monster : MonoBehaviour, IDamagable
     private bool initialized;
 
     private Action<GameObject> onDeadCallback;
+
+    [SerializeField]
+    private GameObject focusedMark;
 
     public void Init(
         int monsterId,
@@ -48,6 +52,16 @@ public class Monster : MonoBehaviour, IDamagable
         CheckAttack();
     }
 
+    public void OnFocused()
+    {
+        focusedMark.SetActive(true);
+    }
+
+    public void OnLostFocus()
+    {
+        focusedMark.SetActive(false);
+    }
+
     public Transform GetTransform()
     {
         return gameObject.transform;
@@ -66,6 +80,10 @@ public class Monster : MonoBehaviour, IDamagable
         Hp -= damageVal;
         if (Hp <= 0)
         {
+            EventBus.Global.Publish(
+                BattleEventNames.UnitKilled,
+                new UnitKilledEventParam { UnitType = KilledUnitType.Monster, Id = MonsterId }
+            );
             Despawn();
         }
     }
@@ -149,5 +167,6 @@ public class Monster : MonoBehaviour, IDamagable
         currentRoadIndex = 0;
         nextRoadIndex = 0;
         onDeadCallback = null;
+        focusedMark.SetActive(false);
     }
 }

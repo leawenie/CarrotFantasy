@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -43,6 +44,11 @@ public sealed class BattleInteraction : MonoBehaviour
 
     private BattleSession session;
 
+    //集火交互
+    private IDamagable focusedTarget;
+    private int focusedSpawnVersion;
+    private LayerMask focusedMark;
+
     public void Init(int levelId, BattleSession session)
     {
         if (initialized)
@@ -54,6 +60,8 @@ public sealed class BattleInteraction : MonoBehaviour
         this.levelId = levelId;
         CanInteraction = false;
         gridLayerMask = LayerMask.GetMask("Grid");
+        focusedTarget = null;
+        focusedMark = LayerMask.GetMask("Monster") | LayerMask.GetMask("Obstacle");
 
         buildRequest = EventBus.Global.Subscribe(
             BattleEventNames.BuildTurret,
@@ -77,7 +85,7 @@ public sealed class BattleInteraction : MonoBehaviour
             return;
 
         if (!can)
-            ResetFocus();
+            ResetGridFocus();
 
         CanInteraction = can;
     }
@@ -86,6 +94,12 @@ public sealed class BattleInteraction : MonoBehaviour
     {
         if (!initialized || !CanInteraction)
             return;
+        if (!IsFocusedTargetVaild())
+        {
+            focusedTarget = null;
+            focusedSpawnVersion = -1;
+        }
+
         CheckPlayerInput();
     }
 
@@ -94,6 +108,7 @@ public sealed class BattleInteraction : MonoBehaviour
         buildRequest?.Dispose();
         upgradeRequest?.Dispose();
         demolishRequest?.Dispose();
+        focusedTarget = null;
     }
 
     private void CheckPlayerInput()
@@ -109,7 +124,8 @@ public sealed class BattleInteraction : MonoBehaviour
             && !EventSystem.current.IsPointerOverGameObject()
         )
         {
-            ResetFocus();
+            SelectFocusedTarget(Input.mousePosition);
+            ResetGridFocus();
         }
         if (
             Input.GetMouseButtonDown(1)
@@ -120,6 +136,61 @@ public sealed class BattleInteraction : MonoBehaviour
             HandleRightClick(Input.mousePosition);
         }
     }
+
+    #region 集火部分
+
+    private bool IsFocusedTargetVaild()
+    {
+        if (
+            focusedTarget == null
+            || (focusedTarget as UnityEngine.Object) == null
+            || !focusedTarget.GetIsAlive()
+            || focusedSpawnVersion != focusedTarget.GetSpawnVersion()
+            || focusedTarget.GetTransform().gameObject == null
+            || !focusedTarget.GetTransform().gameObject.activeInHierarchy
+        )
+            return false;
+
+        return true;
+    }
+
+    private void SelectFocusedTarget(Vector2 screenPosition)
+    {
+        Ray ray = rayCastCamera.ScreenPointToRay(screenPosition);
+
+        RaycastHit2D hitInfo = Physics2D.GetRayIntersection(ray, Mathf.Infinity, focusedMark);
+
+        if (hitInfo.collider == null)
+            return;
+
+        IDamagable target = hitInfo.collider.GetComponent<IDamagable>();
+        if (target == null || !target.CanBeFocused || !target.GetIsAlive())
+            return;
+
+        bool isCancel = target == focusedTarget && target.GetSpawnVersion() == focusedSpawnVersion;
+        if (isCancel)
+        {
+            focusedTarget.OnLostFocus();
+            focusedTarget = null;
+            focusedSpawnVersion = -1;
+        }
+        else
+        {
+            if (IsFocusedTargetVaild())
+                focusedTarget.OnLostFocus();
+            target.OnFocused();
+            focusedTarget = target;
+            focusedSpawnVersion = target.GetSpawnVersion();
+        }
+    }
+
+    public bool TryGetFocusedTarget(out IDamagable target)
+    {
+        target = IsFocusedTargetVaild() ? focusedTarget : null;
+        return target != null;
+    }
+
+    #endregion
 
     #region 升级部分
 
@@ -145,7 +216,7 @@ public sealed class BattleInteraction : MonoBehaviour
             return;
 
         session.SpendGold(cost);
-        ResetFocus();
+        ResetGridFocus();
     }
 
     public void DemolishTurret(int gridIndex)
@@ -170,7 +241,7 @@ public sealed class BattleInteraction : MonoBehaviour
             return;
 
         session.AddGold(refund);
-        ResetFocus();
+        ResetGridFocus();
     }
 
     private void HandleUpgradeTurret()
@@ -194,10 +265,10 @@ public sealed class BattleInteraction : MonoBehaviour
     {
         Ray ray = rayCastCamera.ScreenPointToRay(screenPosition);
 
-        RaycastHit2D obstacleHit = Physics2D.GetRayIntersection(ray, Mathf.Infinity, gridLayerMask);
-        if (obstacleHit.collider != null)
+        RaycastHit2D hitInfo = Physics2D.GetRayIntersection(ray, Mathf.Infinity, gridLayerMask);
+        if (hitInfo.collider != null)
         {
-            GameObject target = obstacleHit.collider.gameObject;
+            GameObject target = hitInfo.collider.gameObject;
             GridItem gridItem = target.GetComponent<GridItem>();
 
             if (
@@ -205,7 +276,7 @@ public sealed class BattleInteraction : MonoBehaviour
                 || EventSystem.current && EventSystem.current.IsPointerOverGameObject()
             )
             {
-                ResetFocus();
+                ResetGridFocus();
                 return;
             }
             else
@@ -215,7 +286,7 @@ public sealed class BattleInteraction : MonoBehaviour
             switch (GridManager.Instance.InteractionFocusGrid.GridMark)
             {
                 case cfg.GridMark.Buildalbe:
-                    RightClickBuildalbe(obstacleHit);
+                    RightClickBuildalbe(hitInfo);
                     break;
                 case cfg.GridMark.Unbuildable:
                     ShowCantBuildMark();
@@ -233,11 +304,11 @@ public sealed class BattleInteraction : MonoBehaviour
         }
         else
         {
-            ResetFocus();
+            ResetGridFocus();
         }
     }
 
-    private void ResetFocus()
+    private void ResetGridFocus()
     {
         GridManager.Instance.SetInteractionFocusGrid(-1);
         EventBus.Global.Publish(
@@ -255,7 +326,7 @@ public sealed class BattleInteraction : MonoBehaviour
             .gameObject;
         if (cantMark.activeSelf == false)
             StartCoroutine(SetActiveDuration(cantMark, true, 2));
-        ResetFocus();
+        ResetGridFocus();
     }
 
     private IEnumerator SetActiveDuration(
@@ -283,7 +354,7 @@ public sealed class BattleInteraction : MonoBehaviour
         }
     }
 
-    private void RightClickBuildalbe(RaycastHit2D obstacleHit)
+    private void RightClickBuildalbe(RaycastHit2D hitInfo)
     {
         GridItem gridItem = GridManager.Instance.InteractionFocusGrid;
         if (gridItem.GridMark != cfg.GridMark.Buildalbe)
@@ -329,12 +400,30 @@ public sealed class BattleInteraction : MonoBehaviour
         var config = tables.TbTurret.Get(request.TurretId);
         int cost = config.UpgradeCost[0];
 
-        if (!session.CanAfford(cost) || !grid.TryBuildTurret(request.TurretId))
+        if (!session.CanAfford(cost) || !grid.TryBuildTurret(request.TurretId, TryGetFocusedTarget))
             return;
 
         session.SpendGold(cost);
-        ResetFocus();
+        ResetGridFocus();
     }
 
     #endregion
+
+    public void ResetForNewBattle()
+    {
+        CanInteraction = false;
+
+        ResetGridFocus();
+
+        if (
+            (focusedTarget as UnityEngine.Object) != null
+            && focusedTarget.GetSpawnVersion() == focusedSpawnVersion
+        )
+        {
+            focusedTarget.OnLostFocus();
+        }
+
+        focusedTarget = null;
+        focusedSpawnVersion = -1;
+    }
 }

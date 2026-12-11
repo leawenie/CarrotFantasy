@@ -79,6 +79,7 @@ public class MapTool : Editor
                 );
             }
             int colCount = configLevel.LevelMapEditorData.GridColums;
+            int rowCount = configLevel.LevelMapEditorData.GridRows;
             if (grid.transform.parent == null)
                 return;
 
@@ -89,6 +90,21 @@ public class MapTool : Editor
 
             foreach (cfg.GridOffset offset in config.ObstacleAffctGridsOffset)
             {
+                int row = grid.GridIndex / colCount;
+                int col = grid.GridIndex % colCount;
+
+                int targetRow = row - offset.Y;
+                int targetCol = col + offset.X;
+
+                if (
+                    targetRow < 0
+                    || targetRow >= rowCount
+                    || targetCol < 0
+                    || targetCol >= colCount
+                )
+                {
+                    continue;
+                }
                 int targetGridIndex = grid.GridIndex + (colCount * -offset.Y) + offset.X;
                 gridList[targetGridIndex].EditorBuildMark = GridItem.BuildMark.Affected;
                 foreach (

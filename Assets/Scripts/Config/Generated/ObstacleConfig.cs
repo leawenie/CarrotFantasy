@@ -25,6 +25,7 @@ public sealed partial class ObstacleConfig : Luban.BeanBase
         { if(!_buf["component"].IsString) { throw new SerializationException(); }  Component = _buf["component"]; }
         { if(!_buf["animationController"].IsString) { throw new SerializationException(); }  AnimationController = _buf["animationController"]; }
         { if(!_buf["obstacleIcon"].IsString) { throw new SerializationException(); }  ObstacleIcon = _buf["obstacleIcon"]; }
+        { if(!_buf["hp"].IsNumber) { throw new SerializationException(); }  Hp = _buf["hp"]; }
     }
 
     public static ObstacleConfig DeserializeObstacleConfig(JSONNode _buf)
@@ -52,6 +53,10 @@ public sealed partial class ObstacleConfig : Luban.BeanBase
     /// 障碍物图片
     /// </summary>
     public readonly string ObstacleIcon;
+    /// <summary>
+    /// 障碍物血量
+    /// </summary>
+    public readonly int Hp;
    
     public const int __ID__ = -20216111;
     public override int GetTypeId() => __ID__;
@@ -69,6 +74,7 @@ public sealed partial class ObstacleConfig : Luban.BeanBase
         + "component:" + Component + ","
         + "animationController:" + AnimationController + ","
         + "obstacleIcon:" + ObstacleIcon + ","
+        + "hp:" + Hp + ","
         + "}";
     }
 }

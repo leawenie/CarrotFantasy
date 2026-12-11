@@ -41,7 +41,7 @@ public class Bullet : MonoBehaviour
         initialized = true;
     }
 
-    void OnEnable()
+    protected virtual void OnEnable()
     {
         if (initialized && animator != null)
             animator.SetInteger(LevelInt, bulletLevel);
@@ -51,7 +51,11 @@ public class Bullet : MonoBehaviour
     {
         if (!initialized)
             return;
+        DealBullet();
+    }
 
+    protected virtual void DealBullet()
+    {
         if (CheckDespawn())
         {
             Despawn();
@@ -61,7 +65,7 @@ public class Bullet : MonoBehaviour
         CheckAttack();
     }
 
-    private bool CheckDespawn()
+    protected bool CheckDespawn()
     {
         return !initialized
             || target == null
@@ -79,13 +83,13 @@ public class Bullet : MonoBehaviour
             Attack();
     }
 
-    private void Attack()
+    protected void Attack()
     {
         target.TakeDamage(damageVal);
         Despawn();
     }
 
-    private void Fly()
+    protected void Fly()
     {
         // transform.LookAt(target.GetTransform());
         Vector2 targetPos = target.GetTransform().position;
@@ -100,7 +104,7 @@ public class Bullet : MonoBehaviour
         );
     }
 
-    private void Despawn()
+    protected void Despawn()
     {
         initialized = false;
         target = null;

@@ -9,6 +9,8 @@ public abstract partial class View<TViewModel>
 {
     protected void OpenPanel(string panelName) => panelManager.OpenPanel(panelName);
 
+    protected void ClosePanel() => panelManager.ClosePanel();
+
     protected void BackPanel() => panelManager.BackPanel();
 
     public void NotifyOpened() => OnOpen();

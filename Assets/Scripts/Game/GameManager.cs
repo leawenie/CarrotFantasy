@@ -30,6 +30,8 @@ public class GameManager : MonoBehaviour
     private static GameManager _instance;
 
     public GameProgress Progress { get; private set; }
+    public PlayerProgressService ProgressService { get; private set; }
+    private PlayerSaveStore store;
 
     public static GameManager Instance
     {
@@ -57,8 +59,9 @@ public class GameManager : MonoBehaviour
     private void GameInit()
     {
         GameConfig.Load();
+        store = new PlayerSaveStore();
+        ProgressService = new PlayerProgressService(store);
         InitEvents();
-
         Progress = GameProgress.InLobby;
     }
 

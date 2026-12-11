@@ -1,0 +1,42 @@
+[
+  {
+    "ObstacleId": 1001,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 5,
+        "Weight": 10
+      },
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 20
+      },
+      {
+        "RewardId": 1002,
+        "Count": 1,
+        "Weight": 30
+      }
+    ]
+  },
+  {
+    "ObstacleId": 1002,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 5,
+        "Weight": 10
+      },
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 20
+      },
+      {
+        "RewardId": 1002,
+        "Count": 1,
+        "Weight": 30
+      }
+    ]
+  }
+]

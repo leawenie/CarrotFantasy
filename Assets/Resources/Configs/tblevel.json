@@ -450,7 +450,7 @@
       ]
     },
     "canUseTurrets": [
-      1001
+      1003
     ],
     "carrotHp": 10,
     "initialGold": 1000

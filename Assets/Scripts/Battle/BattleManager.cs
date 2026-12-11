@@ -13,8 +13,6 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
-        GameConfig.Load();
-        int levelId = 1001;
         // bool suc = GameManager.Instance.TryClaimBattleSessionRequest(
         //     out BattleSessionRequest request
         // );
@@ -37,7 +35,10 @@ public class BattleManager : MonoBehaviour
         session = new BattleSession();
 
         // LevelId = request.LevelId;
-        LevelId = levelId;
+        GameConfig.Load();
+
+        LevelId = 1001;
+
         cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(LevelId);
         if (levelConfig == null)
             throw new System.InvalidOperationException($"不存在Id为{LevelId}的关卡配置");
@@ -56,10 +57,15 @@ public class BattleManager : MonoBehaviour
 
     private IDisposable ui_settle_nextLevel;
     private IDisposable ui_settle_goHome;
+    private IDisposable ui_settle_retry;
 
     private void HandleEvents()
     {
         ui_settle_goHome = EventBus.Global.Subscribe(BattleEventNames.GoHome, ReturnLobby);
+        ui_settle_retry = EventBus.Global.Subscribe(
+            BattleEventNames.RetryCurrentLevel,
+            RetryCurretnLevel
+        );
     }
 
     void Update()
@@ -70,7 +76,7 @@ public class BattleManager : MonoBehaviour
 
     private void CleanupSession()
     {
-        interaction?.SetCanInteraction(false);
+        interaction?.ResetForNewBattle();
         session?.EndBattle();
     }
 
@@ -82,9 +88,29 @@ public class BattleManager : MonoBehaviour
         BattleController.Instance.ReturnLobby();
     }
 
+    private bool acceptRetryRequest;
+
+    private void RetryCurretnLevel()
+    {
+        if (session.State != SessionState.Defeated || acceptRetryRequest)
+            return;
+        acceptRetryRequest = true;
+        CleanupSession();
+        session.StartBattle(LevelId); //拉起战斗会话
+        interaction.SetCanInteraction(true); //启用战斗交互
+        if (session.State == SessionState.Running)
+        {
+            acceptRetryRequest = false;
+            EventBus.Global.Publish(BattleEventNames.RetryCurrentLevelSuc);
+        }
+    }
+
     void OnDestroy()
     {
         ui_settle_goHome?.Dispose();
         ui_settle_goHome = null;
+
+        ui_settle_retry?.Dispose();
+        ui_settle_retry = null;
     }
 }

@@ -15,6 +15,12 @@ public class GridManager
 
     private System.Collections.Generic.Dictionary<int, GridItem> grids = new();
     public GridItem InteractionFocusGrid { get; private set; }
+    public int LevelId { get; private set; }
+
+    public void SetCurrentLevel(int levelId)
+    {
+        LevelId = levelId;
+    }
 
     public void CreateGrid(int gridIndex, cfg.GridMark gridMark, Vector3 gridPos)
     {

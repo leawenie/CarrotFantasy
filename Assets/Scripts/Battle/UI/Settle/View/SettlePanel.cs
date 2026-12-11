@@ -1,5 +1,5 @@
 using System;
-using NUnit.Framework.Interfaces;
+using System.Collections.Generic;
 using UnityEngine;
 
 public struct BattleEvent_SettleResult
@@ -8,6 +8,7 @@ public struct BattleEvent_SettleResult
     public int MaxWave;
     public int WipeWave;
     public int LevelId;
+    public IReadOnlyDictionary<int, int> Loots;
 }
 
 public class SettlePanel : View<SettleViewModel>
@@ -16,6 +17,7 @@ public class SettlePanel : View<SettleViewModel>
 
     //事件列表
     private IDisposable setContentEvent;
+    private IDisposable retryEvent;
 
     protected override void OnBound()
     {
@@ -31,6 +33,10 @@ public class SettlePanel : View<SettleViewModel>
             BattleEventNames.Settle,
             SetCurrentSettleContent
         );
+        retryEvent = EventBus.Global.Subscribe(BattleEventNames.RetryCurrentLevelSuc, () =>
+        {
+            ClosePanel();
+        });
     }
 
     private void SetCurrentSettleContent(BattleEvent_SettleResult result)
@@ -42,6 +48,10 @@ public class SettlePanel : View<SettleViewModel>
 
     protected override void OnUnbound()
     {
-        setContentEvent.Dispose();
+        setContentEvent?.Dispose();
+        setContentEvent = null;
+
+        retryEvent?.Dispose();
+        retryEvent = null;
     }
 }

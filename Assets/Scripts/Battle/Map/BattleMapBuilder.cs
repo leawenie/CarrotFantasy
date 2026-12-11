@@ -21,47 +21,54 @@ public class BattleMapBuilder
     public void CreateMap(int levelId)
     {
         cfg.LevelConfig config = GameConfig.Tables.TbLevel.Get(levelId);
-        float mapWidth = config.LevelMapEditorData.LevelMapWidth;
-        float mapHeight = config.LevelMapEditorData.LevelMapHeight;
-        int gridColums = config.LevelMapEditorData.GridColums;
-        int gridRows = config.LevelMapEditorData.GridRows;
+        var mapData = config.LevelMapEditorData;
+        int gridColumns = mapData.GridColums;
+        int gridRows = mapData.GridRows;
 
-        Vector3 startPos = GetStartGridPos(mapWidth, mapHeight, gridColums, gridRows);
-        GridManager.Instance.ClearGrids();
+        Vector3 startPos = GetStartGridPos(
+            mapData.LevelMapWidth,
+            mapData.LevelMapHeight,
+            gridColumns,
+            gridRows
+        );
 
+        GridManager gridManager = GridManager.Instance;
+        gridManager.ClearGrids();
+
+        // 第一遍：创建并登记所有配置过的格子。
         for (int row = 0; row < gridRows; row++)
         {
-            for (int col = 0; col < gridColums; col++)
+            for (int col = 0; col < gridColumns; col++)
             {
-                int index = row * gridColums + col;
-                float xOffset = col * gridXOffset + startPos.x;
-                float yOffset = startPos.y - row * gridYOffset;
-                if (
-                    !config.LevelMapEditorData.GridsMarkMap.TryGetValue(
-                        index,
-                        out cfg.GridMark gridMark
-                    )
-                )
+                int index = row * gridColumns + col;
+                if (!mapData.GridsMarkMap.TryGetValue(index, out cfg.GridMark gridMark))
                     continue;
 
-                Vector3 gridPos = new Vector3(xOffset, yOffset, 0);
+                Vector3 gridPos = new Vector3(
+                    startPos.x + col * gridXOffset,
+                    startPos.y - row * gridYOffset,
+                    0f
+                );
 
-                GridManager.Instance.CreateGrid(index, gridMark, gridPos);
-
-                switch (gridMark)
-                {
-                    case cfg.GridMark.ObstacleSet:
-                        bool suc = TryGetObstacleId(config, index, out int obstacleId);
-                        if (!suc)
-                            throw new System.InvalidOperationException(
-                                $"不存在Id为{obstacleId}的障碍物"
-                            );
-                        GridManager.Instance.PutObstacleInGrid(index, obstacleId);
-                        break;
-                    default:
-                        break;
-                }
+                gridManager.CreateGrid(index, gridMark, gridPos);
             }
+        }
+
+        // 第二遍：所有格子登记后，再放置障碍物并登记占用。
+        foreach (var entry in mapData.ObstacleSetMap)
+        {
+            int gridIndex = entry.Key;
+            int obstacleId = entry.Value;
+            GridItem grid = gridManager.GetGridByIndex(gridIndex);
+
+            if (grid == null || grid.GridMark != cfg.GridMark.ObstacleSet)
+            {
+                throw new System.InvalidOperationException(
+                    $"关卡 {levelId} 的障碍物 {obstacleId} 配置在无效的中心格 {gridIndex}。"
+                );
+            }
+
+            gridManager.PutObstacleInGrid(gridIndex, obstacleId);
         }
 
         HandleRoadPath(levelId);
@@ -75,7 +82,7 @@ public class BattleMapBuilder
             config.LevelMapEditorData.RoadPath.Count - 1
         ];
 
-        GameObject roadStart = GameObject.Instantiate(
+        roadStart = GameObject.Instantiate(
             AssetProvider.Instance.RoadPathStartPrefab,
             AssetProvider.Instance.PathRoot,
             false
@@ -83,15 +90,15 @@ public class BattleMapBuilder
 
         GridItem startPathGrid = GridManager.Instance.GetGridByIndex(pathStartIndex);
         roadStart.transform.position = startPathGrid.gameObject.transform.position;
+    }
 
-        GameObject roadEnd = GameObject.Instantiate(
-            AssetProvider.Instance.CarrotPrefab,
-            AssetProvider.Instance.PathRoot,
-            false
-        );
+    private GameObject roadStart;
 
-        GridItem endPathGrid = GridManager.Instance.GetGridByIndex(pathEndIndex);
-        roadEnd.transform.position = endPathGrid.gameObject.transform.position;
+    public void EndBattle()
+    {
+        if (roadStart != null)
+            Object.Destroy(roadStart);
+        roadStart = null;
     }
 
     private bool TryGetObstacleId(cfg.LevelConfig config, int gridIndex, out int obstacleId)

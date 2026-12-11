@@ -1,0 +1,12 @@
+[
+  {
+    "ItemId": 1001,
+    "Name": "金币",
+    "ShowName": "金币"
+  },
+  {
+    "ItemId": 1002,
+    "Name": "牛奶",
+    "ShowName": "牛奶"
+  }
+]

@@ -38,6 +38,18 @@ public partial class Tables
     /// 波次配置表
     /// </summary>
     public TbLevelWave TbLevelWave {get; }
+    /// <summary>
+    /// 金币奖池配置
+    /// </summary>
+    public TbMonsterRewardPool TbMonsterRewardPool {get; }
+    /// <summary>
+    /// 金币奖池配置
+    /// </summary>
+    public TbObstacleRewardPool TbObstacleRewardPool {get; }
+    /// <summary>
+    /// 物品表
+    /// </summary>
+    public TbItem TbItem {get; }
 
     public Tables(System.Func<string, JSONNode> loader)
     {
@@ -47,6 +59,9 @@ public partial class Tables
         TbTurret = new TbTurret(loader("tbturret"));
         TbMonster = new TbMonster(loader("tbmonster"));
         TbLevelWave = new TbLevelWave(loader("tblevelwave"));
+        TbMonsterRewardPool = new TbMonsterRewardPool(loader("tbmonsterrewardpool"));
+        TbObstacleRewardPool = new TbObstacleRewardPool(loader("tbobstaclerewardpool"));
+        TbItem = new TbItem(loader("tbitem"));
         ResolveRef();
     }
     
@@ -58,6 +73,9 @@ public partial class Tables
         TbTurret.ResolveRef(this);
         TbMonster.ResolveRef(this);
         TbLevelWave.ResolveRef(this);
+        TbMonsterRewardPool.ResolveRef(this);
+        TbObstacleRewardPool.ResolveRef(this);
+        TbItem.ResolveRef(this);
     }
 }
 

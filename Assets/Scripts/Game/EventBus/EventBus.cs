@@ -11,6 +11,9 @@ public static class BattleEventNames
     public const string UpgradeTurret = "Battle.UpgradeTurret";
     public const string DemolishTurret = "Battle.DemolishTurret";
     public const string BuildTurret = "Battle.BuildTurret";
+    public const string FocusedFire = "Battle.FocusedFire";
+    public const string UnitKilled = "Battle.UnitKilled";
+    public const string RetryCurrentLevelSuc = "Battle.RetryCurrentLevelSuc";
 }
 
 public sealed class EventBus

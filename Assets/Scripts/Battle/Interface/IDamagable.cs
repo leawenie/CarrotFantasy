@@ -6,4 +6,7 @@ public interface IDamagable
     public bool GetIsAlive();
     public int GetSpawnVersion();
     public Transform GetTransform();
+    public bool CanBeFocused { get; }
+    public void OnFocused();
+    public void OnLostFocus();
 }

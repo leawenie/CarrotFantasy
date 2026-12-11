@@ -21,7 +21,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1001"
+    "obstacleIcon": "Obstacle_1001",
+    "hp": 100
   },
   {
     "obstacleId": 1002,
@@ -53,21 +54,24 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1002"
+    "obstacleIcon": "Obstacle_1002",
+    "hp": 100
   },
   {
     "obstacleId": 1003,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1003"
+    "obstacleIcon": "Obstacle_1003",
+    "hp": 100
   },
   {
     "obstacleId": 1004,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1004"
+    "obstacleIcon": "Obstacle_1004",
+    "hp": 100
   },
   {
     "obstacleId": 1005,
@@ -95,7 +99,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1005"
+    "obstacleIcon": "Obstacle_1005",
+    "hp": 100
   },
   {
     "obstacleId": 1006,
@@ -111,7 +116,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1006"
+    "obstacleIcon": "Obstacle_1006",
+    "hp": 100
   },
   {
     "obstacleId": 1007,
@@ -127,21 +133,24 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1007"
+    "obstacleIcon": "Obstacle_1007",
+    "hp": 100
   },
   {
     "obstacleId": 1008,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1008"
+    "obstacleIcon": "Obstacle_1008",
+    "hp": 100
   },
   {
     "obstacleId": 1009,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_1009"
+    "obstacleIcon": "Obstacle_1009",
+    "hp": 100
   },
   {
     "obstacleId": 2001,
@@ -165,21 +174,24 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2001"
+    "obstacleIcon": "Obstacle_2001",
+    "hp": 100
   },
   {
     "obstacleId": 2002,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2002"
+    "obstacleIcon": "Obstacle_2002",
+    "hp": 100
   },
   {
     "obstacleId": 2003,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2003"
+    "obstacleIcon": "Obstacle_2003",
+    "hp": 100
   },
   {
     "obstacleId": 2004,
@@ -203,21 +215,24 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2004"
+    "obstacleIcon": "Obstacle_2004",
+    "hp": 100
   },
   {
     "obstacleId": 2005,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2005"
+    "obstacleIcon": "Obstacle_2005",
+    "hp": 100
   },
   {
     "obstacleId": 2006,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2006"
+    "obstacleIcon": "Obstacle_2006",
+    "hp": 100
   },
   {
     "obstacleId": 2007,
@@ -245,7 +260,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2007"
+    "obstacleIcon": "Obstacle_2007",
+    "hp": 100
   },
   {
     "obstacleId": 2008,
@@ -269,7 +285,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2008"
+    "obstacleIcon": "Obstacle_2008",
+    "hp": 100
   },
   {
     "obstacleId": 2009,
@@ -285,7 +302,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2009"
+    "obstacleIcon": "Obstacle_2009",
+    "hp": 100
   },
   {
     "obstacleId": 2010,
@@ -301,7 +319,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_2010"
+    "obstacleIcon": "Obstacle_2010",
+    "hp": 100
   },
   {
     "obstacleId": 3001,
@@ -329,14 +348,16 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3001"
+    "obstacleIcon": "Obstacle_3001",
+    "hp": 100
   },
   {
     "obstacleId": 3002,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3002"
+    "obstacleIcon": "Obstacle_3002",
+    "hp": 100
   },
   {
     "obstacleId": 3003,
@@ -364,14 +385,16 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3003_0"
+    "obstacleIcon": "Obstacle_3003_0",
+    "hp": 100
   },
   {
     "obstacleId": 3004,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3004"
+    "obstacleIcon": "Obstacle_3004",
+    "hp": 100
   },
   {
     "obstacleId": 3005,
@@ -387,7 +410,8 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3005"
+    "obstacleIcon": "Obstacle_3005",
+    "hp": 100
   },
   {
     "obstacleId": 3006,
@@ -403,20 +427,23 @@
     ],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3006"
+    "obstacleIcon": "Obstacle_3006",
+    "hp": 100
   },
   {
     "obstacleId": 3007,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3007"
+    "obstacleIcon": "Obstacle_3007",
+    "hp": 100
   },
   {
     "obstacleId": 3008,
     "obstacleAffctGridsOffset": [],
     "component": "",
     "animationController": "",
-    "obstacleIcon": "Obstacle_3008"
+    "obstacleIcon": "Obstacle_3008",
+    "hp": 100
   }
 ]

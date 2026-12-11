@@ -1,4 +1,5 @@
-using System.Linq;
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum SessionState
@@ -7,6 +8,18 @@ public enum SessionState
     Running,
     Defeated,
     Victory,
+}
+
+public struct UnitKilledEventParam
+{
+    public KilledUnitType UnitType;
+    public int Id;
+}
+
+public enum KilledUnitType
+{
+    Monster,
+    Obstacle,
 }
 
 public class BattleSession
@@ -20,6 +33,10 @@ public class BattleSession
 
     private Carrot carrot;
     private int levelId;
+    private BattleLootRoller roller;
+
+    private IDisposable unitKilledEvent;
+    private Dictionary<int, int> levelLoots = new();
 
     public void StartBattle(int levelId)
     {
@@ -34,7 +51,9 @@ public class BattleSession
         EndBattle();
         this.levelId = levelId;
         this.PlayerGold = level.InitialGold;
+        this.roller = new BattleLootRoller();
 
+        GridManager.Instance.SetCurrentLevel(levelId);
         mapBuilder.CreateMap(levelId);
 
         InitCarrot(level);
@@ -44,8 +63,70 @@ public class BattleSession
 
         waveRunner.StartBattle(levelWave.WaveInfo);
 
+        HandleEvents();
+
         State = SessionState.Running;
         Time.timeScale = 1;
+    }
+
+    private void HandleEvents()
+    {
+        unitKilledEvent?.Dispose();
+        unitKilledEvent = EventBus.Global.Subscribe(
+            BattleEventNames.UnitKilled,
+            (UnitKilledEventParam param) => OnUnitKilled(param)
+        );
+    }
+
+    public void OnUnitKilled(UnitKilledEventParam param)
+    {
+        if (State != SessionState.Running)
+            return;
+
+        LootDrop result = new LootDrop { Id = -1, Count = -1 };
+        switch (param.UnitType)
+        {
+            case KilledUnitType.Monster:
+                result = roller.RollMonster(param.Id);
+                break;
+            case KilledUnitType.Obstacle:
+                result = roller.RollObstacle(param.Id);
+                break;
+            default:
+                break;
+        }
+        GiveReward(result.Id, result.Count);
+    }
+
+    private void PublishSettlement(bool isVictory)
+    {
+        var result = new BattleEvent_SettleResult
+        {
+            LevelId = levelId,
+            IsVictory = isVictory,
+            MaxWave = waveRunner?.MaxWave ?? 0,
+            WipeWave = spawner?.GetPlayerWipeWaveIndex() ?? 0,
+            Loots = new Dictionary<int, int>(levelLoots),
+        };
+
+        EventBus.Global.Publish(BattleEventNames.Settle, result);
+    }
+
+    private void GiveReward(int rewardId, int count)
+    {
+        switch (rewardId)
+        {
+            case 1001:
+                AddGold(count);
+                break;
+            case 1002:
+                bool suc = levelLoots.TryAdd(rewardId, count);
+                if (!suc)
+                    levelLoots[rewardId] += count;
+                break;
+            default:
+                break;
+        }
     }
 
     public bool CanAfford(int cost)
@@ -90,19 +171,11 @@ public class BattleSession
     {
         if (State != SessionState.Running)
             return;
-        Debug.Log(PlayerGold);
         if (!carrot.IsAlive)
         {
             State = SessionState.Defeated;
             Time.timeScale = 0;
-            BattleEvent_SettleResult result = new BattleEvent_SettleResult
-            {
-                LevelId = levelId,
-                IsVictory = false,
-                MaxWave = waveRunner?.MaxWave ?? 0,
-                WipeWave = spawner?.GetPlayerWipeWaveIndex() ?? 0,
-            };
-            EventBus.Global.Publish(BattleEventNames.Settle, result);
+            PublishSettlement(false);
             return;
         }
 
@@ -116,21 +189,22 @@ public class BattleSession
         {
             State = SessionState.Victory;
             Time.timeScale = 0;
-            BattleEvent_SettleResult result = new BattleEvent_SettleResult
-            {
-                LevelId = levelId,
-                IsVictory = true,
-                MaxWave = waveRunner?.MaxWave ?? 0,
-                WipeWave = spawner?.GetPlayerWipeWaveIndex() ?? 0,
-            };
-            EventBus.Global.Publish(BattleEventNames.Settle, result);
+            PublishSettlement(true);
+            // GameManager.Instance.ProgressService.ApplyBattleResult(levelId, true, levelLoots);
         }
     }
 
     public void EndBattle()
     {
+        mapBuilder.EndBattle();
+        GridManager.Instance.SetCurrentLevel(-1);
+        levelLoots.Clear();
         State = SessionState.Idle;
         waveRunner = null;
+
+        roller = null;
+        unitKilledEvent?.Dispose();
+        unitKilledEvent = null;
 
         spawner?.Clear();
         spawner = null;
@@ -138,7 +212,7 @@ public class BattleSession
         if (carrot != null)
         {
             carrot.Rest();
-            Object.Destroy(carrot.gameObject);
+            UnityEngine.Object.Destroy(carrot.gameObject);
         }
         carrot = null;
     }

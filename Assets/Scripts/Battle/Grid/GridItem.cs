@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public struct GridData
@@ -35,7 +36,7 @@ public class GridItem : MonoBehaviour
 
         GridIndex = index;
         GridMark = gridMark;
-        HasObstacle = false;
+        ObstacleOccupancyCount = 0;
 
         initialized = true;
     }
@@ -66,29 +67,104 @@ public class GridItem : MonoBehaviour
     //障碍物
     [SerializeField]
     private Transform obstacleRoot;
-    public bool HasObstacle;
+    public bool HasObstacle => Obstacle != null;
+    public ObstacleItem Obstacle { get; private set; }
+
+    public int ObstacleOccupancyCount { get; private set; }
+    private readonly HashSet<GridItem> obstacleOccupiedGrids = new();
+
+    private void AddObstacleOccupancyCount()
+    {
+        ObstacleOccupancyCount++;
+
+        if (GridMark == cfg.GridMark.Buildalbe)
+        {
+            GridMark = cfg.GridMark.Affected;
+            startHighLight.SetActive(false);
+        }
+    }
+
+    private void SubObstacleOccupancyCount()
+    {
+        if (ObstacleOccupancyCount == 0)
+            return;
+
+        ObstacleOccupancyCount--;
+
+        if (
+            ObstacleOccupancyCount == 0
+            && !HasObstacle
+            && (GridMark == cfg.GridMark.ObstacleSet || GridMark == cfg.GridMark.Affected)
+        )
+        {
+            GridMark = cfg.GridMark.Buildalbe;
+        }
+    }
 
     public void AddObstacle(int obstacleId)
     {
         if (!initialized || GridMark != cfg.GridMark.ObstacleSet || HasObstacle)
             return;
 
-        startHighLight.SetActive(false);
+        GridManager gridManager = GridManager.Instance;
+        cfg.ObstacleConfig config = GameConfig.Tables.TbObstacle.Get(obstacleId);
+        var mapData = GameConfig.Tables.TbLevel.Get(gridManager.LevelId).LevelMapEditorData;
+        int columns = mapData.GridColums;
+        int rows = mapData.GridRows;
+        int centerRow = GridIndex / columns;
+        int centerCol = GridIndex % columns;
 
-        GameObject obstacle = AssetProvider.Instance.Pool.Get(
+        GameObject instance = AssetProvider.Instance.Pool.Get(
             AssetProvider.Instance.ObstaclePrefab
         );
+        instance.transform.SetParent(obstacleRoot, false);
+        instance.transform.position = obstacleRoot.transform.position;
 
-        obstacle.transform.SetParent(obstacleRoot, false);
-        ObstacleItem obstacleItem = obstacle.GetComponent<ObstacleItem>();
-        obstacleItem.Init(obstacleId);
-        restAction += () =>
+        ObstacleItem obstacleItem = instance.GetComponent<ObstacleItem>();
+        obstacleItem.Init(obstacleId, OnObstacleRuined);
+        Obstacle = obstacleItem;
+
+        obstacleOccupiedGrids.Add(this);
+
+        foreach (cfg.GridOffset offset in config.ObstacleAffctGridsOffset)
         {
-            AssetProvider.Instance.Pool.Release(obstacle);
-            obstacleItem.Rest();
-        };
-        obstacle.SetActive(true);
-        HasObstacle = true;
+            int row = centerRow - offset.Y;
+            int col = centerCol + offset.X;
+
+            if (row < 0 || row >= rows || col < 0 || col >= columns)
+                continue;
+
+            GridItem grid = gridManager.GetGridByIndex(row * columns + col);
+            if (grid != null)
+                obstacleOccupiedGrids.Add(grid);
+        }
+
+        foreach (GridItem grid in obstacleOccupiedGrids)
+            grid.AddObstacleOccupancyCount();
+
+        startHighLight.SetActive(false);
+        instance.SetActive(true);
+    }
+
+    public void OnObstacleRuined()
+    {
+        Obstacle = null;
+
+        foreach (GridItem grid in obstacleOccupiedGrids)
+        {
+            if (grid != null)
+                grid.SubObstacleOccupancyCount();
+        }
+
+        obstacleOccupiedGrids.Clear();
+    }
+
+    private void TryRuinedObstacle()
+    {
+        if (Obstacle == null)
+            return;
+
+        Obstacle.Despawn();
     }
 
     //炮台
@@ -98,7 +174,7 @@ public class GridItem : MonoBehaviour
     public Turret Turret { get; private set; }
 
     //这里只是建造
-    public bool TryBuildTurret(int turretId)
+    public bool TryBuildTurret(int turretId, FocusedTargetQuery tryGetFocusedTarget)
     {
         if (!initialized || GridMark != cfg.GridMark.Buildalbe || HasTurret)
             return false;
@@ -116,7 +192,7 @@ public class GridItem : MonoBehaviour
         instance.transform.SetParent(turretRoot, false);
         instance.transform.position = turretRoot.transform.position;
         Turret turret = instance.GetComponent<Turret>();
-        turret.Init(GridIndex, turretId);
+        turret.Init(GridIndex, turretId, tryGetFocusedTarget);
 
         Turret = turret;
         instance.SetActive(true);
@@ -151,10 +227,12 @@ public class GridItem : MonoBehaviour
     public void Rest()
     {
         TryDemolishTurret();
+        TryRuinedObstacle();
 
         Action cleanup = restAction;
         restAction = null;
         initialized = false;
+        ObstacleOccupancyCount = 0;
         cleanup?.Invoke();
     }
 
@@ -164,9 +242,9 @@ public class GridItem : MonoBehaviour
         {
             GridIndex = this.GridIndex,
             HasObstacle = this.HasObstacle,
-            HasTurret = this.HasObstacle,
-            TurretId = this.Turret.TurretId,
-            TurretLevel = this.Turret.TurretLevel,
+            HasTurret = this.HasTurret,
+            TurretId = this.Turret?.TurretId ?? -1,
+            TurretLevel = this.Turret?.TurretLevel ?? -1,
             GridMark = this.GridMark,
         };
     }

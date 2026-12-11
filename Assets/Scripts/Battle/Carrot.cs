@@ -7,6 +7,7 @@ public class Carrot : MonoBehaviour, IDamagable
 
     public int Hp { get; private set; }
     public bool IsAlive => Hp > 0;
+    public bool CanBeFocused { get; private set; } = false;
 
     private bool initialized;
 
@@ -20,6 +21,10 @@ public class Carrot : MonoBehaviour, IDamagable
 
         initialized = true;
     }
+
+    public void OnFocused() { }
+
+    public void OnLostFocus() { }
 
     public void Rest()
     {
