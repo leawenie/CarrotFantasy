@@ -39,4 +39,6 @@ public class Turret1004 : Turret
 
         instance.SetActive(true);
     }
+
+    protected override void LookAtTarget() { }
 }

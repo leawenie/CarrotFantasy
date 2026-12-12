@@ -76,9 +76,11 @@ public class Turret : MonoBehaviour
         SetTurretVisual();
 
         this.tryGetFocusedTarget = tryGetFocusedTarget;
-
+        InitializeDependence();
         initialized = true;
     }
+
+    protected virtual void InitializeDependence() { }
 
     protected void SetRuntimeAnimationController()
     {

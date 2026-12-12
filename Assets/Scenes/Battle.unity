@@ -3022,6 +3022,12 @@ MonoBehaviour:
     - {fileID: 8244829356890548484, guid: 3f4d196ae32a5384cafd931fdda7c236, type: 3}
     - {fileID: 4225673828955030351, guid: d724fc0aa51605d49a164372d36bee88, type: 3}
     - {fileID: 6534828557186277455, guid: 49c4efd84a2cf294d97d154f661f394f, type: 3}
+  - key: 1005
+    value:
+    - {fileID: 1378899923895407443, guid: cc69e7e2641d27c47b0f483125a8d07e, type: 3}
+    - {fileID: 6163777780432301654, guid: 14729ab3c4f345949904e21003bf3ded, type: 3}
+    - {fileID: 5534900298564480198, guid: 12893e17f6723a94e88b61a6199cac1e, type: 3}
+    - {fileID: 2320503397898485527, guid: a212126b97c33f54a804970403bcc964, type: 3}
   RoadPathStartPrefab: {fileID: 1614621626750445728, guid: 3eaebdea3cd9a21458a8d331a9c9fa22, type: 3}
   CarrotPrefab: {fileID: 8876259362286842155, guid: 2ecbf9e0cef524b42aaf110fb8b0bf8b, type: 3}
   UpgradePanelPrefab: {fileID: 7038845625127348905, guid: d82ccdf8625f2554ebdecc696cd1601f, type: 3}
@@ -3038,6 +3044,8 @@ MonoBehaviour:
     value: {fileID: 8660549555927575628, guid: 7a7226d8d43bb474c9e6056822369f66, type: 3}
   - key: 1004
     value: {fileID: 3258448172490884869, guid: ad80c04a82142a44ca9168f46d98d544, type: 3}
+  - key: 1005
+    value: {fileID: 3974060264368427430, guid: ced5cfcda02de2d4f95d86e6bf369f39, type: 3}
   BulletRoot: {fileID: 258960139}
   TurretRuntimeAnimationControllerMap:
   - key: 1001
@@ -3060,6 +3068,11 @@ MonoBehaviour:
     - {fileID: 9100000, guid: a6fc576e0ddfe014cb9ff8c9d7c4a578, type: 2}
     - {fileID: 22100000, guid: 2aee5abfa90f33e4983d93daad3c4b77, type: 2}
     - {fileID: 22100000, guid: f531e2aff5b68084f964d45af5c52329, type: 2}
+  - key: 1005
+    value:
+    - {fileID: 9100000, guid: b6401514bae00ec45878d3f622807b2e, type: 2}
+    - {fileID: 22100000, guid: 64e047a750d73874c98701a9fc4aa621, type: 2}
+    - {fileID: 22100000, guid: ed22995075fb9ba459e0a6407ac5f54a, type: 2}
   UpgradeButtonIcon:
   - {fileID: 21300000, guid: 666f67e80d0a4c4448accf5e7f380621, type: 3}
   - {fileID: 21300000, guid: 7373fa0f8e8efd040bcd571272f08f0a, type: 3}

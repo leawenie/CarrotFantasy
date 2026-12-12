@@ -130,5 +130,38 @@
       6,
       7
     ]
+  },
+  {
+    "turretId": 1005,
+    "attackRange": [
+      2,
+      2,
+      2
+    ],
+    "upgradeCost": [
+      100,
+      200,
+      300
+    ],
+    "demolishCost": [
+      80,
+      160,
+      240
+    ],
+    "buildButtonIcon": [
+      "Turret1005_Can",
+      "Turret1005_Cant"
+    ],
+    "attackInterval": 0.5,
+    "attackVal": [
+      10,
+      25,
+      35
+    ],
+    "bulletSpeed": [
+      5,
+      6,
+      7
+    ]
   }
 ]
