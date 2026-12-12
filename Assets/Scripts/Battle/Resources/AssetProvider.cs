@@ -26,6 +26,11 @@ public class AssetProvider : MonoBehaviour
     public GameObject GridPrefab;
     public Transform GridRoot;
     public Transform PathRoot;
+    public SpriteRenderer MapBackground;
+    public SpriteRenderer RoadBackground;
+
+    [SerializeField]
+    public System.Collections.Generic.Dictionary<int, List<Sprite>> spriteMap = new();
 
     [Header("障碍物部分")]
     public GameObject ObstaclePrefab;

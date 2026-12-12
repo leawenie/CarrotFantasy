@@ -20,6 +20,13 @@ public class BattleMapBuilder
 
     public void CreateMap(int levelId)
     {
+        //设置地图和路背景
+        Sprite mapBackground = AssetProvider.Instance.spriteMap[levelId][0];
+        Sprite roadBackground = AssetProvider.Instance.spriteMap[levelId][1];
+
+        AssetProvider.Instance.MapBackground.sprite = mapBackground;
+        AssetProvider.Instance.RoadBackground.sprite = roadBackground;
+
         cfg.LevelConfig config = GameConfig.Tables.TbLevel.Get(levelId);
         var mapData = config.LevelMapEditorData;
         int gridColumns = mapData.GridColums;
