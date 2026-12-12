@@ -66,6 +66,7 @@ public class Turret : MonoBehaviour
 
         attackLayer = LayerMask.GetMask("Monster");
         filter.SetLayerMask(attackLayer);
+        filter.useTriggers = true;
         results.Clear();
         attackTimer = 0f;
 
@@ -171,7 +172,7 @@ public class Turret : MonoBehaviour
 
         LookAtTarget();
 
-        if (attackTimer >= Config.AttackInterval)
+        if (CanFire())
             Attack();
     }
 
@@ -182,6 +183,11 @@ public class Turret : MonoBehaviour
         target = focusedFireParam.Target;
         targetSpawnVersion = focusedFireParam.TargetSpawnVersion;
         isFocusLocked = true;
+    }
+
+    protected virtual bool CanFire()
+    {
+        return attackTimer >= Config.AttackInterval;
     }
 
     private bool IsTargetValid(float range)
@@ -259,8 +265,34 @@ public class Turret : MonoBehaviour
         DealAttackDamage();
         attackTimer = 0f;
 
-        if (animator != null && animator.runtimeAnimatorController != null)
+        PlayAttackAni();
+    }
+
+    protected void PlayAttackAni()
+    {
+        if (
+            animator != null
+            && animator.runtimeAnimatorController != null
+            && HasParameter(AttackTrigger, animator, AnimatorControllerParameterType.Trigger)
+        )
             animator.SetTrigger(AttackTrigger);
+    }
+
+    protected bool HasParameter(
+        int hashVal,
+        Animator animator,
+        AnimatorControllerParameterType type
+    )
+    {
+        if (animator == null || animator.runtimeAnimatorController == null)
+            return false;
+
+        foreach (var param in animator.parameters)
+        {
+            if (Animator.StringToHash(param.name) == hashVal && param.type == type)
+                return true;
+        }
+        return false;
     }
 
     protected virtual void DealAttackDamage()
@@ -281,7 +313,8 @@ public class Turret : MonoBehaviour
                 Config.AttackVal[levelIndex],
                 Config.BulletSpeed[levelIndex],
                 firePoint != null ? firePoint : transform,
-                TurretLevel
+                TurretLevel,
+                Config.AttackRange[TurretLevel - 1]
             );
 
         instance.SetActive(true);

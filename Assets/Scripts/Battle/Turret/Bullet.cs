@@ -4,13 +4,14 @@ using UnityEngine;
 
 public class Bullet : MonoBehaviour
 {
-    private bool initialized;
+    protected bool initialized;
 
-    private int targetSpawnVersion;
-    private IDamagable target;
+    protected int targetSpawnVersion;
+    protected IDamagable target;
 
-    private int damageVal;
-    private float speed;
+    protected int damageVal;
+    protected float speed;
+    protected float range;
 
     private static readonly int LevelInt = Animator.StringToHash("level");
 
@@ -24,21 +25,47 @@ public class Bullet : MonoBehaviour
         int damageVal,
         float speed,
         Transform startTransform,
-        int bulletLevel
+        int bulletLevel,
+        float range
     )
     {
         if (initialized)
             return;
 
+        PrimaryInit(
+            targetSpawnVersion,
+            target,
+            damageVal,
+            speed,
+            startTransform,
+            bulletLevel,
+            range
+        );
+        SpecialInit();
+
+        initialized = true;
+    }
+
+    protected virtual void SpecialInit() { }
+
+    private void PrimaryInit(
+        int targetSpawnVersion,
+        IDamagable target,
+        int damageVal,
+        float speed,
+        Transform startTransform,
+        int bulletLevel,
+        float range
+    )
+    {
         this.targetSpawnVersion = targetSpawnVersion;
         this.target = target;
         this.damageVal = damageVal;
         this.speed = speed;
         this.bulletLevel = bulletLevel;
+        this.range = range;
 
         gameObject.transform.position = startTransform.position;
-
-        initialized = true;
     }
 
     protected virtual void OnEnable()
@@ -65,7 +92,7 @@ public class Bullet : MonoBehaviour
         CheckAttack();
     }
 
-    protected bool CheckDespawn()
+    protected virtual bool CheckDespawn()
     {
         return !initialized
             || target == null
@@ -73,7 +100,7 @@ public class Bullet : MonoBehaviour
             || targetSpawnVersion != target.GetSpawnVersion();
     }
 
-    private void CheckAttack()
+    protected virtual void CheckAttack()
     {
         float distance = Vector2.Distance(
             gameObject.transform.position,
@@ -83,15 +110,14 @@ public class Bullet : MonoBehaviour
             Attack();
     }
 
-    protected void Attack()
+    protected virtual void Attack()
     {
         target.TakeDamage(damageVal);
         Despawn();
     }
 
-    protected void Fly()
+    protected virtual void Fly()
     {
-        // transform.LookAt(target.GetTransform());
         Vector2 targetPos = target.GetTransform().position;
         Vector2 direction = (targetPos - (Vector2)transform.position).normalized;
 
@@ -104,7 +130,7 @@ public class Bullet : MonoBehaviour
         );
     }
 
-    protected void Despawn()
+    protected virtual void Despawn()
     {
         initialized = false;
         target = null;

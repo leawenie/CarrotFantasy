@@ -68,7 +68,8 @@ public class Turret1003 : Turret
                 Config.AttackVal[levelIndex],
                 Config.BulletSpeed[levelIndex],
                 firePoint != null ? firePoint : transform,
-                TurretLevel
+                TurretLevel,
+                Config.AttackRange[TurretLevel - 1]
             );
 
         instance.SetActive(true);
