@@ -4,10 +4,18 @@ using System.Collections.Generic;
 public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
 {
     private readonly PanelManager panelManager;
+    private readonly Func<IViewTick, IDisposable> registerTick;
 
-    public LobbyUI_GeneratedRegistry(PanelManager panelManager)
+    public LobbyUI_GeneratedRegistry(PanelManager panelManager, Func<IViewTick, IDisposable> registerTick = null)
     {
         this.panelManager = panelManager ?? throw new ArgumentNullException(nameof(panelManager));
+        this.registerTick = registerTick;
+    }
+
+    private void RegisterViewTick(object view, List<Action> unbindActions)
+    {
+        if (registerTick != null && view is IViewTick tickable)
+            unbindActions.Add(registerTick(tickable).Dispose);
     }
 
     public BitMillModuleInstance Create(string moduleId)
@@ -25,7 +33,7 @@ public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
 
     private BitMillModuleInstance CreateModule0()
     {
-        var unbindActions = new List<Action>(2);
+        var unbindActions = new List<Action>(3);
 
         try
         {
@@ -39,6 +47,7 @@ public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
             unbindActions.Add(panelLifecycle.UnregisterPanels);
 
             view0.Bind(viewModel, panelManager);
+            RegisterViewTick(view0, unbindActions);
 
             return new BitMillModuleInstance(unbindActions.ToArray());
         }
@@ -51,7 +60,7 @@ public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
 
     private BitMillModuleInstance CreateModule1()
     {
-        var unbindActions = new List<Action>(4);
+        var unbindActions = new List<Action>(7);
 
         try
         {
@@ -73,8 +82,11 @@ public sealed class LobbyUI_GeneratedRegistry : IBitMillRegistry
             unbindActions.Add(panelLifecycle.UnregisterPanels);
 
             view0.Bind(viewModel, panelManager);
+            RegisterViewTick(view0, unbindActions);
             view1.Bind(viewModel, panelManager);
+            RegisterViewTick(view1, unbindActions);
             view2.Bind(viewModel, panelManager);
+            RegisterViewTick(view2, unbindActions);
 
             return new BitMillModuleInstance(unbindActions.ToArray());
         }

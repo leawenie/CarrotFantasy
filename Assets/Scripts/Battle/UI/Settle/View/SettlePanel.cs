@@ -11,7 +11,7 @@ public struct BattleEvent_SettleResult
     public IReadOnlyDictionary<int, int> Loots;
 }
 
-public class SettlePanel : View<SettleViewModel>
+public class SettlePanel : View<SettleViewModel>, IViewTick
 {
     private GameObject settlePanel;
 
@@ -26,6 +26,11 @@ public class SettlePanel : View<SettleViewModel>
         RegisterPanel("SettlePanel", settlePanel);
 
         HandleEvent();
+    }
+
+    public void Tick(float datleTime)
+    {
+        Debug.Log(1);
     }
 
     private void HandleEvent()

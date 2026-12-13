@@ -130,13 +130,25 @@ public static class ModuleGenerator
         source.AppendLine($"public sealed class {registryTypeName} : IBitMillRegistry");
         source.AppendLine("{");
         source.AppendLine("    private readonly PanelManager panelManager;");
+        source.AppendLine("    private readonly Func<IViewTick, IDisposable> registerTick;");
         source.AppendLine();
-        source.AppendLine($"    public {registryTypeName}(PanelManager panelManager)");
+        source.AppendLine(
+            $"    public {registryTypeName}(PanelManager panelManager, Func<IViewTick, IDisposable> registerTick = null)"
+        );
         source.AppendLine("    {");
         source.AppendLine(
             "        this.panelManager = panelManager"
                 + " ?? throw new ArgumentNullException(nameof(panelManager));"
         );
+        source.AppendLine("        this.registerTick = registerTick;");
+        source.AppendLine("    }");
+        source.AppendLine();
+        source.AppendLine(
+            "    private void RegisterViewTick(object view, List<Action> unbindActions)"
+        );
+        source.AppendLine("    {");
+        source.AppendLine("        if (registerTick != null && view is IViewTick tickable)");
+        source.AppendLine("            unbindActions.Add(registerTick(tickable).Dispose);");
         source.AppendLine("    }");
         source.AppendLine();
         source.AppendLine("    public BitMillModuleInstance Create(string moduleId)");
@@ -168,7 +180,7 @@ public static class ModuleGenerator
         {
             BitMillModule module = modules[moduleIndex];
             int viewCount = module.ViewTypeNames.Count;
-            int unbindCapacity = viewCount > 0 ? viewCount + 1 : 0;
+            int unbindCapacity = viewCount > 0 ? viewCount * 2 + 1 : 0;
 
             source.AppendLine();
             source.AppendLine($"    private BitMillModuleInstance CreateModule{moduleIndex}()");
@@ -222,6 +234,9 @@ public static class ModuleGenerator
                 {
                     source.AppendLine(
                         $"            view{viewIndex}.Bind(viewModel, panelManager);"
+                    );
+                    source.AppendLine(
+                        $"            RegisterViewTick(view{viewIndex}, unbindActions);"
                     );
                 }
             }
