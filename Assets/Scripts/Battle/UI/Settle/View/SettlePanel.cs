@@ -28,10 +28,7 @@ public class SettlePanel : View<SettleViewModel>, IViewTick
         HandleEvent();
     }
 
-    public void Tick(float datleTime)
-    {
-        Debug.Log(1);
-    }
+    public void Tick(float datleTime) { }
 
     private void HandleEvent()
     {

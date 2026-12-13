@@ -190,6 +190,7 @@ public class BattleSession
             State = SessionState.Victory;
             Time.timeScale = 0;
             PublishSettlement(true);
+            Debug.Log(levelId);
             GameManager.Instance.ProgressService.ApplyBattleResult(levelId, true, levelLoots);
         }
     }

@@ -1,5 +1,7 @@
 using TMPro;
+using Unity.Android.Gradle.Manifest;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class LevelContent : View<NormalModePanelViewModel>
 {
@@ -13,12 +15,22 @@ public class LevelContent : View<NormalModePanelViewModel>
 
     private int currentMapId = 0;
 
+    private PlayerSaveStore store;
+    private PlayerSaveData data;
+
+    private Button startBtn;
+    private int currentLevelId;
+
     protected override void OnBound()
     {
+        store = new PlayerSaveStore();
+        data = store.Load();
+
         GetObjects();
         InitImgMap();
 
         BindConnects();
+        BindButtons();
     }
 
     protected override void OnUnbound()
@@ -35,6 +47,29 @@ public class LevelContent : View<NormalModePanelViewModel>
             {
                 Debug.LogWarning("Assets/Resources/Images/Chapter路径存在重名图片");
             }
+        }
+    }
+
+    private void BindButtons()
+    {
+        startBtn.onClick.RemoveAllListeners();
+        startBtn.onClick.AddListener(OnStartButtonClick);
+    }
+
+    private void OnStartButtonClick()
+    {
+        cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(currentLevelId);
+        int preliminaryLevelId = levelConfig.PreliminaryLevel;
+        var preliminaryLevel = data.Levels.Find(item => item.LevelId == preliminaryLevelId);
+        bool unlock =
+            preliminaryLevel != null && preliminaryLevel.Cleared || (preliminaryLevelId == -1);
+        if (unlock)
+        {
+            LobbyController.Instance.StartBattle(currentLevelId);
+        }
+        else
+        {
+            Debug.Log("未解锁");
         }
     }
 
@@ -57,6 +92,7 @@ public class LevelContent : View<NormalModePanelViewModel>
     {
         cfg.MapConfig mapConfig = GameConfig.Tables.TbMap.Get(currentMapId);
         int levelId = mapConfig.LevelList[currentPageIndex];
+        currentLevelId = levelId;
         // int waveCount = GameConfig.Tables.TbLevel.Get(levelId).Wave.Count;
         // waveTxt.text = waveCount.ToString();
     }
@@ -70,6 +106,7 @@ public class LevelContent : View<NormalModePanelViewModel>
             "LobbyUI/NormalModePanel/LevelContent/waveInfo/waveCount"
         );
         dragHandle = FindObject<ScrollDragHandle>("LobbyUI/NormalModePanel/LevelContent");
+        startBtn = FindObject<Button>("LobbyUI/NormalModePanel/LevelContent/start_btn");
     }
 
     public void SwitchContent(string newContentName, string oldContentName)
@@ -90,6 +127,11 @@ public class LevelContent : View<NormalModePanelViewModel>
             cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(levelId);
             string coverIcon = levelConfig.LevelCoverIcon;
 
+            int preliminaryLevelId = levelConfig.PreliminaryLevel;
+            var preliminaryLevel = data.Levels.Find(item => item.LevelId == preliminaryLevelId);
+            bool unlock =
+                preliminaryLevel != null && preliminaryLevel.Cleared || (preliminaryLevelId == -1);
+
             GameObject item = null;
             if (canUseItemIdx < createdLevelItems.Count)
             {
@@ -107,7 +149,14 @@ public class LevelContent : View<NormalModePanelViewModel>
 
             int id = levelId;
             btn.onClick.RemoveAllListeners();
-            btn.onClick.AddListener(() => LobbyController.Instance.StartBattle(id));
+            if (unlock)
+            {
+                btn.onClick.AddListener(() => LobbyController.Instance.StartBattle(id));
+            }
+            else
+            {
+                btn.onClick.AddListener(() => Debug.Log("未解锁"));
+            }
 
             item.SetActive(true);
             canUseItemIdx++;
