@@ -23,8 +23,6 @@ public sealed partial class MonsterConfig : Luban.BeanBase
         { if(!_buf["monsterId"].IsNumber) { throw new SerializationException(); }  MonsterId = _buf["monsterId"]; }
         { if(!_buf["moveSpeed"].IsNumber) { throw new SerializationException(); }  MoveSpeed = _buf["moveSpeed"]; }
         { if(!_buf["hp"].IsNumber) { throw new SerializationException(); }  Hp = _buf["hp"]; }
-        { if(!_buf["spawnPreviousSpacing"].IsNumber) { throw new SerializationException(); }  SpawnPreviousSpacing = _buf["spawnPreviousSpacing"]; }
-        { if(!_buf["spawnAfterSpacing"].IsNumber) { throw new SerializationException(); }  SpawnAfterSpacing = _buf["spawnAfterSpacing"]; }
         { if(!_buf["attackVal"].IsNumber) { throw new SerializationException(); }  AttackVal = _buf["attackVal"]; }
     }
 
@@ -46,14 +44,6 @@ public sealed partial class MonsterConfig : Luban.BeanBase
     /// </summary>
     public readonly int Hp;
     /// <summary>
-    /// 生成前间隔
-    /// </summary>
-    public readonly float SpawnPreviousSpacing;
-    /// <summary>
-    /// 生成后间隔
-    /// </summary>
-    public readonly float SpawnAfterSpacing;
-    /// <summary>
     /// 攻击力
     /// </summary>
     public readonly int AttackVal;
@@ -71,8 +61,6 @@ public sealed partial class MonsterConfig : Luban.BeanBase
         + "monsterId:" + MonsterId + ","
         + "moveSpeed:" + MoveSpeed + ","
         + "hp:" + Hp + ","
-        + "spawnPreviousSpacing:" + SpawnPreviousSpacing + ","
-        + "spawnAfterSpacing:" + SpawnAfterSpacing + ","
         + "attackVal:" + AttackVal + ","
         + "}";
     }

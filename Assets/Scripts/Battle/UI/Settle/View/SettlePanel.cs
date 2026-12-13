@@ -18,6 +18,7 @@ public class SettlePanel : View<SettleViewModel>
     //事件列表
     private IDisposable setContentEvent;
     private IDisposable retryEvent;
+    private IDisposable nextEvent;
 
     protected override void OnBound()
     {
@@ -37,6 +38,11 @@ public class SettlePanel : View<SettleViewModel>
         {
             ClosePanel();
         });
+
+        nextEvent = EventBus.Global.Subscribe(BattleEventNames.NextLevelSuc, () =>
+        {
+            ClosePanel();
+        });
     }
 
     private void SetCurrentSettleContent(BattleEvent_SettleResult result)
@@ -53,5 +59,8 @@ public class SettlePanel : View<SettleViewModel>
 
         retryEvent?.Dispose();
         retryEvent = null;
+
+        nextEvent?.Dispose();
+        nextEvent = null;
     }
 }

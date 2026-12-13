@@ -14,6 +14,7 @@ public static class BattleEventNames
     public const string FocusedFire = "Battle.FocusedFire";
     public const string UnitKilled = "Battle.UnitKilled";
     public const string RetryCurrentLevelSuc = "Battle.RetryCurrentLevelSuc";
+    public const string NextLevelSuc = "Battle.NextLevelSuc";
 }
 
 public sealed class EventBus

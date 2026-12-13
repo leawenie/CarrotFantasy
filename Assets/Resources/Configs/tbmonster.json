@@ -1,26 +1,146 @@
 [
   {
     "monsterId": 1001,
-    "moveSpeed": 0.5,
-    "hp": 100,
-    "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5,
-    "attackVal": 2
+    "moveSpeed": 0.62,
+    "hp": 65,
+    "attackVal": 1
   },
   {
     "monsterId": 1002,
-    "moveSpeed": 0.5,
-    "hp": 100,
-    "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5,
-    "attackVal": 2
+    "moveSpeed": 0.88,
+    "hp": 48,
+    "attackVal": 1
   },
   {
     "monsterId": 1003,
-    "moveSpeed": 0.5,
+    "moveSpeed": 0.52,
     "hp": 100,
-    "spawnPreviousSpacing": 0.5,
-    "spawnAfterSpacing": 0.5,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1004,
+    "moveSpeed": 0.44,
+    "hp": 145,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 1005,
+    "moveSpeed": 0.74,
+    "hp": 90,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1006,
+    "moveSpeed": 0.36,
+    "hp": 225,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 1007,
+    "moveSpeed": 0.62,
+    "hp": 81,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1008,
+    "moveSpeed": 0.88,
+    "hp": 60,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1009,
+    "moveSpeed": 0.52,
+    "hp": 125,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1010,
+    "moveSpeed": 0.44,
+    "hp": 181,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 1011,
+    "moveSpeed": 0.74,
+    "hp": 113,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 1012,
+    "moveSpeed": 0.36,
+    "hp": 281,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 2001,
+    "moveSpeed": 0.655,
+    "hp": 94,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 2002,
+    "moveSpeed": 0.915,
+    "hp": 70,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 2003,
+    "moveSpeed": 0.555,
+    "hp": 145,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 2004,
+    "moveSpeed": 0.475,
+    "hp": 210,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 2005,
+    "moveSpeed": 0.775,
+    "hp": 131,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 2006,
+    "moveSpeed": 0.395,
+    "hp": 326,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 3001,
+    "moveSpeed": 0.69,
+    "hp": 124,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 3002,
+    "moveSpeed": 0.95,
+    "hp": 91,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 3003,
+    "moveSpeed": 0.59,
+    "hp": 190,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 3004,
+    "moveSpeed": 0.51,
+    "hp": 276,
+    "attackVal": 2
+  },
+  {
+    "monsterId": 3005,
+    "moveSpeed": 0.81,
+    "hp": 171,
+    "attackVal": 1
+  },
+  {
+    "monsterId": 3006,
+    "moveSpeed": 0.43,
+    "hp": 428,
     "attackVal": 2
   }
 ]

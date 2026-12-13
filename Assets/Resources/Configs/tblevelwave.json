@@ -5,23 +5,1395 @@
       {
         "WaveIndex": 1,
         "MonsterId": 1001,
-        "Count": 5,
-        "StartTime": 0,
-        "Interval": 0.5
-      },
-      {
-        "WaveIndex": 1,
-        "MonsterId": 1001,
-        "Count": 2,
+        "Count": 4,
         "StartTime": 4,
-        "Interval": 0.5
+        "Interval": 0.95
       },
       {
         "WaveIndex": 2,
         "MonsterId": 1001,
+        "Count": 4,
+        "StartTime": 14,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1002,
+        "Count": 3,
+        "StartTime": 20,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1002,
         "Count": 5,
-        "StartTime": 8,
-        "Interval": 0.5
+        "StartTime": 24,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1003,
+        "Count": 3,
+        "StartTime": 30,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1003,
+        "Count": 5,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1004,
+        "Count": 3,
+        "StartTime": 40,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1004,
+        "Count": 5,
+        "StartTime": 44,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1004,
+        "Count": 3,
+        "StartTime": 50,
+        "Interval": 1.15
+      }
+    ]
+  },
+  {
+    "levelId": 1002,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 4,
+        "StartTime": 4,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1002,
+        "Count": 5,
+        "StartTime": 14,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1003,
+        "Count": 4,
+        "StartTime": 20,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1003,
+        "Count": 5,
+        "StartTime": 24,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1004,
+        "Count": 4,
+        "StartTime": 30,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1004,
+        "Count": 5,
+        "StartTime": 34,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1005,
+        "Count": 4,
+        "StartTime": 40,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1005,
+        "Count": 6,
+        "StartTime": 44,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1006,
+        "Count": 3,
+        "StartTime": 50,
+        "Interval": 1.15
+      }
+    ]
+  },
+  {
+    "levelId": 1003,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1003,
+        "Count": 5,
+        "StartTime": 14,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1004,
+        "Count": 4,
+        "StartTime": 20,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1004,
+        "Count": 5,
+        "StartTime": 24,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1005,
+        "Count": 4,
+        "StartTime": 30,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1005,
+        "Count": 6,
+        "StartTime": 34,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1006,
+        "Count": 4,
+        "StartTime": 40,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1006,
+        "Count": 6,
+        "StartTime": 44,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1007,
+        "Count": 4,
+        "StartTime": 50,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1007,
+        "Count": 6,
+        "StartTime": 54,
+        "Interval": 0.9
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1008,
+        "Count": 3,
+        "StartTime": 60,
+        "Interval": 1.15
+      }
+    ]
+  },
+  {
+    "levelId": 1004,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1004,
+        "Count": 5,
+        "StartTime": 14,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1005,
+        "Count": 5,
+        "StartTime": 20,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1005,
+        "Count": 6,
+        "StartTime": 24,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1006,
+        "Count": 5,
+        "StartTime": 30,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1006,
+        "Count": 6,
+        "StartTime": 34,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1007,
+        "Count": 5,
+        "StartTime": 40,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1007,
+        "Count": 6,
+        "StartTime": 44,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1008,
+        "Count": 5,
+        "StartTime": 50,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1008,
+        "Count": 7,
+        "StartTime": 54,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1010,
+        "Count": 3,
+        "StartTime": 60,
+        "Interval": 1.15
+      }
+    ]
+  },
+  {
+    "levelId": 1005,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 1001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1005,
+        "Count": 6,
+        "StartTime": 14,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 1006,
+        "Count": 5,
+        "StartTime": 20,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1006,
+        "Count": 6,
+        "StartTime": 24,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 1007,
+        "Count": 5,
+        "StartTime": 30,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1007,
+        "Count": 6,
+        "StartTime": 34,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 1008,
+        "Count": 5,
+        "StartTime": 40,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1008,
+        "Count": 7,
+        "StartTime": 44,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 1009,
+        "Count": 5,
+        "StartTime": 50,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1009,
+        "Count": 7,
+        "StartTime": 54,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 1010,
+        "Count": 5,
+        "StartTime": 60,
+        "Interval": 1.15
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 1010,
+        "Count": 7,
+        "StartTime": 64,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 1012,
+        "Count": 3,
+        "StartTime": 70,
+        "Interval": 1.15
+      }
+    ]
+  },
+  {
+    "levelId": 2001,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 2001,
+        "Count": 4,
+        "StartTime": 4,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 13,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2002,
+        "Count": 3,
+        "StartTime": 19,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2002,
+        "Count": 5,
+        "StartTime": 22,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2003,
+        "Count": 3,
+        "StartTime": 28,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2003,
+        "Count": 5,
+        "StartTime": 31,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2004,
+        "Count": 3,
+        "StartTime": 37,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2004,
+        "Count": 6,
+        "StartTime": 40,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2005,
+        "Count": 3,
+        "StartTime": 46,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2005,
+        "Count": 6,
+        "StartTime": 49,
+        "Interval": 0.85
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 55,
+        "Interval": 1.05
+      }
+    ]
+  },
+  {
+    "levelId": 2002,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2002,
+        "Count": 5,
+        "StartTime": 13,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2003,
+        "Count": 4,
+        "StartTime": 19,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2003,
+        "Count": 5,
+        "StartTime": 22,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2004,
+        "Count": 4,
+        "StartTime": 28,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2004,
+        "Count": 6,
+        "StartTime": 31,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2005,
+        "Count": 4,
+        "StartTime": 37,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2005,
+        "Count": 6,
+        "StartTime": 40,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 46,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2006,
+        "Count": 6,
+        "StartTime": 49,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 55,
+        "Interval": 1.05
+      }
+    ]
+  },
+  {
+    "levelId": 2003,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2003,
+        "Count": 5,
+        "StartTime": 13,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2004,
+        "Count": 4,
+        "StartTime": 19,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2004,
+        "Count": 6,
+        "StartTime": 22,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2005,
+        "Count": 4,
+        "StartTime": 28,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2005,
+        "Count": 6,
+        "StartTime": 31,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 37,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2006,
+        "Count": 6,
+        "StartTime": 40,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2001,
+        "Count": 4,
+        "StartTime": 46,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2001,
+        "Count": 7,
+        "StartTime": 49,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2002,
+        "Count": 4,
+        "StartTime": 55,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2002,
+        "Count": 7,
+        "StartTime": 58,
+        "Interval": 0.8
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 64,
+        "Interval": 1.05
+      }
+    ]
+  },
+  {
+    "levelId": 2004,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2004,
+        "Count": 6,
+        "StartTime": 13,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2005,
+        "Count": 5,
+        "StartTime": 19,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2005,
+        "Count": 6,
+        "StartTime": 22,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2006,
+        "Count": 5,
+        "StartTime": 28,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2006,
+        "Count": 6,
+        "StartTime": 31,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 37,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2001,
+        "Count": 7,
+        "StartTime": 40,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2002,
+        "Count": 5,
+        "StartTime": 46,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2002,
+        "Count": 7,
+        "StartTime": 49,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2003,
+        "Count": 5,
+        "StartTime": 55,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2003,
+        "Count": 7,
+        "StartTime": 58,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 64,
+        "Interval": 1.05
+      }
+    ]
+  },
+  {
+    "levelId": 2005,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 2001,
+        "Count": 6,
+        "StartTime": 4,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2005,
+        "Count": 6,
+        "StartTime": 13,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 2006,
+        "Count": 5,
+        "StartTime": 19,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2006,
+        "Count": 6,
+        "StartTime": 22,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 2001,
+        "Count": 5,
+        "StartTime": 28,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2001,
+        "Count": 7,
+        "StartTime": 31,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 2002,
+        "Count": 5,
+        "StartTime": 37,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2002,
+        "Count": 7,
+        "StartTime": 40,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 2003,
+        "Count": 5,
+        "StartTime": 46,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2003,
+        "Count": 7,
+        "StartTime": 49,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 2004,
+        "Count": 5,
+        "StartTime": 55,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2004,
+        "Count": 8,
+        "StartTime": 58,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 2005,
+        "Count": 5,
+        "StartTime": 64,
+        "Interval": 1.05
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 2005,
+        "Count": 8,
+        "StartTime": 67,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 2006,
+        "Count": 4,
+        "StartTime": 73,
+        "Interval": 1.05
+      }
+    ]
+  },
+  {
+    "levelId": 3001,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 12,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3002,
+        "Count": 3,
+        "StartTime": 18,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3002,
+        "Count": 5,
+        "StartTime": 20,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3003,
+        "Count": 3,
+        "StartTime": 26,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3003,
+        "Count": 6,
+        "StartTime": 28,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3004,
+        "Count": 3,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3004,
+        "Count": 6,
+        "StartTime": 36,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3005,
+        "Count": 3,
+        "StartTime": 42,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3005,
+        "Count": 6,
+        "StartTime": 44,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3006,
+        "Count": 3,
+        "StartTime": 50,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3006,
+        "Count": 7,
+        "StartTime": 52,
+        "Interval": 0.75
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 58,
+        "Interval": 0.95
+      }
+    ]
+  },
+  {
+    "levelId": 3002,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3002,
+        "Count": 5,
+        "StartTime": 12,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3003,
+        "Count": 4,
+        "StartTime": 18,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3003,
+        "Count": 6,
+        "StartTime": 20,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3004,
+        "Count": 4,
+        "StartTime": 26,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3004,
+        "Count": 6,
+        "StartTime": 28,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3005,
+        "Count": 4,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3005,
+        "Count": 6,
+        "StartTime": 36,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3006,
+        "Count": 4,
+        "StartTime": 42,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3006,
+        "Count": 7,
+        "StartTime": 44,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3001,
+        "Count": 4,
+        "StartTime": 50,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3001,
+        "Count": 7,
+        "StartTime": 52,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 58,
+        "Interval": 0.95
+      }
+    ]
+  },
+  {
+    "levelId": 3003,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 4,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3003,
+        "Count": 6,
+        "StartTime": 12,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3004,
+        "Count": 4,
+        "StartTime": 18,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3004,
+        "Count": 6,
+        "StartTime": 20,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3005,
+        "Count": 4,
+        "StartTime": 26,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3005,
+        "Count": 6,
+        "StartTime": 28,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3006,
+        "Count": 4,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3006,
+        "Count": 7,
+        "StartTime": 36,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3001,
+        "Count": 4,
+        "StartTime": 42,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3001,
+        "Count": 7,
+        "StartTime": 44,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3002,
+        "Count": 4,
+        "StartTime": 50,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3002,
+        "Count": 7,
+        "StartTime": 52,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3003,
+        "Count": 4,
+        "StartTime": 58,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3003,
+        "Count": 8,
+        "StartTime": 60,
+        "Interval": 0.7
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 66,
+        "Interval": 0.95
+      }
+    ]
+  },
+  {
+    "levelId": 3004,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 3001,
+        "Count": 6,
+        "StartTime": 4,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3004,
+        "Count": 6,
+        "StartTime": 12,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3005,
+        "Count": 5,
+        "StartTime": 18,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3005,
+        "Count": 6,
+        "StartTime": 20,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 26,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3006,
+        "Count": 7,
+        "StartTime": 28,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3001,
+        "Count": 7,
+        "StartTime": 36,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3002,
+        "Count": 5,
+        "StartTime": 42,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3002,
+        "Count": 7,
+        "StartTime": 44,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3003,
+        "Count": 5,
+        "StartTime": 50,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3003,
+        "Count": 8,
+        "StartTime": 52,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3004,
+        "Count": 5,
+        "StartTime": 58,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3004,
+        "Count": 8,
+        "StartTime": 60,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 66,
+        "Interval": 0.95
+      }
+    ]
+  },
+  {
+    "levelId": 3005,
+    "waveInfo": [
+      {
+        "WaveIndex": 1,
+        "MonsterId": 3001,
+        "Count": 6,
+        "StartTime": 4,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3005,
+        "Count": 6,
+        "StartTime": 12,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 2,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 18,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3006,
+        "Count": 7,
+        "StartTime": 20,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 3,
+        "MonsterId": 3001,
+        "Count": 5,
+        "StartTime": 26,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3001,
+        "Count": 7,
+        "StartTime": 28,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 4,
+        "MonsterId": 3002,
+        "Count": 5,
+        "StartTime": 34,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3002,
+        "Count": 7,
+        "StartTime": 36,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 5,
+        "MonsterId": 3003,
+        "Count": 5,
+        "StartTime": 42,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3003,
+        "Count": 8,
+        "StartTime": 44,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 6,
+        "MonsterId": 3004,
+        "Count": 5,
+        "StartTime": 50,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3004,
+        "Count": 8,
+        "StartTime": 52,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 7,
+        "MonsterId": 3005,
+        "Count": 5,
+        "StartTime": 58,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3005,
+        "Count": 8,
+        "StartTime": 60,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 8,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 66,
+        "Interval": 0.95
+      },
+      {
+        "WaveIndex": 9,
+        "MonsterId": 3006,
+        "Count": 9,
+        "StartTime": 68,
+        "Interval": 0.65
+      },
+      {
+        "WaveIndex": 9,
+        "MonsterId": 3006,
+        "Count": 5,
+        "StartTime": 74,
+        "Interval": 0.95
       }
     ]
   }

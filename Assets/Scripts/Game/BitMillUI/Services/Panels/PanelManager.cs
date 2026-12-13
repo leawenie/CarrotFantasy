@@ -113,18 +113,17 @@ public class PanelManager
     public void ClosePanel()
     {
         if (
-            lastPanelName != null
-            && panelMap.TryGetValue(lastPanelName, out GameObject previousPanel)
-            && previousPanel != null
+            currentPanelName != null
+            && panelMap.TryGetValue(currentPanelName, out GameObject panel)
+            && panel != null
         )
         {
-            if (OnCloseCallbackMap.TryGetValue(lastPanelName, out Action onClose))
+            if (OnCloseCallbackMap.TryGetValue(currentPanelName, out Action onClose))
                 onClose?.Invoke();
-            previousPanel.SetActive(false);
+            panel.SetActive(false);
+            lastPanelName = currentPanelName;
+            currentPanelName = null;
         }
-
-        lastPanelName = currentPanelName;
-        currentPanelName = null;
     }
 
     public void UnregisterAllPanel()

@@ -79,6 +79,11 @@ public sealed class BattleInteraction : MonoBehaviour
         initialized = true;
     }
 
+    public void SetLevelId(int levelId)
+    {
+        this.levelId = levelId;
+    }
+
     public void SetCanInteraction(bool can)
     {
         if (CanInteraction == can)

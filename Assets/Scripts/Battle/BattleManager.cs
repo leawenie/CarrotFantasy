@@ -13,31 +13,28 @@ public class BattleManager : MonoBehaviour
 
     private void Awake()
     {
-        // bool suc = GameManager.Instance.TryClaimBattleSessionRequest(
-        //     out BattleSessionRequest request
-        // );
-        // if (!suc)
-        // {
-        //     BattleController.Instance.ReturnLobby();
-        //     this.gameObject.SetActive(false);
-        //     return;
-        // }
-        // bool pass = GameManager.Instance.OnBattleSessionRequestProcessed(request);
-        // if (!pass)
-        // {
-        //     BattleController.Instance.ReturnLobby();
-        //     this.gameObject.SetActive(false);
-        //     return;
-        // }
+        bool suc = GameManager.Instance.TryClaimBattleSessionRequest(
+            out BattleSessionRequest request
+        );
+        if (!suc)
+        {
+            BattleController.Instance.ReturnLobby();
+            this.gameObject.SetActive(false);
+            return;
+        }
+        bool pass = GameManager.Instance.OnBattleSessionRequestProcessed(request);
+        if (!pass)
+        {
+            BattleController.Instance.ReturnLobby();
+            this.gameObject.SetActive(false);
+            return;
+        }
 
         //获取引用
         uiBootstrap = GetComponent<BitMillBootstrap>();
         session = new BattleSession();
 
-        // LevelId = request.LevelId;
-        GameConfig.Load();
-
-        LevelId = 1001;
+        LevelId = request.LevelId;
 
         cfg.LevelConfig levelConfig = GameConfig.Tables.TbLevel.Get(LevelId);
         if (levelConfig == null)
@@ -66,6 +63,7 @@ public class BattleManager : MonoBehaviour
             BattleEventNames.RetryCurrentLevel,
             RetryCurretnLevel
         );
+        ui_settle_nextLevel = EventBus.Global.Subscribe(BattleEventNames.NextLevel, NextLevel);
     }
 
     void Update()
@@ -105,6 +103,26 @@ public class BattleManager : MonoBehaviour
         }
     }
 
+    private bool acceptNextRequest;
+
+    private void NextLevel()
+    {
+        if (session.State != SessionState.Victory || acceptNextRequest)
+            return;
+        acceptNextRequest = true;
+        CleanupSession();
+        int nextLevel = GameConfig.Tables.TbLevel.Get(LevelId).NextLevel;
+        session.StartBattle(nextLevel); //拉起战斗会话
+        interaction.SetLevelId(nextLevel);
+        interaction.SetCanInteraction(true); //启用战斗交互
+        if (session.State == SessionState.Running)
+        {
+            LevelId = nextLevel;
+            acceptNextRequest = false;
+            EventBus.Global.Publish(BattleEventNames.NextLevelSuc);
+        }
+    }
+
     void OnDestroy()
     {
         ui_settle_goHome?.Dispose();
@@ -112,5 +130,8 @@ public class BattleManager : MonoBehaviour
 
         ui_settle_retry?.Dispose();
         ui_settle_retry = null;
+
+        ui_settle_nextLevel?.Dispose();
+        ui_settle_nextLevel = null;
     }
 }

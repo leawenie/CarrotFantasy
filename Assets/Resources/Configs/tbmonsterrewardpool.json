@@ -24,18 +24,458 @@
     "RewardPool": [
       {
         "RewardId": 1001,
+        "Count": 3,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
         "Count": 5,
-        "Weight": 10
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 7,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1003,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1004,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1005,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1006,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1007,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 4,
+        "Weight": 25
       },
       {
         "RewardId": 1001,
         "Count": 6,
-        "Weight": 20
+        "Weight": 50
       },
       {
-        "RewardId": 1002,
-        "Count": 1,
-        "Weight": 30
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1008,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 3,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 5,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 7,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1009,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1010,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1011,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 1012,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2001,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 6,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2002,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 5,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 7,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 9,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2003,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2004,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2005,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 2006,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 16,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3001,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 8,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3002,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 7,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 9,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 11,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3003,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3004,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 16,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3005,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 10,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 12,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      }
+    ]
+  },
+  {
+    "MonsterId": 3006,
+    "RewardPool": [
+      {
+        "RewardId": 1001,
+        "Count": 14,
+        "Weight": 25
+      },
+      {
+        "RewardId": 1001,
+        "Count": 16,
+        "Weight": 50
+      },
+      {
+        "RewardId": 1001,
+        "Count": 18,
+        "Weight": 25
       }
     ]
   }

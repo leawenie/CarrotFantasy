@@ -28,6 +28,8 @@ public sealed partial class LevelConfig : Luban.BeanBase
         { var __json0 = _buf["canUseTurrets"]; if(!__json0.IsArray) { throw new SerializationException(); } CanUseTurrets = new System.Collections.Generic.List<int>(__json0.Count); foreach(JSONNode __e0 in __json0.Children) { int __v0;  { if(!__e0.IsNumber) { throw new SerializationException(); }  __v0 = __e0; }  CanUseTurrets.Add(__v0); }   }
         { if(!_buf["carrotHp"].IsNumber) { throw new SerializationException(); }  CarrotHp = _buf["carrotHp"]; }
         { if(!_buf["initialGold"].IsNumber) { throw new SerializationException(); }  InitialGold = _buf["initialGold"]; }
+        { if(!_buf["preliminaryLevel"].IsNumber) { throw new SerializationException(); }  PreliminaryLevel = _buf["preliminaryLevel"]; }
+        { if(!_buf["nextLevel"].IsNumber) { throw new SerializationException(); }  NextLevel = _buf["nextLevel"]; }
     }
 
     public static LevelConfig DeserializeLevelConfig(JSONNode _buf)
@@ -64,6 +66,14 @@ public sealed partial class LevelConfig : Luban.BeanBase
     /// 初始金币
     /// </summary>
     public readonly int InitialGold;
+    /// <summary>
+    /// 前置关卡
+    /// </summary>
+    public readonly int PreliminaryLevel;
+    /// <summary>
+    /// 后续关卡
+    /// </summary>
+    public readonly int NextLevel;
    
     public const int __ID__ = -1308229690;
     public override int GetTypeId() => __ID__;
@@ -84,6 +94,8 @@ public sealed partial class LevelConfig : Luban.BeanBase
         + "canUseTurrets:" + Luban.StringUtil.CollectionToString(CanUseTurrets) + ","
         + "carrotHp:" + CarrotHp + ","
         + "initialGold:" + InitialGold + ","
+        + "preliminaryLevel:" + PreliminaryLevel + ","
+        + "nextLevel:" + NextLevel + ","
         + "}";
     }
 }
